@@ -24,7 +24,7 @@ interface CardSpec {
 // Targets line up with the dashboard's priority rows / progress ring.
 const CARDS: CardSpec[] = [
   { key: "math", icon: BookOpen, color: "var(--color-indigo)", from: { x: -240, y: -215, r: -7 }, to: { x: 0, y: 77 }, window: [0.02, ROW_WINDOWS[0]![1]] },
-  { key: "progress", icon: ChartPie, color: "var(--color-lavender)", from: { x: -262, y: 8, r: 4 }, to: { x: -80, y: -185 }, window: [0.04, RING_WINDOW[0] + 0.2] },
+  { key: "progress", icon: ChartPie, color: "var(--color-lavender)", from: { x: -222, y: 8, r: 4 }, to: { x: -80, y: -185 }, window: [0.04, RING_WINDOW[0] + 0.2] },
   { key: "boxing", icon: Dumbbell, color: "var(--color-coral)", from: { x: -222, y: 224, r: 5 }, to: { x: 0, y: 233 }, window: [0.1, ROW_WINDOWS[3]![1]] },
   { key: "biology", icon: FlaskConical, color: "var(--color-amber)", from: { x: 250, y: -140, r: 6 }, to: { x: 0, y: 129 }, window: [0.06, ROW_WINDOWS[1]![1]] },
   { key: "study", icon: CalendarClock, color: "var(--color-sky)", from: { x: 240, y: 172, r: -5 }, to: { x: 0, y: 181 }, window: [0.08, ROW_WINDOWS[2]![1]] },
@@ -54,7 +54,7 @@ function FloatingCard({
     <motion.div
       aria-hidden
       style={{ x, y, rotate, scale, opacity, translateX: "-50%", translateY: "-50%" }}
-      className="absolute top-1/2 left-1/2 z-20 flex w-[208px] items-center gap-3 rounded-[18px] border border-line bg-card/95 p-3 shadow-[0_20px_40px_-18px_rgb(0_0_0/0.8)] backdrop-blur"
+      className="absolute top-1/2 left-1/2 z-20 flex w-[218px] items-center gap-3 rounded-[18px] border border-line bg-card/95 p-3 shadow-[0_20px_40px_-18px_rgb(0_0_0/0.8)] backdrop-blur"
     >
       <span
         className="flex size-9 shrink-0 items-center justify-center rounded-[11px]"
@@ -63,7 +63,7 @@ function FloatingCard({
         <Icon size={17} />
       </span>
       <span className="min-w-0">
-        <span className="block truncate text-[14px] font-[560] tracking-[-0.01em] text-ink">{label.title}</span>
+        <span className="block text-[14px] leading-tight font-[560] tracking-[-0.01em] text-ink">{label.title}</span>
         <span className="block text-[12.5px] text-ink-3">{label.meta}</span>
       </span>
     </motion.div>

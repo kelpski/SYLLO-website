@@ -81,6 +81,7 @@ function ScatterItem({
   const rotate = useTransform(progress, range, [from.r, 0]);
   const width = useTransform(progress, range, [250, 392]);
   const kindOpacity = useTransform(progress, range, [1, 0]);
+  const kindHeight = useTransform(progress, range, [12, 0]);
   const tone = KIND_TONE[item.id] ?? "var(--color-indigo)";
 
   return (
@@ -90,7 +91,7 @@ function ScatterItem({
     >
       <span aria-hidden className="h-6 w-[3px] shrink-0 rounded-full" style={{ background: tone }} />
       <span className="min-w-0 flex-1">
-        <motion.span style={{ opacity: kindOpacity }} className="block text-[10.5px] leading-none text-ink-3">
+        <motion.span style={{ opacity: kindOpacity, height: kindHeight }} className="block overflow-hidden text-[10.5px] leading-none text-ink-3">
           {item.kind}
         </motion.span>
         <span className="block truncate text-[13.5px] font-[540] tracking-[-0.01em] text-ink">{item.title}</span>

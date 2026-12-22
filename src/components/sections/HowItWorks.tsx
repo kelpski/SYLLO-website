@@ -77,7 +77,7 @@ function ImportStep({ t, subjects }: { t: T; subjects: Messages["subjects"] }) {
         </div>
       </div>
 
-      <div aria-live="polite" className="min-h-[220px]">
+      <div aria-live="polite" className="md:min-h-[220px]">
         <AnimatePresence mode="popLayout">
           {state === "done" && (
             <motion.div key="cards" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
@@ -113,7 +113,7 @@ function ImportStep({ t, subjects }: { t: T; subjects: Messages["subjects"] }) {
           )}
         </AnimatePresence>
         {state !== "done" && (
-          <div className="flex h-full min-h-[220px] items-center justify-center rounded-[18px] border border-dashed border-line p-6 text-center text-[0.875rem] text-ink-3">
+          <div className="hidden h-full min-h-[220px] items-center justify-center rounded-[18px] border border-dashed border-line p-6 text-center text-[0.875rem] text-ink-3 md:flex">
             {state === "reading" ? t.importing : t.importAction}
           </div>
         )}
@@ -123,12 +123,8 @@ function ImportStep({ t, subjects }: { t: T; subjects: Messages["subjects"] }) {
 }
 
 function OrganiseStep({ t }: { t: T }) {
-  // Each extracted task is placed on the school day before it is due (index in planDays).
-  const dueIndex: Record<string, number> = {};
-  t.extracted.forEach((task) => {
-    const idx = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Pirmdiena", "Otrdiena", "Trešdiena", "Ceturtdiena", "Piektdiena"].indexOf(task.due) % 5;
-    dueIndex[task.title] = Math.max(0, idx - 1);
-  });
+  // Each extracted task goes on the school day before it is due.
+  const planDay = (dueDay: number) => Math.max(0, dueDay - 1);
   return (
     <div>
       <p className="mb-3 text-[0.875rem] font-[560] text-ink">{t.planTitle}</p>
@@ -138,7 +134,7 @@ function OrganiseStep({ t }: { t: T }) {
             <p className="mb-2 text-center text-[0.75rem] text-ink-3">{day}</p>
             <div className="flex flex-col gap-1.5">
               {t.extracted
-                .filter((task) => dueIndex[task.title] === d)
+                .filter((task) => planDay(task.dueDay) === d)
                 .map((task, i) => (
                   <motion.div
                     key={task.title}

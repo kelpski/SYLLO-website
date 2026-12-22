@@ -161,7 +161,7 @@ export function Nav({ locale, t, languageNames, signInHref, signUpHref }: NavPro
         <div
           id="mobile-menu"
           ref={panel}
-          className="glass fixed inset-x-3 top-[4.75rem] rounded-[24px] p-3 shadow-2xl lg:hidden"
+          className="fixed inset-x-3 top-[4.75rem] rounded-[24px] border border-line bg-[#101629]/[0.97] p-3 shadow-2xl backdrop-blur-xl lg:hidden"
         >
           <ul className="flex flex-col">
             {ITEMS.map((item) => (
