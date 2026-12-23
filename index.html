@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Syllo — School, organised.</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://kelpski.github.io/SYLLO-website/en/">
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem("syllo-locale"); } catch (e) {}
+    var langs = navigator.languages || [navigator.language || "en"];
+    var pick = saved === "lv" || saved === "en" ? saved :
+      (langs.some(function (l) { return /^lv\b/i.test(l); }) ? "lv" : "en");
+    location.replace("/SYLLO-website/" + pick + "/");
+  })();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=/SYLLO-website/en/"></noscript>
+</head>
+<body><a href="/SYLLO-website/en/">Syllo (English)</a> · <a href="/SYLLO-website/lv/">Syllo (Latviski)</a></body>
+</html>

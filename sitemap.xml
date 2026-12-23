@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<url>
+<loc>https://kelpski.github.io/SYLLO-website/en</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://kelpski.github.io/SYLLO-website/en" />
+<xhtml:link rel="alternate" hreflang="lv" href="https://kelpski.github.io/SYLLO-website/lv" />
+<changefreq>weekly</changefreq>
+<priority>1</priority>
+</url>
+<url>
+<loc>https://kelpski.github.io/SYLLO-website/lv</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://kelpski.github.io/SYLLO-website/en" />
+<xhtml:link rel="alternate" hreflang="lv" href="https://kelpski.github.io/SYLLO-website/lv" />
+<changefreq>weekly</changefreq>
+<priority>1</priority>
+</url>
+<url>
+<loc>https://kelpski.github.io/SYLLO-website/en/about</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://kelpski.github.io/SYLLO-website/en/about" />
+<xhtml:link rel="alternate" hreflang="lv" href="https://kelpski.github.io/SYLLO-website/lv/about" />
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+<url>
+<loc>https://kelpski.github.io/SYLLO-website/lv/about</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://kelpski.github.io/SYLLO-website/en/about" />
+<xhtml:link rel="alternate" hreflang="lv" href="https://kelpski.github.io/SYLLO-website/lv/about" />
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+<url>
+<loc>https://kelpski.github.io/SYLLO-website/en/contact</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://kelpski.github.io/SYLLO-website/en/contact" />
+<xhtml:link rel="alternate" hreflang="lv" href="https://kelpski.github.io/SYLLO-website/lv/contact" />
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+<url>
+<loc>https://kelpski.github.io/SYLLO-website/lv/contact</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://kelpski.github.io/SYLLO-website/en/contact" />
+<xhtml:link rel="alternate" hreflang="lv" href="https://kelpski.github.io/SYLLO-website/lv/contact" />
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+<url>
+<loc>https://kelpski.github.io/SYLLO-website/en/help</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://kelpski.github.io/SYLLO-website/en/help" />
+<xhtml:link rel="alternate" hreflang="lv" href="https://kelpski.github.io/SYLLO-website/lv/help" />
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+<url>
+<loc>https://kelpski.github.io/SYLLO-website/lv/help</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://kelpski.github.io/SYLLO-website/en/help" />
+<xhtml:link rel="alternate" hreflang="lv" href="https://kelpski.github.io/SYLLO-website/lv/help" />
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+<url>
+<loc>https://kelpski.github.io/SYLLO-website/en/help/getting-started</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://kelpski.github.io/SYLLO-website/en/help/getting-started" />
+<xhtml:link rel="alternate" hreflang="lv" href="https://kelpski.github.io/SYLLO-website/lv/help/getting-started" />
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+<url>
+<loc>https://kelpski.github.io/SYLLO-website/lv/help/getting-started</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://kelpski.github.io/SYLLO-website/en/help/getting-started" />
+<xhtml:link rel="alternate" hreflang="lv" href="https://kelpski.github.io/SYLLO-website/lv/help/getting-started" />
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+<url>
+<loc>https://kelpski.github.io/SYLLO-website/en/help/importing-screenshots</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://kelpski.github.io/SYLLO-website/en/help/importing-screenshots" />
+<xhtml:link rel="alternate" hreflang="lv" href="https://kelpski.github.io/SYLLO-website/lv/help/importing-screenshots" />
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+<url>
+<loc>https://kelpski.github.io/SYLLO-website/lv/help/importing-screenshots</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://kelpski.github.io/SYLLO-website/en/help/importing-screenshots" />
+<xhtml:link rel="alternate" hreflang="lv" href="https://kelpski.github.io/SYLLO-website/lv/help/importing-screenshots" />
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+<url>
+<loc>https://kelpski.github.io/SYLLO-website/en/help/planning</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://kelpski.github.io/SYLLO-website/en/help/planning" />
+<xhtml:link rel="alternate" hreflang="lv" href="https://kelpski.github.io/SYLLO-website/lv/help/planning" />
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+<url>
+<loc>https://kelpski.github.io/SYLLO-website/lv/help/planning</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://kelpski.github.io/SYLLO-website/en/help/planning" />
+<xhtml:link rel="alternate" hreflang="lv" href="https://kelpski.github.io/SYLLO-website/lv/help/planning" />
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+<url>
+<loc>https://kelpski.github.io/SYLLO-website/en/help/e-klase</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://kelpski.github.io/SYLLO-website/en/help/e-klase" />
+<xhtml:link rel="alternate" hreflang="lv" href="https://kelpski.github.io/SYLLO-website/lv/help/e-klase" />
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+<url>
+<loc>https://kelpski.github.io/SYLLO-website/lv/help/e-klase</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://kelpski.github.io/SYLLO-website/en/help/e-klase" />
+<xhtml:link rel="alternate" hreflang="lv" href="https://kelpski.github.io/SYLLO-website/lv/help/e-klase" />
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+<url>
+<loc>https://kelpski.github.io/SYLLO-website/en/help/account-deletion</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://kelpski.github.io/SYLLO-website/en/help/account-deletion" />
+<xhtml:link rel="alternate" hreflang="lv" href="https://kelpski.github.io/SYLLO-website/lv/help/account-deletion" />
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+<url>
+<loc>https://kelpski.github.io/SYLLO-website/lv/help/account-deletion</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://kelpski.github.io/SYLLO-website/en/help/account-deletion" />
+<xhtml:link rel="alternate" hreflang="lv" href="https://kelpski.github.io/SYLLO-website/lv/help/account-deletion" />
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+<url>
+<loc>https://kelpski.github.io/SYLLO-website/en/privacy</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://kelpski.github.io/SYLLO-website/en/privacy" />
+<xhtml:link rel="alternate" hreflang="lv" href="https://kelpski.github.io/SYLLO-website/lv/privacy" />
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+<url>
+<loc>https://kelpski.github.io/SYLLO-website/lv/privacy</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://kelpski.github.io/SYLLO-website/en/privacy" />
+<xhtml:link rel="alternate" hreflang="lv" href="https://kelpski.github.io/SYLLO-website/lv/privacy" />
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+<url>
+<loc>https://kelpski.github.io/SYLLO-website/en/terms</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://kelpski.github.io/SYLLO-website/en/terms" />
+<xhtml:link rel="alternate" hreflang="lv" href="https://kelpski.github.io/SYLLO-website/lv/terms" />
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+<url>
+<loc>https://kelpski.github.io/SYLLO-website/lv/terms</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://kelpski.github.io/SYLLO-website/en/terms" />
+<xhtml:link rel="alternate" hreflang="lv" href="https://kelpski.github.io/SYLLO-website/lv/terms" />
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+<url>
+<loc>https://kelpski.github.io/SYLLO-website/en/cookies</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://kelpski.github.io/SYLLO-website/en/cookies" />
+<xhtml:link rel="alternate" hreflang="lv" href="https://kelpski.github.io/SYLLO-website/lv/cookies" />
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+<url>
+<loc>https://kelpski.github.io/SYLLO-website/lv/cookies</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://kelpski.github.io/SYLLO-website/en/cookies" />
+<xhtml:link rel="alternate" hreflang="lv" href="https://kelpski.github.io/SYLLO-website/lv/cookies" />
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+<url>
+<loc>https://kelpski.github.io/SYLLO-website/en/subscription-terms</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://kelpski.github.io/SYLLO-website/en/subscription-terms" />
+<xhtml:link rel="alternate" hreflang="lv" href="https://kelpski.github.io/SYLLO-website/lv/subscription-terms" />
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+<url>
+<loc>https://kelpski.github.io/SYLLO-website/lv/subscription-terms</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://kelpski.github.io/SYLLO-website/en/subscription-terms" />
+<xhtml:link rel="alternate" hreflang="lv" href="https://kelpski.github.io/SYLLO-website/lv/subscription-terms" />
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+<url>
+<loc>https://kelpski.github.io/SYLLO-website/en/account-deletion</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://kelpski.github.io/SYLLO-website/en/account-deletion" />
+<xhtml:link rel="alternate" hreflang="lv" href="https://kelpski.github.io/SYLLO-website/lv/account-deletion" />
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+<url>
+<loc>https://kelpski.github.io/SYLLO-website/lv/account-deletion</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://kelpski.github.io/SYLLO-website/en/account-deletion" />
+<xhtml:link rel="alternate" hreflang="lv" href="https://kelpski.github.io/SYLLO-website/lv/account-deletion" />
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+</urlset>

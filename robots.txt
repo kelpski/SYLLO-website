@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+
+Host: https://kelpski.github.io/SYLLO-website
+Sitemap: https://kelpski.github.io/SYLLO-website/sitemap.xml
