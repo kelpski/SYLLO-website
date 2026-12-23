@@ -3,6 +3,9 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { getMessages, hasLocale, locales } from "@/lib/i18n";
 
+// Generated once at build time (also required for the static GitHub Pages export).
+export const dynamic = "force-static";
+
 export const alt = "Syllo — School, organised.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";

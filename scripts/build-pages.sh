@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+# Builds a static copy of the site for GitHub Pages into ./out-pages.
+#
+#   PAGES_BASE_PATH=/SYLLO-website SITE_URL=https://kelpski.github.io/SYLLO-website \
+#     bash scripts/build-pages.sh
+#
+# GitHub Pages only serves files, so two server-only pieces are set aside during the
+# build (and always restored afterwards, even on failure):
+#   - src/proxy.ts (locale redirect); a static index.html picks /lv or /en from the
+#     browser language instead.
+#   - the [...rest] catch-all; GitHub Pages serves 404.html for unknown paths.
+# The normal server build is unchanged.
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+BASE="${PAGES_BASE_PATH:?set PAGES_BASE_PATH, e.g. /SYLLO-website}"
+SITE="${SITE_URL:?set SITE_URL, e.g. https://kelpski.github.io/SYLLO-website}"
+OUT="$ROOT/out-pages"
+ASIDE="$(mktemp -d)"
+
+restore() {
+  [ -f "$ASIDE/proxy.ts" ] && mv "$ASIDE/proxy.ts" "$ROOT/src/proxy.ts"
+  [ -d "$ASIDE/rest" ] && mv "$ASIDE/rest" "$ROOT/src/app/[lang]/[...rest]"
+  rm -rf "$ASIDE"
+}
+trap restore EXIT
+
+mv "$ROOT/src/proxy.ts" "$ASIDE/proxy.ts"
+mv "$ROOT/src/app/[lang]/[...rest]" "$ASIDE/rest"
+
+(cd "$ROOT" && PAGES_BASE_PATH="$BASE" NEXT_PUBLIC_SITE_URL="$SITE" npx next build)
+
+rm -rf "$OUT"
+cp -r "$ROOT/out" "$OUT"
+rm -rf "$ROOT/out"
+
+# Root: send visitors to their language, like the server proxy does.
+cat > "$OUT/index.html" <<HTML
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Syllo — School, organised.</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="$SITE/en/">
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem("syllo-locale"); } catch (e) {}
+    var langs = navigator.languages || [navigator.language || "en"];
+    var pick = saved === "lv" || saved === "en" ? saved :
+      (langs.some(function (l) { return /^lv\b/i.test(l); }) ? "lv" : "en");
+    location.replace("$BASE/" + pick + "/");
+  })();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=$BASE/en/"></noscript>
+</head>
+<body><a href="$BASE/en/">Syllo (English)</a> · <a href="$BASE/lv/">Syllo (Latviski)</a></body>
+</html>
+HTML
+
+# Unknown paths: reuse the localized English "not found" page if Next produced one.
+if [ ! -f "$OUT/404.html" ]; then
+  if [ -f "$OUT/en/404.html" ]; then cp "$OUT/en/404.html" "$OUT/404.html";
+  elif [ -f "$OUT/_not-found.html" ]; then cp "$OUT/_not-found.html" "$OUT/404.html";
+  else cp "$OUT/index.html" "$OUT/404.html"; fi
+fi
+
+touch "$OUT/.nojekyll"   # keep the _next/ folder (Jekyll would hide it)
+echo "Static site written to $OUT"

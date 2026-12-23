@@ -1,9 +1,27 @@
 import type { NextConfig } from "next";
 
+/**
+ * Static GitHub Pages build: set PAGES_BASE_PATH (e.g. "/SYLLO-website") and run
+ * scripts/build-pages.sh. Pages serves plain files, so this mode exports static HTML,
+ * prefixes every URL with the repository path and drops the response headers
+ * (GitHub Pages cannot send custom headers).
+ */
+const pagesBasePath = process.env.PAGES_BASE_PATH;
+const isPagesBuild = pagesBasePath !== undefined;
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  ...(isPagesBuild
+    ? {
+        output: "export" as const,
+        basePath: pagesBasePath || undefined,
+        trailingSlash: true,
+        images: { unoptimized: true },
+      }
+    : {}),
   async headers() {
+    if (isPagesBuild) return [];
     return [
       {
         source: "/:path*",

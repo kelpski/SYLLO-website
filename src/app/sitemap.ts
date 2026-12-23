@@ -3,6 +3,9 @@ import { siteUrl } from "@/lib/env";
 import { locales } from "@/lib/i18n";
 import { en } from "@/messages/en";
 
+// Generated once at build time (also required for the static GitHub Pages export).
+export const dynamic = "force-static";
+
 const PATHS = [
   "",
   "/about",
