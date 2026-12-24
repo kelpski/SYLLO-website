@@ -119,7 +119,7 @@ The site is live at https://kelpski.github.io/SYLLO-website/, served from the `g
 To publish a new version, build the static copy and push it to that branch:
 
 ```bash
-PAGES_BASE_PATH=/SYLLO-website SITE_URL=https://kelpski.github.io/SYLLO-website bash scripts/build-pages.sh
+NEXT_PUBLIC_APP_URL=https://syllo-app.vercel.app PAGES_BASE_PATH=/SYLLO-website SITE_URL=https://kelpski.github.io/SYLLO-website bash scripts/build-pages.sh
 ```
 
 The output lands in `out-pages/`. In this static mode the language redirect runs in the
