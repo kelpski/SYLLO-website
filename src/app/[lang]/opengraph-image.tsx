@@ -44,8 +44,8 @@ export default async function OpengraphImage({ params }: { params: Promise<{ lan
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: 640 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
             <svg width="56" height="56" viewBox="0 0 32 32" fill="none">
-              <path d="M24 7.5H12.5a4.5 4.5 0 0 0 0 9h1" stroke="#B8A5FF" strokeWidth="4.5" strokeLinecap="round" />
-              <path d="M18.5 15.5h1a4.5 4.5 0 0 1 0 9H8" stroke="#635BFF" strokeWidth="4.5" strokeLinecap="round" />
+              <path d="M8.5 8H23.5L15.5 16" stroke="#B8A5FF" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M16.5 16L8.5 24H19.5L24 19.5" stroke="#635BFF" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
             <span style={{ fontSize: 40, fontWeight: 600, letterSpacing: "-0.03em" }}>{brand.name}</span>
           </div>

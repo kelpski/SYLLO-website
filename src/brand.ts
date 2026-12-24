@@ -7,14 +7,16 @@
  * if the mark changes too).
  */
 export const brand = {
-  /** Product name as shown to people. */
-  name: "Syllo",
-  /** Lowercase identifier used for cookies/storage keys (e.g. "syllo-locale"). */
-  slug: "syllo",
+  /** Product name as shown to people. Pronounced "ZER-lo" — like "zero", as in zero missed homework. */
+  name: "Zerrlo",
+  /** Lowercase identifier used for cookies/storage keys (e.g. "zerrlo-locale"). */
+  slug: "zerrlo",
+  /** Slugs used before a rename; their cookies/storage keys are still read as a fallback. */
+  legacySlugs: ["syllo"],
   /** Short brand line used in titles, footer and OG image. */
-  tagline: { en: "School, organised.", lv: "Skola, sakārtota." },
+  tagline: { en: "Zero missed homework.", lv: "Neviena nokavēta mājasdarba." },
   /** Public domain once registered; used only for display, URLs come from env. */
-  domain: "syllo.app",
+  domain: "zerrlo.com",
 } as const;
 
 export type Brand = typeof brand;

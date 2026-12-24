@@ -1,6 +1,6 @@
-# Syllo — marketing website
+# Zerrlo — marketing website
 
-The public website for **Syllo**, a personal school assistant for students. *School, organised.*
+The public website for **Zerrlo** (say "ZER-lo"), a school app for students. *Zero missed homework.*
 
 This repository is deployed independently from the product monorepo (`SYLLO-app`, which holds the
 web app, mobile app, API and database). The site links into the web app for sign-up and sign-in.
@@ -67,7 +67,7 @@ src/
                          Privacy, Pricing, Faq, FinalCta
     demos/               Interactive demos (planner, assistant, widgets, study tools,
                          devices), code-split via demos/lazy.tsx
-    mockups/             CSS-drawn phone frame + Syllo mobile dashboard
+    mockups/             CSS-drawn phone frame + mobile dashboard
   lib/
     planner.ts           Deterministic study scheduler used by the planner demo
     demo-week.ts         Fictional timetable/tasks for the demo
@@ -96,8 +96,8 @@ fictional. Automatic E-klase sync does not exist yet and the copy says so.
 The product name, slug, tagline and domain live in `src/brand.ts`. Messages, metadata, the OG image,
 JSON-LD, legal pages, the locale cookie name (`<slug>-locale`) and `scripts/build-pages.sh` all read
 from it. A rename = edit `brand.ts` (and the logo artwork in `components/Logo.tsx` / `app/icon.svg`
-if the mark changes). Only code comments and repo/URL names (`SYLLO-website`, `SYLLO-app`) still
-say Syllo.
+if the mark changes). The old `syllo-locale` cookie is still read as a fallback (`brand.legacySlugs`).
+Brand source artwork lives in `SYLLO-app/packages/design-tokens/brand/zerrlo-*.svg`.
 
 ### Accessibility and motion
 
@@ -115,11 +115,11 @@ them reviewed.
 
 ## Deployment (GitHub Pages)
 
-The site is live at https://kelpski.github.io/SYLLO-website/, served from the `gh-pages` branch.
+The site is live at https://kelpski.github.io/zerrlo-website/ (after the repository rename), served from the `gh-pages` branch.
 To publish a new version, build the static copy and push it to that branch:
 
 ```bash
-NEXT_PUBLIC_APP_URL=https://syllo-app.vercel.app PAGES_BASE_PATH=/SYLLO-website SITE_URL=https://kelpski.github.io/SYLLO-website bash scripts/build-pages.sh
+NEXT_PUBLIC_APP_URL=https://zerrlo.vercel.app PAGES_BASE_PATH=/zerrlo-website SITE_URL=https://kelpski.github.io/zerrlo-website bash scripts/build-pages.sh
 ```
 
 The output lands in `out-pages/`. In this static mode the language redirect runs in the
@@ -133,8 +133,8 @@ to Discord. The webhook link lives in the `DISCORD_WEBHOOK_URL` repository secre
 ## Deployment (Vercel)
 
 1. Import this repository in Vercel. The framework preset is Next.js and the install command is `pnpm install`.
-2. Set `NEXT_PUBLIC_SITE_URL` (for example `https://syllo.app`) and `NEXT_PUBLIC_APP_URL`
-   (for example `https://app.syllo.app`), plus any optional variables above.
+2. Set `NEXT_PUBLIC_SITE_URL` (for example `https://zerrlo.com`) and `NEXT_PUBLIC_APP_URL`
+   (for example `https://app.zerrlo.com`), plus any optional variables above.
 3. Deploy. All pages are static; `proxy.ts` runs at the edge to pick the language for `/` and
    other paths without a locale.
 

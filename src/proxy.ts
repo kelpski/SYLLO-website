@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { LOCALE_COOKIE, defaultLocale, hasLocale, matchAcceptLanguage } from "@/lib/i18n";
+import { LEGACY_LOCALE_COOKIES, LOCALE_COOKIE, defaultLocale, hasLocale, matchAcceptLanguage } from "@/lib/i18n";
 
 /**
  * Locale routing. Every page lives under /en or /lv.
@@ -22,7 +22,9 @@ export function proxy(request: NextRequest) {
     return response;
   }
 
-  const saved = request.cookies.get(LOCALE_COOKIE)?.value;
+  const saved =
+    request.cookies.get(LOCALE_COOKIE)?.value ??
+    LEGACY_LOCALE_COOKIES.map((name) => request.cookies.get(name)?.value).find(Boolean);
   const locale =
     (saved && hasLocale(saved) ? saved : null) ??
     matchAcceptLanguage(request.headers.get("accept-language")) ??

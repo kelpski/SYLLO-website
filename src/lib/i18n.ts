@@ -6,6 +6,8 @@ export const locales = ["en", "lv"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "en";
 export const LOCALE_COOKIE = `${brand.slug}-locale`;
+/** Cookie names from before the rebrand, still honoured so returning visitors keep their language. */
+export const LEGACY_LOCALE_COOKIES = brand.legacySlugs.map((slug) => `${slug}-locale`);
 
 const catalogues: Record<Locale, Messages> = { en, lv };
 

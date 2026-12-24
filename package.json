@@ -1,8 +1,8 @@
 {
-  "name": "syllo-website",
+  "name": "zerrlo-website",
   "version": "0.1.0",
   "private": true,
-  "description": "Syllo public marketing website — School, organised.",
+  "description": "Zerrlo public marketing website — Zero missed homework.",
   "packageManager": "pnpm@10.28.0",
   "engines": {
     "node": ">=20.9"

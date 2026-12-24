@@ -2,8 +2,8 @@ import { useId } from "react";
 import { brand } from "@/brand";
 
 /**
- * Brand mark: an "S" made of two rounded strokes that read as two stacked plan blocks —
- * the lavender one (what's coming) resting on the indigo one (what's done next).
+ * Brand mark: a rounded "Z" made of two strokes. The indigo lower stroke finishes in a check —
+ * zero missed homework. Source artwork: SYLLO-app/packages/design-tokens/brand/zerrlo-mark.svg.
  */
 export function LogoMark({ size = 28, className }: { size?: number; className?: string }) {
   const id = useId();
@@ -22,8 +22,8 @@ export function LogoMark({ size = 28, className }: { size?: number; className?: 
           <stop offset="1" stopColor="#5148E5" />
         </linearGradient>
       </defs>
-      <path d="M24 7.5H12.5a4.5 4.5 0 0 0 0 9h1" stroke="#B8A5FF" strokeWidth="4.5" strokeLinecap="round" />
-      <path d="M18.5 15.5h1a4.5 4.5 0 0 1 0 9H8" stroke={`url(#${id}-b)`} strokeWidth="4.5" strokeLinecap="round" />
+      <path d="M8.5 8H23.5L15.5 16" stroke="#B8A5FF" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M16.5 16L8.5 24H19.5L24 19.5" stroke={`url(#${id}-b)`} strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
