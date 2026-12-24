@@ -18,6 +18,7 @@ import { PhoneFrame, StatusBar } from "@/components/mockups/PhoneFrame";
 import { subjectColor } from "@/components/SubjectDot";
 import { LogoMark } from "@/components/Logo";
 import { fill } from "@/lib/format";
+import { radioKeyDown } from "@/lib/radio-keys";
 
 type T = Messages["widgets"];
 type Kind = keyof T["names"];
@@ -136,7 +137,9 @@ function Segmented<V extends string>({
             type="button"
             role="radio"
             aria-checked={value === o.value}
+            tabIndex={value === o.value ? 0 : -1}
             onClick={() => onChange(o.value)}
+            onKeyDown={(e) => radioKeyDown(e, options.map((x) => x.value), value, onChange)}
             className={value === o.value ? "bg-white/[0.09]" : "hover:text-ink"}
           >
             {o.label}
@@ -157,8 +160,8 @@ export function WidgetsDemo({ t, phoneTime, intro }: { t: T; phoneTime: string; 
   const iconCount = size === "large" ? 4 : size === "medium" ? 12 : 12;
 
   return (
-    <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-20">
-      <div className="flex flex-col gap-6">
+    <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-20">
+      <div className="flex min-w-0 flex-col gap-6">
         {intro && <div className="mb-4">{intro}</div>}
         <Segmented
           label={t.widgetLabel}
@@ -175,8 +178,10 @@ export function WidgetsDemo({ t, phoneTime, intro }: { t: T; phoneTime: string; 
         />
       </div>
 
-      <div className="flex justify-center">
-        <PhoneFrame tone={light ? "light" : "dark"} width={300} height={600}>
+      {/* Phones narrower than the 318px frame get a scaled-down mockup instead of a sideways scroll. */}
+      <div className="flex min-w-0 justify-center max-[379px]:-mb-[90px]">
+        <PhoneFrame
+          className="origin-top max-[379px]:scale-[0.84]" tone={light ? "light" : "dark"} width={300} height={600}>
           <div
             className="absolute inset-0 transition-colors duration-500"
             style={{

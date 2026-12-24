@@ -20,7 +20,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
   const t = getMessages(lang).pages.contact;
   return (
     <PageShell title={t.title} lead={t.lead}>
-      <div className="grid max-w-[860px] gap-4 md:grid-cols-2">
+      <div className="grid max-w-[860px] grid-cols-1 gap-4 md:grid-cols-2">
         <div className="surface rounded-[24px] p-7">
           <Mail size={22} className="text-lavender" aria-hidden />
           {contactEmail ? (

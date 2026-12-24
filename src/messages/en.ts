@@ -5,6 +5,7 @@
  * All demo content is fictional: no real student, school, teacher or timetable.
  */
 import { brand } from "@/brand";
+import { legalEn } from "./legal/en";
 
 export const en = {
   meta: {
@@ -38,6 +39,10 @@ export const en = {
       "This document is a working draft. It describes how we intend the service to work and has not yet been reviewed by a lawyer. It will be updated before public launch.",
     lastUpdated: "Last updated",
     updatedDate: "24 December 2026",
+    operator: "Operator",
+    regNo: "Registration no.",
+    address: "Address",
+    email: "Email",
     onThisPage: "On this page",
     backHome: "Back to home",
     readMore: "Read article",
@@ -300,6 +305,14 @@ export const en = {
     ],
   },
 
+  reviews: {
+    title: "What students say",
+    pageTitle: "Reviews",
+    description: "Reviews from real students who use the app.",
+    ratingLabel: "{rating} out of 5",
+    footerLink: "Reviews",
+  },
+
   cta: {
     title: "Every test and plan, in one place.",
     subtitle: "Start free in a minute.",
@@ -323,6 +336,7 @@ export const en = {
       widgets: "Widgets",
       pricing: "Pricing",
       about: "About",
+      press: "Press kit",
       contact: "Contact",
       help: "Help centre",
       privacy: "Privacy Policy",
@@ -345,6 +359,24 @@ export const en = {
       body: "The link may be old or mistyped. Head back to the homepage or browse the help centre.",
       home: "Go to homepage",
       help: "Open help centre",
+    },
+
+    brand: {
+      title: "Brand and press kit",
+      description: `Logos, app icons and banners for ${brand.name}.`,
+      lead: `Official ${brand.name} logos, icons and banners. Please don't redraw, recolour or stretch the logo, and leave space around it equal to the height of the Z.`,
+      groups: {
+        logo: "Logo",
+        mark: "Mark",
+        appIcon: "App icon",
+        social: "Social banners",
+        thumbnails: "Thumbnails",
+        vector: "Vector files (SVG)",
+      },
+      download: "Download",
+      /** Words in asset labels to translate (English labels are used as-is). */
+      variantTerms: {} as Record<string, string>,
+      nameNote: `Name: ${brand.name}, pronounced “ZER-lo”. Slogan: ${brand.tagline.en}`,
     },
 
     about: {
@@ -535,307 +567,12 @@ export const en = {
       ],
     },
 
-    legal: {
-      privacy: {
-        title: "Privacy Policy",
-        description: `How ${brand.name} collects, uses and protects personal data.`,
-        intro:
-          `This policy explains what personal data ${brand.name} processes, why, and the choices you have. We wrote it to be readable for students as well as parents.`,
-        sections: [
-          {
-            heading: "Who we are",
-            body: [
-              `${brand.name} is the data controller for personal data processed through the ${brand.name} apps and website. Full legal entity and registration details will be added here before public launch.`,
-            ],
-          },
-          {
-            heading: "Data we collect",
-            body: [`We only collect what is needed to provide ${brand.name}:`],
-            list: [
-              "Account data: email address, display name, language, school year and age confirmation.",
-              "School data you add: tasks, tests, timetable, grades, notes and study sessions.",
-              "Imports: screenshots, PDFs and text you choose to import. Screenshots are deleted after processing by default.",
-              "Calendar connections: access tokens for Google or Outlook, only if you connect them.",
-              "Payment status: whether you have a Premium subscription. Card details are handled by our payment providers and never reach our servers.",
-              "Technical data: device type, app version, error reports and security logs.",
-            ],
-          },
-          {
-            heading: "How we use it",
-            body: [
-              "To provide the service (planning, reminders, sync and AI features you ask for), to keep accounts secure, to fix problems, and to meet legal obligations. We do not use your data for advertising and we do not sell it.",
-            ],
-          },
-          {
-            heading: "Legal bases",
-            body: [
-              `We process data to perform our contract with you, on the basis of consent where we ask for it (for example notifications and optional AI processing), for our legitimate interests in keeping ${brand.name} secure and reliable, and to comply with the law.`,
-            ],
-          },
-          {
-            heading: "Students under 18",
-            body: [
-              `${brand.name} is designed for students aged 13 and older. If you are below the age at which you can consent to online services in your country, a parent or guardian must agree before you use features that rely on consent. Payments by users under 18 should be made with a parent’s or guardian’s permission.`,
-            ],
-          },
-          {
-            heading: "AI processing",
-            body: [
-              "AI features only see the content needed for the request you make, and you can limit which subjects, notes and imports the assistant may use. AI output is a suggestion; teacher instructions you import are kept as you entered them.",
-            ],
-          },
-          {
-            heading: "Processors we use",
-            body: ["We use carefully selected service providers that process data on our behalf under data processing agreements:"],
-            list: [
-              "Supabase: database, authentication and private file storage.",
-              "OpenAI: AI features such as the assistant, import reading and study tools.",
-              "Stripe: web payments.",
-              "RevenueCat, Apple and Google: in-app subscriptions on mobile.",
-              "Vercel: hosting for the website and web app.",
-              "Sentry: error monitoring.",
-            ],
-          },
-          {
-            heading: "International transfers",
-            body: [
-              "Some providers may process data outside the European Economic Area. Where this happens we rely on appropriate safeguards such as the European Commission’s Standard Contractual Clauses.",
-            ],
-          },
-          {
-            heading: "How long we keep data",
-            body: [
-              "We keep your data while your account is active. When you delete your account, we delete your data as described on the account deletion page, except where we must keep limited records by law (for example payment records).",
-            ],
-          },
-          {
-            heading: "Your rights",
-            body: [
-              "You can access, correct, export or delete your data, restrict or object to processing, and withdraw consent at any time. Many of these are available directly in the app’s settings. You also have the right to complain to a data protection authority; in Latvia this is the Data State Inspectorate (Datu valsts inspekcija).",
-            ],
-          },
-          {
-            heading: "Security",
-            body: [
-              "Data is encrypted in transit, files are kept in private storage, and row-level access control ensures each account can only reach its own data. No system is perfectly secure, but we work to protect your data and will notify you and the authorities of a breach where the law requires.",
-            ],
-          },
-          {
-            heading: "Changes and contact",
-            body: [
-              `We will update this policy as ${brand.name} develops and tell you about significant changes in the app. Questions can be sent using the details on our contact page.`,
-            ],
-          },
-        ],
-      },
-
-      terms: {
-        title: "Terms of Service",
-        description: `The rules for using ${brand.name}.`,
-        intro: `These terms apply when you use the ${brand.name} apps and website. Please read them together with the Privacy Policy.`,
-        sections: [
-          {
-            heading: `Using ${brand.name}`,
-            body: [
-              `${brand.name} is a personal planning and study tool for students. You need to be at least 13 to create an account. If you are under 18, please make sure a parent or guardian is happy for you to use ${brand.name}.`,
-            ],
-          },
-          {
-            heading: "Your account",
-            body: [
-              "Keep your sign-in details safe and tell us if you think someone else has accessed your account. You are responsible for activity on your account.",
-            ],
-          },
-          {
-            heading: "Your content",
-            body: [
-              `Tasks, notes and files you add stay yours. You give us permission to store and process them only to provide ${brand.name} to you. Only import material you are allowed to use.`,
-            ],
-          },
-          {
-            heading: "Acceptable use",
-            body: ["Please don’t:"],
-            list: [
-              `use ${brand.name} to break the law or your school’s rules;`,
-              "upload other people’s personal data without a good reason;",
-              "try to access other accounts or disrupt the service;",
-              `use automated tools to scrape or overload ${brand.name}.`,
-            ],
-          },
-          {
-            heading: "AI features",
-            body: [
-              `AI suggestions can be wrong or incomplete. Check important information, such as deadlines and test topics, with your teacher or school. ${brand.name} helps you learn; it is not a tool for submitting work that isn’t yours.`,
-            ],
-          },
-          {
-            heading: "School systems and third parties",
-            body: [
-              `${brand.name} is independent and is not affiliated with E-klase or any other school system. Third-party services you connect, such as calendars, are governed by their own terms.`,
-            ],
-          },
-          {
-            heading: "Subscriptions",
-            body: ["Premium subscriptions are covered by our Subscription terms."],
-          },
-          {
-            heading: "Ending your use",
-            body: [
-              `You can stop using ${brand.name} and delete your account at any time. We may suspend accounts that seriously or repeatedly break these terms, and will explain why where we can.`,
-            ],
-          },
-          {
-            heading: "Liability",
-            body: [
-              `We work to keep ${brand.name} available and accurate but provide it as it is. To the extent the law allows, we are not liable for indirect losses such as a missed deadline. Nothing in these terms limits your rights as a consumer.`,
-            ],
-          },
-          {
-            heading: "Law and changes",
-            body: [
-              "These terms are governed by the laws of the Republic of Latvia, without affecting the mandatory consumer protections of the country you live in. We will give notice of significant changes in the app.",
-            ],
-          },
-        ],
-      },
-
-      cookies: {
-        title: "Cookie Policy",
-        description: `Which cookies the ${brand.name} website uses and why.`,
-        intro: `This page explains the cookies and similar technologies used on the ${brand.name} marketing website.`,
-        sections: [
-          {
-            heading: "What we use today",
-            body: ["This website uses one strictly necessary cookie:"],
-            list: [`${brand.slug}-locale: remembers the language you chose (English or Latvian). Kept for up to 12 months.`],
-          },
-          {
-            heading: "What we don’t use",
-            body: [
-              "This website does not use advertising cookies, cross-site tracking or third-party analytics cookies. If we ever add optional analytics, we will ask for your consent first and update this page.",
-            ],
-          },
-          {
-            heading: `The ${brand.name} app`,
-            body: [
-              "When you sign in to the web app, it uses essential cookies to keep you signed in securely. These are required for the app to work.",
-            ],
-          },
-          {
-            heading: "Managing cookies",
-            body: [
-              "You can delete or block cookies in your browser settings. If you block the language cookie, the site will choose a language from your browser settings each time you visit.",
-            ],
-          },
-        ],
-      },
-
-      subscriptionTerms: {
-        title: "Subscription terms",
-        description: `How ${brand.name} Premium billing, renewal and cancellation work.`,
-        intro: `These terms explain how paid ${brand.name} Premium subscriptions work. The Free plan does not require payment.`,
-        sections: [
-          {
-            heading: "Plans and prices",
-            body: [
-              `${brand.name} Premium costs €4.99 per month or €39.99 per year. Prices are shown in euros; applicable taxes are shown before you pay.`,
-            ],
-          },
-          {
-            heading: "Renewal",
-            body: [
-              "Subscriptions renew automatically at the end of each period until you cancel. We will tell you in advance if the price changes, and you can cancel before the new price applies.",
-            ],
-          },
-          {
-            heading: "Cancelling",
-            body: [
-              "You can cancel at any time. Premium stays active until the end of the period you paid for; after that your account moves to the Free plan and your data stays.",
-              "If you subscribed on the web, cancel in Settings, then Subscription. If you subscribed through the App Store or Google Play, cancel in your store account settings.",
-            ],
-          },
-          {
-            heading: "Right of withdrawal",
-            body: [
-              "If you are a consumer in the EU, you may have the right to withdraw from a purchase within 14 days. When you ask for Premium to start immediately, you acknowledge that this right may be affected once the service has been provided. Store purchases follow the refund rules of the App Store or Google Play.",
-            ],
-          },
-          {
-            heading: "Usage limits",
-            body: [
-              "Premium offers higher AI usage limits than Free; it does not offer unlimited usage. Current limits are shown in the app and may change with notice.",
-            ],
-          },
-          {
-            heading: "Under 18",
-            body: ["If you are under 18, please ask a parent or guardian before buying a subscription."],
-          },
-        ],
-      },
-
-      accountDeletion: {
-        title: "Account deletion",
-        description: `How to delete your ${brand.name} account and what happens to your data.`,
-        intro: `You can delete your ${brand.name} account at any time. This page explains how and what happens next.`,
-        sections: [
-          {
-            heading: "How to delete your account",
-            body: [`In the ${brand.name} app or web app:`],
-            list: [
-              "Open Settings and choose Account.",
-              "Select Delete account.",
-              "Confirm. You may be asked to sign in again for security.",
-            ],
-          },
-          {
-            heading: "What is deleted",
-            body: [
-              "Your profile, tasks, tests, timetable, events, study sessions, grades, notes, imports, flashcards and AI history. Connected calendars are disconnected and their access tokens removed.",
-            ],
-          },
-          {
-            heading: "When it happens",
-            body: [
-              "Your account is removed from active systems straight away. Copies in encrypted backups are erased as backups rotate, within 30 days.",
-            ],
-          },
-          {
-            heading: "What we may keep",
-            body: [
-              "Limited records we are required to keep by law, such as payment and invoice records, and security logs needed to prevent abuse. These are not used for anything else.",
-            ],
-          },
-          {
-            heading: "Subscriptions bought in app stores",
-            body: [
-              "Deleting your account does not cancel App Store or Google Play billing. Please cancel the subscription in your store settings too.",
-            ],
-          },
-          {
-            heading: "If you can’t sign in",
-            body: [
-              "Contact us using the details on the contact page from the email address linked to your account, and we will verify the request before deleting the account.",
-            ],
-          },
-        ],
-      },
-    },
+    legal: legalEn,
   },
 };
 
 export type Messages = typeof en;
 
-export interface DocSection {
-  heading: string;
-  body: string[];
-  list?: string[];
-}
-
-export interface LegalDoc {
-  title: string;
-  description: string;
-  intro: string;
-  sections: DocSection[];
-}
+export type { DocSection, LegalDoc } from "./types";
 
 export type HelpArticle = Messages["pages"]["help"]["articles"][number];

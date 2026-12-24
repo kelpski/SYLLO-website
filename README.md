@@ -99,6 +99,37 @@ from it. A rename = edit `brand.ts` (and the logo artwork in `components/Logo.ts
 if the mark changes). The old `syllo-locale` cookie is still read as a fallback (`brand.legacySlugs`).
 Brand source artwork lives in `SYLLO-app/packages/design-tokens/brand/zerrlo-*.svg`.
 
+### Reviews (hidden until real)
+
+Reviews live in `src/content/reviews.ts`. The list ships **empty**, and while it is empty the
+homepage section, the `/reviews` page (404), its footer link, its sitemap entry and the
+AggregateRating JSON-LD are all left out.
+
+To add a review:
+
+1. It must be a **real** review from a real user. Never invent, "improve" or sample reviews.
+2. Get the reviewer's **written consent** to publish their words with the exact name and role shown
+   (for reviewers under 16, also a parent's or guardian's consent). Keep the consent record (email or
+   form) outside this repository.
+3. Add an entry: `name` (as approved, e.g. "Elīna K."), `role` (e.g. "11th grade student, Riga"),
+   `quote` (as written), `rating` 1–5, `date` (ISO), `locale` ("en" or "lv") and `consent: true`.
+4. Rebuild. The section, page, link, sitemap entry and rating appear automatically.
+
+`tests/fixtures/reviews.ts` is a test-only fixture; never copy it into `src/`.
+
+### Legal pages and operator details
+
+Legal texts are in `src/messages/legal/{en,lv}.ts` (drafts pending legal review). The operator's
+company name, registration number, address and contact email come from `src/legal.ts`, which still
+holds visible `[… — to be added]` placeholders. Fill them in (and set `NEXT_PUBLIC_CONTACT_EMAIL`)
+before launch, then have the texts reviewed by a lawyer.
+
+### Brand kit
+
+`public/brand/` holds the logo, mark, app icon, social banners and thumbnails (PNG) plus the source
+SVGs, listed on the `/brand` press-kit page (linked from the footer). Regenerate the PNGs with
+`node scripts/generate-brand.mjs` after changing the artwork or the slogan in `src/brand.ts`.
+
 ### Accessibility and motion
 
 Scroll stories use sticky sections and scroll-linked progress, never scroll hijacking. With

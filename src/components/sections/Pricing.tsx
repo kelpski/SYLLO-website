@@ -13,6 +13,9 @@ import {
   type BillingPeriod,
 } from "@/lib/pricing";
 import { fill } from "@/lib/format";
+import { radioKeyDown } from "@/lib/radio-keys";
+
+const PERIODS: readonly BillingPeriod[] = ["monthly", "annual"];
 import { SectionHeader } from "@/components/SectionHeader";
 
 export function Pricing({
@@ -37,14 +40,16 @@ export function Pricing({
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeader id="pricing-title" title={t.title} body={t.body} />
           <div role="radiogroup" aria-label={t.periodLabel} className="segmented self-start lg:self-auto">
-            {(["monthly", "annual"] as BillingPeriod[]).map((p) => (
+            {PERIODS.map((p) => (
               <button
                 key={p}
                 type="button"
                 role="radio"
                 aria-checked={period === p}
+                tabIndex={period === p ? 0 : -1}
                 data-testid={`billing-${p}`}
                 onClick={() => setPeriod(p)}
+                onKeyDown={(e) => radioKeyDown(e, PERIODS, period, setPeriod)}
                 className={`flex items-center gap-2 ${period === p ? "bg-white/[0.09]" : "hover:text-ink"}`}
               >
                 {p === "monthly" ? t.monthly : t.annual}

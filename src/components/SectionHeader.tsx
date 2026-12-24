@@ -13,7 +13,7 @@ export function SectionHeader({
   children?: React.ReactNode;
 }) {
   return (
-    <div className={split ? "grid gap-5 lg:grid-cols-2 lg:items-end lg:gap-10" : "max-w-[720px]"}>
+    <div className={split ? "grid grid-cols-1 gap-5 lg:grid-cols-2 lg:items-end lg:gap-10" : "max-w-[720px]"}>
       <h2
         id={id}
         className="max-w-[18ch] text-[length:var(--text-h2)] leading-[var(--text-h2--line-height)] font-semibold tracking-[var(--text-h2--letter-spacing)] text-balance"

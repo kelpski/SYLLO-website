@@ -5,6 +5,7 @@ import type { Locale } from "@/lib/i18n";
 import { localePath } from "@/lib/i18n";
 import { socialLinks } from "@/lib/env";
 import { fill } from "@/lib/format";
+import { publishableReviews } from "@/content/reviews";
 import type { Messages } from "@/messages/en";
 
 export function Footer({ locale, m }: { locale: Locale; m: Messages }) {
@@ -17,6 +18,8 @@ export function Footer({ locale, m }: { locale: Locale; m: Messages }) {
         { href: p("/"), label: t.links.product },
         { href: p("/#widgets"), label: t.links.widgets },
         { href: p("/#pricing"), label: t.links.pricing },
+        // Shown only once real reviews exist.
+        ...(publishableReviews().length ? [{ href: p("/reviews"), label: m.reviews.footerLink }] : []),
       ],
     },
     {
@@ -24,6 +27,7 @@ export function Footer({ locale, m }: { locale: Locale; m: Messages }) {
       links: [
         { href: p("/about"), label: t.links.about },
         { href: p("/contact"), label: t.links.contact },
+        { href: p("/brand"), label: t.links.press },
       ],
     },
     {

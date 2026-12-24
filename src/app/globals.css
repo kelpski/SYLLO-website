@@ -53,6 +53,9 @@
 
 @layer base {
   html {
+    /* Safety net only: the layout itself is fixed so nothing is wider than the viewport
+       (tests/layout.spec.ts asserts this with this rule disabled). */
+    overflow-x: clip;
     color-scheme: dark;
     background: var(--color-bg);
     -webkit-text-size-adjust: 100%;
@@ -73,6 +76,20 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+  }
+
+  /* Long Latvian compounds must wrap instead of pushing the page sideways. */
+  h1,
+  h2,
+  h3,
+  p,
+  li,
+  dd {
+    overflow-wrap: break-word;
+  }
+  h1,
+  h2 {
+    hyphens: auto;
   }
 
   ::selection {

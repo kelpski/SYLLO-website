@@ -20,7 +20,7 @@ export default async function HelpPage({ params }: PageProps<"/[lang]/help">) {
   return (
     <PageShell title={t.title} lead={t.lead}>
       <h2 className="sr-only">{t.articlesTitle}</h2>
-      <ul className="grid gap-3 md:grid-cols-2">
+      <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
         {t.articles.map((a) => (
           <li key={a.slug}>
             <Link

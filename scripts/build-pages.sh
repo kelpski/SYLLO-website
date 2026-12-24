@@ -26,12 +26,17 @@ BRAND_TAGLINE="$(cd "$ROOT" && node --experimental-strip-types --no-warnings -e 
 restore() {
   [ -f "$ASIDE/proxy.ts" ] && mv "$ASIDE/proxy.ts" "$ROOT/src/proxy.ts"
   [ -d "$ASIDE/rest" ] && mv "$ASIDE/rest" "$ROOT/src/app/[lang]/[...rest]"
+  [ -d "$ASIDE/reviews" ] && mv "$ASIDE/reviews" "$ROOT/src/app/[lang]/reviews"
   rm -rf "$ASIDE"
 }
 trap restore EXIT
 
 mv "$ROOT/src/proxy.ts" "$ASIDE/proxy.ts"
 mv "$ROOT/src/app/[lang]/[...rest]" "$ASIDE/rest"
+
+# The /reviews page only exists once real reviews are added (static export can't build an empty route).
+REVIEW_COUNT="$(cd "$ROOT" && node --experimental-strip-types --no-warnings -e 'import("./src/content/reviews.ts").then((m) => console.log(m.publishableReviews().length))')"
+if [ "$REVIEW_COUNT" = "0" ]; then mv "$ROOT/src/app/[lang]/reviews" "$ASIDE/reviews"; fi
 
 (cd "$ROOT" && PAGES_BASE_PATH="$BASE" NEXT_PUBLIC_SITE_URL="$SITE" npx next build)
 

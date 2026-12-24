@@ -13,6 +13,8 @@ import { links, siteUrl } from "@/lib/env";
 import { pageMetadata } from "@/lib/seo";
 import { PREMIUM_ANNUAL_EUR, PREMIUM_MONTHLY_EUR } from "@/lib/pricing";
 import { JsonLd } from "@/components/JsonLd";
+import { Reviews } from "@/components/sections/Reviews";
+import { averageRating, publishableReviews } from "@/content/reviews";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
@@ -26,6 +28,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   if (!hasLocale(lang)) notFound();
   const m = getMessages(lang);
 
+  const reviewList = publishableReviews();
   const softwareJsonLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -35,6 +38,18 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
     description: m.meta.description,
     url: `${siteUrl}/${lang}`,
     inLanguage: ["en", "lv"],
+    // Only real, consented reviews ever produce a rating.
+    ...(reviewList.length
+      ? {
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: averageRating(reviewList),
+            reviewCount: reviewList.length,
+            bestRating: 5,
+            worstRating: 1,
+          },
+        }
+      : {}),
     offers: [
       { "@type": "Offer", name: m.pricing.free.name, price: "0", priceCurrency: "EUR" },
       {
@@ -86,6 +101,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
+      <Reviews reviews={reviewList} t={m.reviews} locale={lang} />
       <Pricing t={m.pricing} locale={lang} signUpHref={links.signUp} termsHref={localePath(lang, "/subscription-terms")} />
       <Faq t={m.faq} />
       <FinalCta t={m.cta} />

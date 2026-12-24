@@ -20,6 +20,13 @@ export function pageMetadata(
   description: string,
 ): Metadata {
   const m = getMessages(locale);
+  // A static PNG from the brand kit: absolute (keeps the Pages base path) and served with a .png type.
+  const ogImage = {
+    url: `${siteUrl}/brand/${brand.slug}-og-${locale}-1200x630.png`,
+    width: 1200,
+    height: 630,
+    alt: m.meta.ogAlt,
+  };
   const fullTitle = title ? `${title} — ${brand.name}` : m.meta.title;
   return {
     title: title ? { absolute: fullTitle } : { absolute: m.meta.title },
@@ -33,7 +40,8 @@ export function pageMetadata(
       url: `${siteUrl}/${locale}${path === "/" ? "" : path}`,
       locale: ogLocale[locale],
       alternateLocale: locales.filter((l) => l !== locale).map((l) => ogLocale[l]),
+      images: [ogImage],
     },
-    twitter: { card: "summary_large_image", title: fullTitle, description },
+    twitter: { card: "summary_large_image", title: fullTitle, description, images: [ogImage.url] },
   };
 }

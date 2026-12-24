@@ -1,6 +1,7 @@
 import { FilePenLine } from "lucide-react";
 import type { DocSection, LegalDoc, Messages } from "@/messages/en";
 import { PageShell } from "./PageShell";
+import { legal } from "@/legal";
 
 export function slugify(text: string) {
   return text
@@ -17,7 +18,7 @@ export function DocSections({ sections }: { sections: DocSection[] }) {
       {sections.map((s) => (
         <section key={s.heading} aria-labelledby={slugify(s.heading)}>
           <h2 id={slugify(s.heading)}>{s.heading}</h2>
-          {s.body.map((p) => (
+          {s.body?.map((p) => (
             <p key={p}>{p}</p>
           ))}
           {s.list && (
@@ -27,6 +28,11 @@ export function DocSections({ sections }: { sections: DocSection[] }) {
               ))}
             </ul>
           )}
+          {s.after?.map((p) => (
+            <p key={p} className="mt-3">
+              {p}
+            </p>
+          ))}
         </section>
       ))}
     </div>
@@ -63,6 +69,16 @@ export function LegalPage({ doc, common }: { doc: LegalDoc; common: Messages["co
       <p className="text-[0.875rem] text-ink-3">
         {common.lastUpdated}: {common.updatedDate}
       </p>
+      <dl className="mt-4 grid max-w-[68ch] gap-x-6 gap-y-1 rounded-[14px] border border-line px-5 py-4 text-[0.875rem] sm:grid-cols-[auto_1fr]">
+        <dt className="text-ink-3">{common.operator}</dt>
+        <dd className="text-ink-2">{legal.companyName}</dd>
+        <dt className="text-ink-3">{common.regNo}</dt>
+        <dd className="text-ink-2">{legal.regNo}</dd>
+        <dt className="text-ink-3">{common.address}</dt>
+        <dd className="text-ink-2">{legal.address}</dd>
+        <dt className="text-ink-3">{common.email}</dt>
+        <dd className="text-ink-2 [overflow-wrap:anywhere]">{legal.email}</dd>
+      </dl>
       <DocSections sections={doc.sections} />
     </PageShell>
   );

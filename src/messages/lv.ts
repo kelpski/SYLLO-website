@@ -5,6 +5,7 @@
  * Visi demo dati ir izdomāti: nav īsta skolēna, skolas, skolotāja vai stundu saraksta.
  */
 import { brand } from "@/brand";
+import { legalLv } from "./legal/lv";
 import type { Messages } from "./en";
 
 export const lv: Messages = {
@@ -39,6 +40,10 @@ export const lv: Messages = {
       "Šis dokuments ir darba melnraksts. Tas apraksta, kā plānojam, ka pakalpojums darbosies, un to vēl nav pārskatījis jurists. Pirms publiskās palaišanas tas tiks atjaunināts.",
     lastUpdated: "Pēdējās izmaiņas",
     updatedDate: "2026. gada 24. decembris",
+    operator: "Operators",
+    regNo: "Reģistrācijas nr.",
+    address: "Adrese",
+    email: "E-pasts",
     onThisPage: "Šajā lapā",
     backHome: "Atpakaļ uz sākumu",
     readMore: "Lasīt rakstu",
@@ -300,6 +305,14 @@ export const lv: Messages = {
     ],
   },
 
+  reviews: {
+    title: "Ko saka skolēni",
+    pageTitle: "Atsauksmes",
+    description: "Atsauksmes no īstiem skolēniem, kas lieto lietotni.",
+    ratingLabel: "{rating} no 5",
+    footerLink: "Atsauksmes",
+  },
+
   cta: {
     title: "Visi kontroldarbi un plāni vienuviet.",
     subtitle: "Sāc bez maksas minūtes laikā.",
@@ -323,6 +336,7 @@ export const lv: Messages = {
       widgets: "Logrīki",
       pricing: "Cenas",
       about: "Par mums",
+      press: "Preses materiāli",
       contact: "Kontakti",
       help: "Palīdzības centrs",
       privacy: "Privātuma politika",
@@ -345,6 +359,39 @@ export const lv: Messages = {
       body: "Iespējams, saite ir novecojusi vai kļūdaina. Atgriezies sākumlapā vai apskati palīdzības centru.",
       home: "Uz sākumlapu",
       help: "Atvērt palīdzības centru",
+    },
+
+    brand: {
+      title: "Zīmols un preses materiāli",
+      description: `${brand.name} logotipi, lietotnes ikonas un baneri.`,
+      lead: `Oficiālie ${brand.name} logotipi, ikonas un baneri. Lūdzu, nepārzīmē, nepārkrāso un neizstiep logotipu, un atstāj ap to brīvu vietu, kas līdzinās Z augstumam.`,
+      groups: {
+        logo: "Logotips",
+        mark: "Zīme",
+        appIcon: "Lietotnes ikona",
+        social: "Sociālo tīklu baneri",
+        thumbnails: "Sīktēli",
+        vector: "Vektoru faili (SVG)",
+      },
+      download: "Lejupielādēt",
+      variantTerms: {
+        "transparent, for dark backgrounds": "caurspīdīgs, tumšam fonam",
+        "transparent, for light backgrounds": "caurspīdīgs, gaišam fonam",
+        "monochrome white": "vienkrāsains balts",
+        transparent: "caurspīdīgs",
+        light: "gaišs",
+        dark: "tumšs",
+        "Instagram post": "Instagram ieraksts",
+        "Instagram story": "Instagram stāsts",
+        "X header": "X galvene",
+        "Profile avatar": "Profila attēls",
+        "Monochrome mark SVG": "Vienkrāsaina zīme SVG",
+        "Mark SVG": "Zīme SVG",
+        "Wordmark SVG": "Vārdzīme SVG",
+        "App icon SVG": "Lietotnes ikona SVG",
+        "Splash SVG": "Sākuma ekrāns SVG",
+      },
+      nameNote: `Nosaukums: ${brand.name}, izrunā „ZER-lo”. Sauklis: ${brand.tagline.lv}`,
     },
 
     about: {
@@ -535,290 +582,6 @@ export const lv: Messages = {
       ],
     },
 
-    legal: {
-      privacy: {
-        title: "Privātuma politika",
-        description: `Kā ${brand.name} vāc, izmanto un aizsargā personas datus.`,
-        intro:
-          `Šī politika paskaidro, kādus personas datus ${brand.name} apstrādā, kāpēc un kādas izvēles tev ir. Mēs to rakstījām tā, lai to saprastu gan skolēni, gan vecāki.`,
-        sections: [
-          {
-            heading: "Kas mēs esam",
-            body: [
-              `${brand.name} ir pārzinis personas datiem, kas tiek apstrādāti ${brand.name} lietotnēs un vietnē. Pilna informācija par juridisko personu un reģistrāciju tiks pievienota pirms publiskās palaišanas.`,
-            ],
-          },
-          {
-            heading: "Kādus datus mēs vācam",
-            body: [`Mēs vācam tikai to, kas vajadzīgs ${brand.name} darbībai:`],
-            list: [
-              "Konta dati: e-pasta adrese, attēlojamais vārds, valoda, klase un vecuma apstiprinājums.",
-              "Tevis pievienotie mācību dati: uzdevumi, kontroldarbi, stundu saraksts, atzīmes, piezīmes un mācību sesijas.",
-              "Importi: ekrānuzņēmumi, PDF un teksts, ko izvēlies importēt. Ekrānuzņēmumi pēc apstrādes pēc noklusējuma tiek dzēsti.",
-              "Kalendāra savienojumi: Google vai Outlook piekļuves pilnvaras, tikai ja tos pievieno.",
-              "Maksājuma statuss: vai tev ir Premium abonements. Kartes datus apstrādā mūsu maksājumu pakalpojumu sniedzēji, un tie nenonāk mūsu serveros.",
-              "Tehniskie dati: ierīces veids, lietotnes versija, kļūdu ziņojumi un drošības žurnāli.",
-            ],
-          },
-          {
-            heading: "Kā mēs tos izmantojam",
-            body: [
-              "Lai nodrošinātu pakalpojumu (plānošanu, atgādinājumus, sinhronizāciju un tevis pieprasītās AI funkcijas), lai uzturētu kontus drošus, novērstu kļūdas un izpildītu juridiskos pienākumus. Mēs neizmantojam tavus datus reklāmai un tos nepārdodam.",
-            ],
-          },
-          {
-            heading: "Tiesiskais pamats",
-            body: [
-              `Mēs apstrādājam datus, lai izpildītu līgumu ar tevi, uz piekrišanas pamata, kur to lūdzam (piemēram, paziņojumiem un neobligātai AI apstrādei), mūsu leģitīmajās interesēs uzturēt ${brand.name} drošu un uzticamu, kā arī lai ievērotu likumus.`,
-            ],
-          },
-          {
-            heading: "Skolēni līdz 18 gadu vecumam",
-            body: [
-              `${brand.name} ir paredzēts skolēniem no 13 gadu vecuma. Ja tu esi jaunāks par vecumu, no kura savā valstī drīksti pats piekrist tiešsaistes pakalpojumiem, pirms tādu funkciju lietošanas, kas balstās uz piekrišanu, vajadzīga vecāka vai aizbildņa piekrišana. Lietotājiem līdz 18 gadiem maksājumi jāveic ar vecāka vai aizbildņa atļauju.`,
-            ],
-          },
-          {
-            heading: "AI apstrāde",
-            body: [
-              "AI funkcijas redz tikai to saturu, kas vajadzīgs tavam pieprasījumam, un tu vari ierobežot, kurus priekšmetus, piezīmes un importus asistents drīkst izmantot. AI rezultāts ir ieteikums; importētās skolotāju instrukcijas tiek saglabātas tieši tā, kā tu tās ievadīji.",
-            ],
-          },
-          {
-            heading: "Mūsu apstrādātāji",
-            body: ["Mēs izmantojam rūpīgi izvēlētus pakalpojumu sniedzējus, kas apstrādā datus mūsu vārdā saskaņā ar datu apstrādes līgumiem:"],
-            list: [
-              "Supabase: datubāze, autentifikācija un privāta failu krātuve.",
-              "OpenAI: AI funkcijas, piemēram, asistents, importu nolasīšana un mācību rīki.",
-              "Stripe: maksājumi tīmeklī.",
-              "RevenueCat, Apple un Google: abonementi mobilajās lietotnēs.",
-              "Vercel: vietnes un tīmekļa lietotnes mitināšana.",
-              "Sentry: kļūdu uzraudzība.",
-            ],
-          },
-          {
-            heading: "Datu nosūtīšana ārpus EEZ",
-            body: [
-              "Daži pakalpojumu sniedzēji var apstrādāt datus ārpus Eiropas Ekonomikas zonas. Šādos gadījumos mēs izmantojam atbilstošus aizsardzības pasākumus, piemēram, Eiropas Komisijas līguma standartklauzulas.",
-            ],
-          },
-          {
-            heading: "Cik ilgi glabājam datus",
-            body: [
-              "Mēs glabājam tavus datus, kamēr tavs konts ir aktīvs. Kad dzēs kontu, mēs dzēšam datus, kā aprakstīts konta dzēšanas lapā, izņemot gadījumus, kad likums prasa saglabāt ierobežotus ierakstus (piemēram, maksājumu ierakstus).",
-            ],
-          },
-          {
-            heading: "Tavas tiesības",
-            body: [
-              "Tu vari piekļūt saviem datiem, tos labot, eksportēt vai dzēst, ierobežot apstrādi vai iebilst pret to un jebkurā laikā atsaukt piekrišanu. Daudzas no šīm iespējām ir pieejamas tieši lietotnes iestatījumos. Tev ir arī tiesības iesniegt sūdzību datu aizsardzības iestādei; Latvijā tā ir Datu valsts inspekcija.",
-            ],
-          },
-          {
-            heading: "Drošība",
-            body: [
-              "Dati pārsūtīšanas laikā ir šifrēti, faili tiek glabāti privātā krātuvē, un piekļuves kontrole rindu līmenī nodrošina, ka katrs konts piekļūst tikai saviem datiem. Neviena sistēma nav pilnīgi droša, taču mēs strādājam, lai tavus datus aizsargātu, un par datu aizsardzības pārkāpumu informēsim tevi un iestādes, kur to prasa likums.",
-            ],
-          },
-          {
-            heading: "Izmaiņas un saziņa",
-            body: [
-              `Mēs atjaunināsim šo politiku, ${brand.name} attīstoties, un par būtiskām izmaiņām paziņosim lietotnē. Jautājumus vari sūtīt, izmantojot kontaktinformāciju mūsu kontaktu lapā.`,
-            ],
-          },
-        ],
-      },
-
-      terms: {
-        title: "Lietošanas noteikumi",
-        description: `${brand.name} lietošanas noteikumi.`,
-        intro: `Šie noteikumi attiecas uz ${brand.name} lietotņu un vietnes lietošanu. Lūdzu, lasi tos kopā ar privātuma politiku.`,
-        sections: [
-          {
-            heading: `${brand.name} lietošana`,
-            body: [
-              `${brand.name} ir personīgs plānošanas un mācību rīks skolēniem. Lai izveidotu kontu, tev jābūt vismaz 13 gadus vecam. Ja esi jaunāks par 18 gadiem, lūdzu, pārliecinies, ka vecāks vai aizbildnis piekrīt, ka lieto ${brand.name}.`,
-            ],
-          },
-          {
-            heading: "Tavs konts",
-            body: [
-              "Glabā savus pieslēgšanās datus drošībā un paziņo mums, ja domā, ka kāds cits ir piekļuvis tavam kontam. Tu esi atbildīgs par darbībām savā kontā.",
-            ],
-          },
-          {
-            heading: "Tavs saturs",
-            body: [
-              `Tevis pievienotie uzdevumi, piezīmes un faili paliek tavi. Tu atļauj mums tos glabāt un apstrādāt tikai tādēļ, lai sniegtu tev ${brand.name} pakalpojumu. Importē tikai tādus materiālus, kurus drīksti izmantot.`,
-            ],
-          },
-          {
-            heading: "Pieņemama lietošana",
-            body: [`Lūdzu, neizmanto ${brand.name}, lai:`],
-            list: [
-              "pārkāptu likumu vai savas skolas noteikumus;",
-              "bez pamatota iemesla augšupielādētu citu cilvēku personas datus;",
-              "mēģinātu piekļūt citiem kontiem vai traucētu pakalpojuma darbību;",
-              `ar automatizētiem rīkiem ievāktu datus no ${brand.name} vai to pārslogotu.`,
-            ],
-          },
-          {
-            heading: "AI funkcijas",
-            body: [
-              `AI ieteikumi var būt kļūdaini vai nepilnīgi. Svarīgu informāciju, piemēram, termiņus un kontroldarbu tēmas, pārbaudi pie skolotāja vai skolā. ${brand.name} palīdz mācīties; tas nav rīks, lai iesniegtu darbus, kas nav tavi.`,
-            ],
-          },
-          {
-            heading: "Skolu sistēmas un trešās puses",
-            body: [
-              `${brand.name} ir neatkarīgs un nav saistīts ar E-klasi vai citām skolu sistēmām. Uz trešo pušu pakalpojumiem, kurus pievieno, piemēram, kalendāriem, attiecas to pašu noteikumi.`,
-            ],
-          },
-          {
-            heading: "Abonementi",
-            body: ["Uz Premium abonementiem attiecas mūsu abonēšanas noteikumi."],
-          },
-          {
-            heading: "Lietošanas pārtraukšana",
-            body: [
-              `Tu vari pārtraukt lietot ${brand.name} un dzēst kontu jebkurā laikā. Mēs varam apturēt kontus, kas nopietni vai atkārtoti pārkāpj šos noteikumus, un, kur iespējams, paskaidrosim iemeslu.`,
-            ],
-          },
-          {
-            heading: "Atbildība",
-            body: [
-              `Mēs cenšamies, lai ${brand.name} būtu pieejams un precīzs, taču nodrošinām to tādu, kāds tas ir. Ciktāl to atļauj likums, mēs neatbildam par netiešiem zaudējumiem, piemēram, nokavētu termiņu. Nekas šajos noteikumos neierobežo tavas patērētāja tiesības.`,
-            ],
-          },
-          {
-            heading: "Piemērojamie likumi un izmaiņas",
-            body: [
-              "Šos noteikumus regulē Latvijas Republikas tiesību akti, neietekmējot tavas mītnes valsts obligātās patērētāju aizsardzības normas. Par būtiskām izmaiņām paziņosim lietotnē.",
-            ],
-          },
-        ],
-      },
-
-      cookies: {
-        title: "Sīkdatņu politika",
-        description: `Kuras sīkdatnes izmanto ${brand.name} vietne un kāpēc.`,
-        intro: `Šajā lapā paskaidrots, kādas sīkdatnes un līdzīgas tehnoloģijas izmanto ${brand.name} mārketinga vietne.`,
-        sections: [
-          {
-            heading: "Ko izmantojam šobrīd",
-            body: ["Šī vietne izmanto vienu obligāti nepieciešamu sīkdatni:"],
-            list: [`${brand.slug}-locale: atceras tevis izvēlēto valodu (latviešu vai angļu). Tiek glabāta līdz 12 mēnešiem.`],
-          },
-          {
-            heading: "Ko neizmantojam",
-            body: [
-              "Šī vietne neizmanto reklāmas sīkdatnes, izsekošanu starp vietnēm vai trešo pušu analītikas sīkdatnes. Ja kādreiz pievienosim neobligātu analītiku, vispirms lūgsim tavu piekrišanu un atjaunināsim šo lapu.",
-            ],
-          },
-          {
-            heading: `${brand.name} lietotne`,
-            body: [
-              "Kad pieslēdzies tīmekļa lietotnei, tā izmanto nepieciešamās sīkdatnes, lai tu droši paliktu pieslēdzies. Tās ir vajadzīgas lietotnes darbībai.",
-            ],
-          },
-          {
-            heading: "Sīkdatņu pārvaldība",
-            body: [
-              "Sīkdatnes vari dzēst vai bloķēt pārlūka iestatījumos. Ja bloķēsi valodas sīkdatni, vietne katrā apmeklējumā izvēlēsies valodu pēc tava pārlūka iestatījumiem.",
-            ],
-          },
-        ],
-      },
-
-      subscriptionTerms: {
-        title: "Abonēšanas noteikumi",
-        description: `Kā darbojas ${brand.name} Premium norēķini, atjaunošana un atcelšana.`,
-        intro: `Šie noteikumi paskaidro, kā darbojas maksas ${brand.name} Premium abonementi. Bezmaksas plānam maksājums nav vajadzīgs.`,
-        sections: [
-          {
-            heading: "Plāni un cenas",
-            body: [
-              `${brand.name} Premium maksā 4,99 € mēnesī vai 39,99 € gadā. Cenas norādītas eiro; piemērojamie nodokļi tiek parādīti pirms apmaksas.`,
-            ],
-          },
-          {
-            heading: "Atjaunošana",
-            body: [
-              "Abonements automātiski atjaunojas katra perioda beigās, līdz to atcel. Par cenas izmaiņām paziņosim iepriekš, un tu varēsi abonementu atcelt, pirms jaunā cena stājas spēkā.",
-            ],
-          },
-          {
-            heading: "Atcelšana",
-            body: [
-              "Abonementu vari atcelt jebkurā laikā. Premium paliek aktīvs līdz apmaksātā perioda beigām; pēc tam konts pāriet uz bezmaksas plānu, un tavi dati saglabājas.",
-              "Ja abonēji tīmeklī, atcel sadaļā „Iestatījumi” → „Abonements”. Ja abonēji caur App Store vai Google Play, atcel to sava veikala konta iestatījumos.",
-            ],
-          },
-          {
-            heading: "Atteikuma tiesības",
-            body: [
-              "Ja esi patērētājs ES, tev var būt tiesības atteikties no pirkuma 14 dienu laikā. Ja lūdz Premium aktivizēt nekavējoties, tu apzinies, ka pēc pakalpojuma sniegšanas sākuma šīs tiesības var tikt ierobežotas. Uz pirkumiem lietotņu veikalos attiecas App Store vai Google Play atmaksas noteikumi.",
-            ],
-          },
-          {
-            heading: "Lietošanas limiti",
-            body: [
-              "Premium piedāvā augstākus AI lietošanas limitus nekā bezmaksas plāns; tas nepiedāvā neierobežotu lietošanu. Pašreizējie limiti ir norādīti lietotnē, un par to izmaiņām paziņosim iepriekš.",
-            ],
-          },
-          {
-            heading: "Līdz 18 gadu vecumam",
-            body: ["Ja esi jaunāks par 18 gadiem, pirms abonementa iegādes, lūdzu, pajautā vecākam vai aizbildnim."],
-          },
-        ],
-      },
-
-      accountDeletion: {
-        title: "Konta dzēšana",
-        description: `Kā dzēst savu ${brand.name} kontu un kas notiek ar taviem datiem.`,
-        intro: `Savu ${brand.name} kontu vari dzēst jebkurā laikā. Šajā lapā paskaidrots, kā to izdarīt un kas notiek pēc tam.`,
-        sections: [
-          {
-            heading: "Kā dzēst kontu",
-            body: [`${brand.name} lietotnē vai tīmekļa lietotnē:`],
-            list: [
-              "Atver „Iestatījumi” un izvēlies „Konts”.",
-              "Izvēlies „Dzēst kontu”.",
-              "Apstiprini. Drošības nolūkos tev var lūgt pieslēgties vēlreiz.",
-            ],
-          },
-          {
-            heading: "Kas tiek dzēsts",
-            body: [
-              "Tavs profils, uzdevumi, kontroldarbi, stundu saraksts, notikumi, mācību sesijas, atzīmes, piezīmes, importi, kartītes un AI vēsture. Pievienotie kalendāri tiek atvienoti, un to piekļuves pilnvaras tiek dzēstas.",
-            ],
-          },
-          {
-            heading: "Kad tas notiek",
-            body: [
-              "Konts no aktīvajām sistēmām tiek dzēsts nekavējoties. Kopijas šifrētās rezerves kopijās tiek izdzēstas rezerves kopiju rotācijas gaitā 30 dienu laikā.",
-            ],
-          },
-          {
-            heading: "Ko mēs varam paturēt",
-            body: [
-              "Ierobežotus ierakstus, kas jāglabā saskaņā ar likumu, piemēram, maksājumu un rēķinu ierakstus, kā arī drošības žurnālus, kas vajadzīgi ļaunprātīgas izmantošanas novēršanai. Tie netiek izmantoti nekam citam.",
-            ],
-          },
-          {
-            heading: "Lietotņu veikalos iegādāti abonementi",
-            body: [
-              "Konta dzēšana neatceļ App Store vai Google Play norēķinus. Lūdzu, atcel abonementu arī sava veikala iestatījumos.",
-            ],
-          },
-          {
-            heading: "Ja nevari pieslēgties",
-            body: [
-              "Sazinies ar mums, izmantojot kontaktinformāciju kontaktu lapā, no e-pasta adreses, kas piesaistīta tavam kontam, un mēs pārbaudīsim pieprasījumu pirms konta dzēšanas.",
-            ],
-          },
-        ],
-      },
-    },
+    legal: legalLv,
   },
 };

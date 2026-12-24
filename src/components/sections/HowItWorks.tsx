@@ -20,20 +20,20 @@ function Diary({ t }: { t: T["diary"] }) {
         <span className="text-[12px] font-semibold text-[#374151]">{t.school}</span>
         <span className="text-[11px] text-[#6b7280]">{t.week}</span>
       </div>
-      <table className="w-full text-left text-[12px]">
+      <table className="w-full table-fixed text-left text-[12px]">
         <thead>
           <tr className="text-[#6b7280]">
-            <th scope="col" className="px-4 py-2 font-medium">{t.columns.subject}</th>
+            <th scope="col" className="w-[34%] px-4 py-2 font-medium max-[400px]:px-3">{t.columns.subject}</th>
             <th scope="col" className="px-2 py-2 font-medium">{t.columns.homework}</th>
-            <th scope="col" className="px-4 py-2 text-right font-medium">{t.columns.due}</th>
+            <th scope="col" className="w-[5.25rem] px-4 py-2 text-right font-medium max-[400px]:w-[4.5rem] max-[400px]:px-3">{t.columns.due}</th>
           </tr>
         </thead>
         <tbody>
           {t.rows.map((row) => (
             <tr key={row.subject} className="border-t border-[#eceef3]">
-              <td className="px-4 py-2.5 font-medium whitespace-nowrap">{row.subject}</td>
+              <td className="px-4 py-2.5 font-medium max-[400px]:px-3">{row.subject}</td>
               <td className="px-2 py-2.5 text-[#4b5563]">{row.homework}</td>
-              <td className="px-4 py-2.5 text-right text-[#4b5563]">{row.due}</td>
+              <td className="px-4 py-2.5 text-right text-[#4b5563] max-[400px]:px-3">{row.due}</td>
             </tr>
           ))}
         </tbody>
@@ -55,7 +55,7 @@ function ImportStep({ t, subjects }: { t: T; subjects: Messages["subjects"] }) {
   };
 
   return (
-    <div className="grid gap-5 md:grid-cols-[1.05fr_1fr] md:items-start">
+    <div className="grid grid-cols-1 gap-5 md:grid-cols-[1.05fr_1fr] md:items-start">
       <div className="relative">
         <Diary t={t.diary} />
         {state === "reading" && (
@@ -130,7 +130,7 @@ const KIND_TONE: Record<string, string> = {
 
 function CalendarStep({ t }: { t: T["calendar"] }) {
   return (
-    <div className="grid gap-5 md:grid-cols-[0.9fr_1.3fr]">
+    <div className="grid grid-cols-1 gap-5 md:grid-cols-[0.9fr_1.3fr]">
       <div>
         <p className="mb-3 text-[0.875rem] font-[560] text-ink">{t.title}</p>
         <ul className="flex flex-col gap-2">
@@ -189,7 +189,7 @@ function CalendarStep({ t }: { t: T["calendar"] }) {
 function TogetherStep({ t, widget }: { t: T["together"]; widget: Messages["hero"]["widget"] }) {
   const [done, setDone] = useState<Record<number, boolean>>({});
   return (
-    <div className="grid items-start gap-6 sm:grid-cols-[1fr_auto]">
+    <div className="grid grid-cols-1 items-start gap-6 sm:grid-cols-[1fr_auto]">
       <div>
         <p className="mb-3 text-[0.875rem] font-[560] text-ink">{t.listTitle}</p>
         <ul className="flex flex-col gap-2">
@@ -260,7 +260,7 @@ export function HowItWorks({
   return (
     <section id="how" data-nav="how" aria-labelledby="how-title" className="py-24 sm:py-32">
       <div className="container-page">
-        <div className="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
           <h2
             id="how-title"
             className="max-w-[16ch] text-[length:var(--text-h2)] leading-[var(--text-h2--line-height)] font-semibold tracking-[var(--text-h2--letter-spacing)] text-balance"
@@ -270,7 +270,7 @@ export function HowItWorks({
           <p className="max-w-[52ch] text-[length:var(--text-lead)] leading-[var(--text-lead--line-height)] text-ink-2">{t.body}</p>
         </div>
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.6fr)]">
+        <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.6fr)]">
           <div role="tablist" aria-label={t.stepsLabel} aria-orientation="vertical" className="flex flex-col gap-2">
             {t.steps.map((s, i) => {
               const selected = step === i;

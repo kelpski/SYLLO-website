@@ -36,3 +36,8 @@ const socialCandidates: Array<{ key: SocialKey; label: string; url: string | nul
 export const socialLinks = socialCandidates.filter(
   (s): s is { key: SocialKey; label: string; url: string } => s.url !== null,
 );
+
+/** Prefix for files served from /public (GitHub Pages serves the site under a sub-path). */
+export function publicAsset(path: string): string {
+  return `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
+}

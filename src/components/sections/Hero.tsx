@@ -77,7 +77,7 @@ function HomeWidget({ t, progress }: { t: Messages["hero"]["widget"]; progress: 
     <motion.div
       aria-hidden
       style={{ opacity, y }}
-      className="absolute top-[57%] left-[10%] sm:left-[2%] z-30 w-[176px] rounded-[26px] border border-white/10 bg-[#1d2442]/90 p-4 shadow-[0_24px_50px_-20px_rgb(0_0_0/0.9)] backdrop-blur-xl"
+      className="absolute top-[57%] left-[17%] min-[380px]:left-[10%] sm:left-[2%] z-30 w-[176px] rounded-[26px] border border-white/10 bg-[#1d2442]/90 p-4 shadow-[0_24px_50px_-20px_rgb(0_0_0/0.9)] backdrop-blur-xl"
     >
       <p className="flex items-center gap-1.5 text-[12px] font-[560] text-lavender">
         <GraduationCap size={14} /> {t.label}

@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { siteUrl } from "@/lib/env";
 import { locales } from "@/lib/i18n";
 import { en } from "@/messages/en";
+import { publishableReviews } from "@/content/reviews";
 
 // Generated once at build time (also required for the static GitHub Pages export).
 export const dynamic = "force-static";
@@ -17,6 +18,8 @@ const PATHS = [
   "/cookies",
   "/subscription-terms",
   "/account-deletion",
+  "/brand",
+  ...(publishableReviews().length ? ["/reviews"] : []),
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

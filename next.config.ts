@@ -12,6 +12,8 @@ const isPagesBuild = pagesBasePath !== undefined;
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Lets plain <a>/<img> links to files in /public include the GitHub Pages base path.
+  env: { NEXT_PUBLIC_BASE_PATH: pagesBasePath ?? "" },
   ...(isPagesBuild
     ? {
         output: "export" as const,
