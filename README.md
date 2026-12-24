@@ -113,6 +113,23 @@ and say so on the page. Before launch, add the legal entity details, confirm the
 (Supabase, OpenAI, Stripe, RevenueCat, Apple/Google, Vercel, Sentry) and retention periods, and have
 them reviewed.
 
+## Deployment (GitHub Pages)
+
+The site is live at https://kelpski.github.io/SYLLO-website/, served from the `gh-pages` branch.
+To publish a new version, build the static copy and push it to that branch:
+
+```bash
+PAGES_BASE_PATH=/SYLLO-website SITE_URL=https://kelpski.github.io/SYLLO-website bash scripts/build-pages.sh
+```
+
+The output lands in `out-pages/`. In this static mode the language redirect runs in the
+browser and custom response headers are not sent (GitHub Pages cannot send them).
+
+## Discord change log
+
+`.github/workflows/discord-log.yml` posts a short summary of every push (except `gh-pages`)
+to Discord. The webhook link lives in the `DISCORD_WEBHOOK_URL` repository secret, never in code.
+
 ## Deployment (Vercel)
 
 1. Import this repository in Vercel. The framework preset is Next.js and the install command is `pnpm install`.
