@@ -1,25 +1,25 @@
 /**
- * English copy for the Syllo marketing website.
+ * English copy for the marketing website.
  * `lv.ts` must implement exactly the same shape (enforced by the `Messages` type).
+ * The product name always comes from `brand` (src/brand.ts) so a rename is one line.
  * All demo content is fictional: no real student, school, teacher or timetable.
  */
+import { brand } from "@/brand";
 
 export const en = {
   meta: {
-    siteName: "Syllo",
-    title: "Syllo — School, organised.",
-    description:
-      "Syllo is a personal school assistant for students. Your homework, deadlines, timetable and personal schedule, intelligently planned.",
-    ogAlt: "Syllo — School, organised.",
+    siteName: `${brand.name}`,
+    title: `${brand.name} — ${brand.tagline.en}`,
+    description: `${brand.name} puts your homework, tests and personal calendar in one place, with your next test and tomorrow's homework on your phone's home screen.`,
+    ogAlt: `${brand.name} — ${brand.tagline.en}`,
   },
 
   nav: {
     primary: "Main navigation",
     skip: "Skip to content",
-    home: "Syllo home",
-    features: "Features",
+    home: `${brand.name} home`,
     how: "How it works",
-    ai: "AI Assistant",
+    widgets: "Widgets",
     pricing: "Pricing",
     faq: "FAQ",
     signIn: "Sign in",
@@ -32,11 +32,12 @@ export const en = {
   common: {
     interactiveDemo: "Interactive demo",
     fictional: "Fictional example data",
+    premium: "Premium",
     draftNotice: "Draft — pending legal review",
     draftBody:
-      "This document is a working draft. It describes how we intend Syllo to work and has not yet been reviewed by a lawyer. It will be updated before public launch.",
+      "This document is a working draft. It describes how we intend the service to work and has not yet been reviewed by a lawyer. It will be updated before public launch.",
     lastUpdated: "Last updated",
-    updatedDate: "21 December 2026",
+    updatedDate: "24 December 2026",
     onThisPage: "On this page",
     backHome: "Back to home",
     readMore: "Read article",
@@ -57,80 +58,60 @@ export const en = {
     computing: "Computing",
   },
 
-  /** The Syllo mobile dashboard shown inside the hero phone. */
+  /** The mobile dashboard shown inside the hero phone. */
   phone: {
     time: "14:05",
     greeting: "Good afternoon, Elza.",
     date: "Tuesday, 3 March",
     progressTitle: "Today",
     progressValue: "3 of 5 done",
-    aiLabel: "Suggested next",
-    aiBody: "Start the Biology worksheet now. 40 minutes fits before boxing at 18:00.",
-    aiAction: "Start session",
-    prioritiesTitle: "Priorities",
+    nextLabel: "Next test",
+    nextTitle: "Mathematics, chapter 4",
+    nextMeta: "Thursday, in 2 days",
+    nextAction: "Revise",
+    listTitle: "Coming up",
     seeAll: "See all",
     priorities: [
-      { id: "math", title: "Mathematics test", meta: "Thursday, chapter 4", tone: "indigo" },
+      { id: "math", title: "Mathematics test", meta: "Thursday", tone: "indigo" },
       { id: "biology", title: "Biology worksheet", meta: "Due tomorrow", tone: "amber" },
-      { id: "study", title: "Study session", meta: "16:00–16:45", tone: "sky" },
-      { id: "boxing", title: "Boxing training", meta: "18:00–19:30", tone: "coral" },
+      { id: "english", title: "English vocabulary", meta: "Due tomorrow", tone: "sky" },
+      { id: "boxing", title: "Boxing training", meta: "Today 18:00", tone: "coral" },
     ],
-    tabs: { home: "Home", calendar: "Calendar", ai: "Ask Syllo AI", tasks: "Tasks", insights: "Insights" },
+    tabs: { home: "Home", calendar: "Calendar", ai: "Ask the assistant", tasks: "Tasks", insights: "Insights" },
   },
 
   hero: {
-    title: "School, organised",
-    tagline: "Your homework, deadlines, timetable and personal schedule, intelligently planned.",
+    title: "School and your plans, in one place",
+    tagline: "Every test, tomorrow's homework and your own calendar together, with your next test right on your home screen.",
     ctaPrimary: "Get started free",
     ctaSecondary: "See how it works",
-    note: "Free to start. Bring in work from screenshots, text, PDFs or calendar files.",
-    phoneLabel: "Syllo mobile app: Elza’s dashboard for today",
+    note: "Bring in your E-klase homework with a screenshot or copied text. Automatic E-klase sync is coming.",
+    phoneLabel: "Mobile app: Elza's dashboard with her next test and tomorrow's homework",
     cards: {
       math: { title: "Mathematics test", meta: "Thursday" },
       biology: { title: "Biology homework", meta: "Due tomorrow" },
-      boxing: { title: "Boxing training", meta: "18:00" },
-      study: { title: "Study session", meta: "45 min" },
-      progress: { title: "Daily progress", meta: "60%" },
+      english: { title: "English vocabulary", meta: "Due tomorrow" },
+      boxing: { title: "Boxing training", meta: "From your calendar" },
     },
-  },
-
-  problem: {
-    title: "Too many deadlines. Too little time.",
-    body:
-      "Homework lives in the school diary, test dates in a group chat, training in your head and the timetable change on a note from this morning. Keeping it all straight is a job of its own.",
-    resolved: "Syllo pulls it into one calm view, sorted by what needs you first.",
-    stateScattered: "Scattered",
-    stateOrganised: "Organised",
-    groups: { today: "Today", tomorrow: "Tomorrow", week: "Later this week" },
-    items: [
-      { id: "chem", kind: "Assignment", title: "Chemistry: balance 10 equations", meta: "Due today", group: "today" },
-      { id: "room", kind: "Timetable change", title: "Physics moved to room 204", meta: "Lesson 3", group: "today" },
-      { id: "boxing", kind: "Personal", title: "Boxing training", meta: "18:00", group: "today" },
-      { id: "bio", kind: "Assignment", title: "Biology worksheet", meta: "Due tomorrow", group: "tomorrow" },
-      { id: "note", kind: "Teacher note", title: "Bring a calculator to Maths", meta: "Tomorrow", group: "tomorrow" },
-      { id: "math", kind: "Test", title: "Mathematics test, chapter 4", meta: "Thursday", group: "week" },
-      { id: "essay", kind: "Assignment", title: "Latvian essay, 400 words", meta: "Friday", group: "week" },
-      { id: "cinema", kind: "Personal", title: "Cinema with friends", meta: "Friday 19:00", group: "week" },
-    ],
+    widget: { label: "Next test", subject: "Mathematics", when: "Thursday", days: "in 2 days" },
   },
 
   how: {
-    title: "From school diary to a plan in three steps",
-    body:
-      "Syllo does not sync with E-klase yet. You stay in control of what comes in: snap a screenshot, paste text, upload a PDF or add a calendar file.",
+    title: "Everything in one place, in three steps",
+    body: "Bring in what school gives you, add your own calendar, and see it all together.",
     stepsLabel: "Steps",
     steps: [
       {
-        title: "Import your schoolwork",
-        body: "Take a screenshot of your diary or paste the text. Syllo reads the assignments and lets you check each one before saving.",
+        title: "Bring in your school info",
+        body: "Take a screenshot of your E-klase homework or copy the text. You check each task before it's saved. Automatic E-klase sync is coming.",
       },
       {
-        title: "Let Syllo organise your schedule",
-        body: "Lessons, training and plans go on one calendar. Syllo estimates effort and finds free time before each deadline.",
+        title: "Add your calendar",
+        body: "Training, lessons and plans from your personal calendar sit next to your schoolwork.",
       },
       {
-        title: "Follow your personalised plan",
-        body: "Each day starts with a short list of what matters. Finish something and the rest of the week adjusts.",
+        title: "See it all, right on your home screen",
+        body: "One view of every test and deadline, and a widget that shows your next test and tomorrow's homework.",
       },
     ],
     diary: {
@@ -148,147 +129,56 @@ export const en = {
     importAction: "Read screenshot",
     importing: "Reading screenshot…",
     importAgain: "Start over",
-    importDone: "4 assignments found. Check them, then save.",
+    importDone: "4 tasks found. Check them, then save.",
     extracted: [
-      { subject: "math", dueDay: 2, title: "Exercises 4.2–4.8, page 112", due: "Wednesday", minutes: 45 },
-      { subject: "biology", dueDay: 1, title: "Worksheet: Photosynthesis", due: "Tuesday", minutes: 40 },
-      { subject: "english", dueDay: 2, title: "Unit 6 vocabulary", due: "Wednesday", minutes: 30 },
-      { subject: "latvian", dueDay: 4, title: "Essay, 400 words", due: "Friday", minutes: 90 },
+      { subject: "math", title: "Exercises 4.2–4.8, page 112", due: "Wednesday" },
+      { subject: "biology", title: "Worksheet: Photosynthesis", due: "Tuesday" },
+      { subject: "english", title: "Unit 6 vocabulary", due: "Wednesday" },
+      { subject: "latvian", title: "Essay, 400 words", due: "Friday" },
     ],
-    estimated: "Estimated",
-    planTitle: "This week",
-    planDays: ["Mon", "Tue", "Wed", "Thu", "Fri"],
-    todayTitle: "Today’s plan",
-    todayItems: [
-      { title: "Biology worksheet", meta: "15:30–16:10" },
-      { title: "Maths exercises 4.2–4.8", meta: "16:20–17:05" },
-      { title: "Boxing training", meta: "18:00–19:30" },
-    ],
+    calendar: {
+      title: "Your calendars",
+      sources: [
+        { name: "Calendar file (.ics)", status: "available", statusLabel: "Available" },
+        { name: "Google Calendar", status: "configuration", statusLabel: "Requires setup" },
+        { name: "Outlook Calendar", status: "configuration", statusLabel: "Requires setup" },
+        { name: "E-klase sync", status: "planned", statusLabel: "Coming" },
+      ],
+      weekTitle: "This week",
+      days: ["Mon", "Tue", "Wed", "Thu", "Fri"],
+      items: [
+        { day: 0, kind: "homework", title: "Biology worksheet" },
+        { day: 1, kind: "event", title: "Boxing 18:00" },
+        { day: 1, kind: "homework", title: "Maths 4.2–4.8" },
+        { day: 2, kind: "event", title: "Piano 16:00" },
+        { day: 3, kind: "test", title: "Maths test" },
+        { day: 3, kind: "event", title: "Boxing 18:00" },
+        { day: 4, kind: "homework", title: "Latvian essay" },
+      ],
+      legend: { homework: "Homework", test: "Test", event: "Your calendar" },
+    },
+    together: {
+      listTitle: "Tomorrow",
+      items: [
+        { title: "Biology worksheet", meta: "Homework" },
+        { title: "English vocabulary", meta: "Homework" },
+        { title: "Boxing training", meta: "18:00" },
+      ],
+      widgetCaption: "On your home screen",
+    },
     privacyNote: "Screenshots are deleted after they are read, unless you choose to keep them.",
   },
 
-  planner: {
-    title: "A schedule that adapts to you",
-    body:
-      "Syllo places study sessions in your real free time: after lessons, around training, before each deadline. When your week changes, the plan changes with it.",
-    controlsLabel: "Change Elza’s week",
-    controls: {
-      training: "Add training on Wednesday 18:00",
-      missed: "Missed Monday’s evening session",
-      testMoved: "Maths test moved to Wednesday",
-    },
-    reset: "Reset week",
-    days: ["Mon", "Tue", "Wed", "Thu", "Fri"],
-    daysLong: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-    legend: { lesson: "Lessons", personal: "Personal", study: "Study session", done: "Done", missed: "Missed" },
-    events: { boxing: "Boxing", piano: "Piano lesson", cinema: "Cinema", training: "Training" },
-    tasks: {
-      "math-test": "Maths test revision",
-      "bio-hw": "Biology worksheet",
-      "eng-vocab": "English vocabulary",
-      "lv-essay": "Latvian essay",
-      "phys-lab": "Physics lab report",
-    },
-    deadlinesTitle: "Deadlines",
-    due: "Due",
-    summaryInitial: "{sessions} sessions planned, {hours} of study across the week.",
-    summaryChanged: "Re-planned: {moved} moved, {added} added, {removed} removed.",
-    summaryNoChange: "Nothing needed to move.",
-    unscheduled: "{task} needs {minutes} more min before its deadline.",
-    rules: [
-      "Earliest deadline first, then priority",
-      "Up to 2 hours of study a day",
-      "15-minute buffer around commitments",
-      "Big tasks are split across days",
-    ],
-    rulesTitle: "How this demo decides",
-    sessionLabel: "{task}, {day} {start}–{end}",
-  },
-
-  assistant: {
-    title: "Meet your personal school assistant",
-    body:
-      "Ask about your week in plain language, in English or Latvian. Syllo answers from your own tasks, timetable and plans, and you decide what it can see.",
-    pick: "Try a question",
-    you: "You",
-    syllo: "Syllo",
-    thinking: "Syllo is thinking",
-    placeholder: "Choose a question to try the demo",
-    inputNote: "Questions are pre-set in this demo",
-    disclaimer: "Scripted responses using fictional data. In the app, answers come from your own schedule.",
-    markDone: "Mark as done",
-    markOpen: "Mark as not done",
-    conversations: [
-      {
-        id: "before-training",
-        question: "What should I study before training?",
-        answer:
-          "You have about 1 hour 35 minutes before boxing at 18:00. Start with the Biology worksheet, because it’s due tomorrow, then do one Maths revision block for Thursday’s test.",
-        cards: [
-          { subject: "biology", title: "Biology worksheet", due: "Due tomorrow", minutes: 40 },
-          { subject: "math", title: "Maths: revise chapter 4", due: "Test on Thursday", minutes: 45 },
-        ],
-      },
-      {
-        id: "due-tomorrow",
-        question: "What’s due tomorrow?",
-        answer: "Two things are due tomorrow, Wednesday. The vocabulary should take about half an hour.",
-        cards: [
-          { subject: "english", title: "Unit 6 vocabulary", due: "Due tomorrow", minutes: 30 },
-          { subject: "math", title: "Exercises 4.2–4.8", due: "Due tomorrow", minutes: 45 },
-        ],
-      },
-      {
-        id: "plan-test",
-        question: "Plan my week around the Maths test",
-        answer:
-          "I’ve spread two hours of revision over Monday to Wednesday and kept Tuesday evening free for boxing. Want me to add a practice test on Wednesday?",
-        cards: [
-          { subject: "math", title: "Revision: functions", due: "Monday 16:20", minutes: 40 },
-          { subject: "math", title: "Revision: equations", due: "Tuesday 16:10", minutes: 40 },
-          { subject: "math", title: "Practice test", due: "Wednesday 17:15", minutes: 40 },
-        ],
-      },
-      {
-        id: "lv-tomorrow",
-        question: "Kādi mājasdarbi man ir uz rītdienu?",
-        answer: "Rītdienai tev ir divi mājasdarbi. Sāc ar bioloģiju, tā aizņems apmēram 40 minūtes.",
-        cards: [
-          { subject: "biology", title: "Darba lapa „Fotosintēze”", due: "Jānodod rīt", minutes: 40 },
-          { subject: "literature", title: "Izlasīt 45.–60. lpp.", due: "Jānodod rīt", minutes: 25 },
-        ],
-      },
-    ],
-  },
-
   widgets: {
-    title: "Your school day, at a glance",
-    body:
-      "Home screen widgets show what’s next without opening the app: today’s plan, your next lesson, progress, upcoming tests and a focus timer.",
+    title: "Your next test, on your home screen",
+    body: "See your next test and tomorrow's homework without opening the app. Pick the size that fits, in light or dark.",
+    premiumNote: "Home-screen widgets are part of Premium.",
     widgetLabel: "Widget",
     sizeLabel: "Size",
     appearanceLabel: "Appearance",
     sizes: { small: "Small", medium: "Medium", large: "Large" },
     appearances: { light: "Light", dark: "Dark" },
-    names: {
-      today: "Today",
-      next: "Next lesson",
-      progress: "Daily progress",
-      tests: "Upcoming tests",
-      focus: "Focus timer",
-    },
-    today: {
-      date: "Tue 3 March",
-      items: [
-        { title: "Biology worksheet", meta: "15:30" },
-        { title: "Maths revision", meta: "16:20" },
-        { title: "Boxing training", meta: "18:00" },
-        { title: "English vocabulary", meta: "20:00" },
-      ],
-      more: "+{count} more",
-    },
-    next: { subject: "Physics", time: "10:20", room: "Room 204", inMinutes: "in 12 min", after: "Then: Mathematics, 11:10" },
-    progress: { done: "3 of 5 done", streak: "Study streak: 4 days", left: "2 tasks left today" },
+    names: { tests: "Next test", homework: "Homework for tomorrow", today: "Today" },
     tests: {
       items: [
         { subject: "math", title: "Mathematics", when: "Thursday", days: "2 days" },
@@ -296,163 +186,32 @@ export const en = {
         { subject: "history", title: "History", when: "17 March", days: "14 days" },
       ],
     },
-    focus: { label: "Focus", start: "Start", pause: "Pause", resume: "Resume", reset: "Reset", task: "Maths revision" },
+    homework: {
+      date: "For Wednesday",
+      items: [
+        { subject: "biology", title: "Biology worksheet" },
+        { subject: "english", title: "English vocabulary" },
+        { subject: "math", title: "Maths 4.2–4.8" },
+        { subject: "literature", title: "Read pages 45–60" },
+      ],
+      more: "+{count} more",
+    },
+    today: {
+      date: "Tue 3 March",
+      items: [
+        { title: "Biology worksheet", meta: "Homework" },
+        { title: "Boxing training", meta: "18:00" },
+        { title: "English vocabulary", meta: "Homework" },
+        { title: "Call grandma", meta: "20:00" },
+      ],
+      more: "+{count} more",
+    },
     appIcons: ["Photos", "Music", "Maps", "Notes", "Camera", "Clock", "Weather", "Files"],
   },
 
-  study: {
-    title: "Turn your materials into knowledge",
-    body:
-      "Upload class notes or a worksheet and Syllo turns it into a summary, flashcards and a practice test, then schedules revision before the test.",
-    docLabel: "Your material",
-    docTitle: "Biology: Photosynthesis",
-    docSubtitle: "Class notes, 2 pages",
-    docBody: [
-      "Photosynthesis is the process in which plants use light energy to make glucose from carbon dioxide and water. It takes place in the chloroplasts, mainly in leaf cells.",
-      "Chlorophyll absorbs mostly red and blue light. Oxygen is released as a by-product through the stomata.",
-      "The light-dependent reactions happen in the thylakoid membranes and produce ATP and NADPH. The Calvin cycle in the stroma uses them to fix carbon dioxide into sugar.",
-    ],
-    tabsLabel: "Study tools",
-    tabs: { summary: "Summary", flashcards: "Flashcards", test: "Practice test", schedule: "Revision schedule" },
-    summary: [
-      "Plants turn light energy, CO₂ and water into glucose and oxygen.",
-      "It happens in chloroplasts; chlorophyll absorbs red and blue light.",
-      "Light-dependent reactions (thylakoids) make ATP and NADPH.",
-      "The Calvin cycle (stroma) uses them to build sugar from CO₂.",
-    ],
-    flashcardHint: "Select a card to flip it",
-    flashcards: [
-      { front: "Where does photosynthesis take place?", back: "In the chloroplasts, mostly in leaf cells." },
-      { front: "Which light does chlorophyll absorb most?", back: "Red and blue light." },
-      { front: "What do the light-dependent reactions produce?", back: "ATP and NADPH (and oxygen as a by-product)." },
-      { front: "Where does the Calvin cycle happen?", back: "In the stroma of the chloroplast." },
-    ],
-    testQuestions: [
-      {
-        question: "What is released as a by-product of photosynthesis?",
-        options: ["Carbon dioxide", "Oxygen", "Nitrogen"],
-        correct: 1,
-      },
-      {
-        question: "Which part of the chloroplast hosts the Calvin cycle?",
-        options: ["Thylakoid membrane", "Stroma", "Cell wall"],
-        correct: 1,
-      },
-      {
-        question: "Which colours of light does chlorophyll absorb best?",
-        options: ["Green and yellow", "Red and blue", "Only ultraviolet"],
-        correct: 1,
-      },
-    ],
-    correct: "Correct",
-    incorrect: "Not quite. The answer is: {answer}",
-    score: "{score} of {total} correct",
-    retry: "Try again",
-    schedule: [
-      { when: "Tomorrow", what: "Flashcards", minutes: 10 },
-      { when: "In 3 days", what: "Practice test", minutes: 15 },
-      { when: "In 1 week", what: "Summary review", minutes: 10 },
-      { when: "Day before the test", what: "Full practice test", minutes: 25 },
-    ],
-    scheduleNote: "Spaced repetition: each review comes a little later than the last.",
-  },
-
-  devices: {
-    title: "Start on your phone. Continue anywhere.",
-    body:
-      "Syllo works on iPhone, Android and in your browser. Tick something off on your phone and it’s done on your laptop too.",
-    hint: "Tick a task on any device",
-    labels: { phone: "Phone", tablet: "Tablet", laptop: "Laptop" },
-    listTitle: "Today",
-    synced: "Synced",
-    tasks: [
-      { id: "math", title: "Maths exercises 4.2–4.8", meta: "45 min" },
-      { id: "bio", title: "Biology worksheet", meta: "40 min" },
-      { id: "gloves", title: "Pack boxing gloves", meta: "Before 17:30" },
-    ],
-    doneCount: "{done} of {total} done",
-  },
-
-  integrations: {
-    title: "Works with how your school works",
-    body:
-      "We only list what exists. Integrations that need approval or setup are labelled that way, and we never ask for your school system password.",
-    available: {
-      title: "Available",
-      description: "Ready to use in Syllo.",
-      items: [
-        { name: "Manual input", note: "Add tasks, tests and events yourself" },
-        { name: "Screenshot import", note: "Read assignments from a picture of your diary" },
-        { name: "Text import", note: "Paste homework from any message or website" },
-        { name: "PDF import", note: "Worksheets, timetables and notes" },
-        { name: "Calendar file (.ics) import", note: "Bring in an exported calendar" },
-      ],
-    },
-    configuration: {
-      title: "Requires configuration",
-      description: "Works once you connect your own account.",
-      items: [
-        { name: "Google Calendar", note: "Two-way sync after you sign in with Google" },
-        { name: "Outlook Calendar", note: "Sync after you sign in with Microsoft" },
-      ],
-    },
-    planned: {
-      title: "Planned",
-      description: "Not available yet. No partnership is implied.",
-      items: [
-        { name: "E-klase", note: "Only once an official integration is authorised" },
-        { name: "Mykoob", note: "Planned" },
-        { name: "Google Classroom", note: "Planned" },
-        { name: "Microsoft Teams for Education", note: "Planned" },
-        { name: "Moodle", note: "Planned" },
-      ],
-    },
-    disclaimer:
-      "Product names belong to their owners. Syllo is independent and is not affiliated with or endorsed by any of them.",
-  },
-
-  privacy: {
-    title: "Your schoolwork stays yours",
-    body:
-      "Syllo is built for students, so we collect as little as we can and give you clear controls over the rest.",
-    items: [
-      {
-        icon: "plug",
-        title: "You choose the integrations",
-        body: "Nothing connects unless you connect it, and you can disconnect at any time. We never ask for your E-klase password.",
-      },
-      {
-        icon: "minimise",
-        title: "Only what’s needed",
-        body: "We collect the data a feature needs to work and nothing for advertising. Syllo does not sell personal data.",
-      },
-      {
-        icon: "ai",
-        title: "Control what AI can see",
-        body: "Choose which subjects, notes and imports the assistant may use. Imported screenshots are deleted after processing by default.",
-      },
-      {
-        icon: "lock",
-        title: "Secure storage",
-        body: "Data is encrypted in transit, files sit in private storage, and row-level access control keeps every account separate.",
-      },
-      {
-        icon: "permissions",
-        title: "Permissions you can review",
-        body: "See and change notification, calendar and AI permissions in settings whenever you like.",
-      },
-      {
-        icon: "delete",
-        title: "Delete your account",
-        body: "Delete your account and its data from the app. We explain exactly what is removed and when.",
-      },
-    ],
-    link: "Read the privacy policy",
-  },
-
   pricing: {
-    title: "Core organisation stays free",
-    body: "Plan your schoolwork for free. Upgrade to Pro for higher AI limits and the full set of study tools.",
+    title: "Free to start. Premium when you want more.",
+    body: "Keep homework, tests and your calendar together for free. Premium adds home-screen widgets, much more AI help and planning further ahead.",
     periodLabel: "Billing period",
     monthly: "Monthly",
     annual: "Annual",
@@ -464,30 +223,29 @@ export const en = {
     freeNote: "No card needed",
     free: {
       name: "Free",
-      description: "Everything you need to stay on top of school.",
+      description: "Your schoolwork and calendar in one place.",
       cta: "Get started free",
       features: [
-        "Tasks, homework, tests and deadlines",
-        "Timetable and personal calendar",
-        "Automatic study planning for the week ahead",
-        "Screenshot, text, PDF and .ics import",
-        "Widgets and reminders",
-        "AI assistant and AI flashcards with daily limits",
-        "Grade tracking",
+        "Homework, tests and calendar in one place",
+        "Manual entry and imports",
+        "3 AI imports a month",
+        "Reminders before tests",
+        "AI assistant, 5 messages a day",
+        "Planning one week ahead",
       ],
     },
-    pro: {
-      name: "Pro",
-      description: "For heavier weeks, exam season and deeper revision.",
-      cta: "Start with Pro",
-      badge: "Most flexible",
+    premium: {
+      name: "Premium",
+      description: "Widgets on your home screen and much more help.",
+      cta: "Get Premium",
+      badge: "Widgets included",
       features: [
         "Everything in Free",
-        "Higher AI usage limits",
-        "Practice tests, summaries and questions about your materials",
-        "Revision plans before tests",
-        "Longer-range planning and workload forecasts",
-        "Learning insights and grade simulations",
+        "All home-screen widgets",
+        "AI assistant, 150 messages a day",
+        "100 AI imports a month",
+        "Study help: flashcards, practice tests, revision plans",
+        "Planning up to 4 weeks ahead",
       ],
     },
     compareTitle: "Compare plans",
@@ -495,18 +253,16 @@ export const en = {
     included: "Included",
     notIncluded: "Not included",
     rows: [
-      { label: "Tasks, tests and deadlines", free: "Included", pro: "Included" },
-      { label: "Timetable and calendar", free: "Included", pro: "Included" },
-      { label: "Automatic study planning", free: "Week ahead", pro: "Up to 4 weeks" },
-      { label: "Imports (screenshot, text, PDF, .ics)", free: "Monthly limit", pro: "Higher limits" },
-      { label: "Calendar connections (as they become available)", free: "Included", pro: "Included" },
-      { label: "AI assistant", free: "Daily limit", pro: "Higher limits" },
-      { label: "AI flashcards", free: "Daily limit", pro: "Higher limits" },
-      { label: "Practice tests and document tools", free: "Not included", pro: "Included" },
-      { label: "Grade tracking", free: "Included", pro: "Included" },
-      { label: "Learning insights and grade simulations", free: "Basic", pro: "Advanced" },
+      { label: "Homework, tests and calendar in one place", free: "Included", premium: "Included" },
+      { label: "Manual entry and imports (screenshot, text, PDF, .ics)", free: "Included", premium: "Included" },
+      { label: "Reminders before tests", free: "Included", premium: "Included" },
+      { label: "AI imports", free: "3 a month", premium: "100 a month" },
+      { label: "AI assistant", free: "5 messages a day", premium: "150 messages a day" },
+      { label: "Planning ahead", free: "1 week", premium: "Up to 4 weeks" },
+      { label: "Home-screen widgets", free: "Not included", premium: "Included" },
+      { label: "Flashcards, practice tests, revision plans", free: "Not included", premium: "Included" },
     ],
-    footnote: "Prices in euros. Applicable taxes are shown at checkout. Usage limits are listed in the app.",
+    footnote: "Prices in euros. Applicable taxes are shown at checkout. Limits are shown in the app and may change with notice.",
     termsLink: "Subscription terms",
   },
 
@@ -514,72 +270,57 @@ export const en = {
     title: "Questions, answered",
     items: [
       {
-        q: "What is Syllo?",
-        a: "Syllo is a personal school assistant. It keeps your homework, tests, timetable and personal plans in one place and plans when to do each thing, so you always know what to do next.",
+        q: `What is ${brand.name}?`,
+        a: `${brand.name} is a school app for students. It keeps your homework, tests and personal calendar in one place, so you always see what's coming, and it puts your next test and tomorrow's homework on your phone's home screen.`,
       },
       {
-        q: "How does Syllo work?",
-        a: "Add your schoolwork by typing it in, taking a screenshot, pasting text or importing a PDF or calendar file. Syllo organises it by deadline and effort, finds free time around your lessons and activities, and gives you a daily plan that updates when things change.",
+        q: `Does ${brand.name} connect to E-klase?`,
+        a: `Not automatically yet. There is no E-klase sync today and no agreement with E-klase. Bring in your E-klase homework with a screenshot or copied text and check it before saving. Automatic E-klase sync is coming. ${brand.name} never asks for your E-klase password.`,
       },
       {
-        q: "Does Syllo connect to E-klase?",
-        a: "Not yet. Syllo has no official E-klase integration today and never asks for your E-klase password. You can bring your homework in with a screenshot or by pasting text. We will only offer a direct connection if it is officially authorised.",
-      },
-      {
-        q: "Can I use Syllo without a school integration?",
-        a: "Yes. Syllo is designed to work fully without one. Manual input and imports cover everything you need to plan your week.",
-      },
-      {
-        q: "Is Syllo free?",
-        a: "Yes. Organising tasks, your timetable, automatic planning, imports and widgets are free. Pro costs €4.99 a month or €39.99 a year and adds higher AI usage limits and more study tools.",
+        q: "Is it free? What does Premium add?",
+        a: "Yes, the Free plan keeps homework, tests and your calendar together, with reminders, 3 AI imports a month and 5 assistant messages a day. Premium costs €4.99 a month or €39.99 a year and adds home-screen widgets, 150 assistant messages a day, 100 AI imports a month, study help and planning up to 4 weeks ahead.",
       },
       {
         q: "Does it work on iPhone and Android?",
-        a: "Syllo is being built as a native app for both iPhone and Android. The store listings are not live yet; until then you can use the web app.",
-      },
-      {
-        q: "Can I use it on my computer?",
-        a: "Yes. The web app works in any modern browser and is designed for larger screens, with the same account and data as the phone app.",
-      },
-      {
-        q: "How does automatic planning work?",
-        a: "Syllo estimates how long each task takes, looks at your lessons and personal events, and places study sessions in free time before each deadline, earliest deadline first. If you miss a session or add something new, it re-plans the rest of your week. You can move or lock any session.",
+        a: "There is an Android app, and the iPhone version is coming. You can also use the web app in any modern browser with the same account.",
       },
       {
         q: "Is my information private?",
-        a: "We collect only what Syllo needs to work, never sell personal data, encrypt data in transit and keep each account separate with row-level access control. You choose what the AI can see and can delete your account at any time. See the privacy policy for details.",
-      },
-      {
-        q: "Can I cancel my subscription?",
-        a: "Yes, at any time. You keep Pro until the end of the period you paid for, then your account moves to the Free plan with your data intact.",
+        a: "We collect only what the app needs, never sell personal data, encrypt data in transit and keep each account separate. Screenshots are deleted after they are read by default, and you can delete your account at any time. The privacy policy has the details.",
       },
       {
         q: "What languages are supported?",
-        a: "English and Latvian. You can switch language in the app settings at any time.",
+        a: "English and Latvian. You can switch at any time in settings.",
+      },
+      {
+        q: "Can I cancel Premium?",
+        a: "Yes, at any time. Premium stays active until the end of the period you paid for, then your account moves to Free with your data intact.",
       },
     ],
   },
 
   cta: {
-    title: "Spend less time planning school.",
-    subtitle: "Make more time for everything else.",
+    title: "Every test and plan, in one place.",
+    subtitle: "Start free in a minute.",
     getStarted: "Get started free",
     openApp: "Open web app",
     appStore: "App Store",
     playStore: "Google Play",
     comingSoon: "Coming soon",
+    linkSoon: "Store link soon",
     storesLabel: "Mobile apps",
   },
 
   footer: {
-    tagline: "School, organised.",
+    tagline: `${brand.tagline.en}`,
     product: "Product",
     company: "Company",
     support: "Support",
     legal: "Legal",
     links: {
       product: "Product overview",
-      features: "Features",
+      widgets: "Widgets",
       pricing: "Pricing",
       about: "About",
       contact: "Contact",
@@ -591,8 +332,8 @@ export const en = {
       deletion: "Account deletion",
     },
     language: "Language",
-    social: "Follow Syllo",
-    rights: "© {year} Syllo. All rights reserved.",
+    social: `Follow ${brand.name}`,
+    rights: `© {year} ${brand.name}. All rights reserved.`,
     demoNote: "Product previews on this site use fictional example data.",
   },
 
@@ -607,16 +348,16 @@ export const en = {
     },
 
     about: {
-      title: "About Syllo",
-      description: "Why we are building Syllo and the principles behind it.",
+      title: `About ${brand.name}`,
+      description: `Why we are building ${brand.name} and the principles behind it.`,
       lead:
-        "Syllo is a personal school assistant for students aged roughly 13 to 19. It is designed first for students in Latvia and built to work in other countries later.",
+        `${brand.name} is a personal school assistant for students aged roughly 13 to 19. It is designed first for students in Latvia and built to work in other countries later.`,
       sections: [
         {
-          heading: "Why Syllo exists",
+          heading: `Why ${brand.name} exists`,
           body: [
             "School information arrives from everywhere: the school diary, teachers, group chats, paper notes, sports clubs and family plans. Keeping it organised takes time and energy that students would rather spend learning, or not thinking about school at all.",
-            "Syllo answers three questions every day: what do I need to do, when should I do it, and how can I get it done.",
+            `${brand.name} answers three questions every day: what do I need to do, when should I do it, and how can I get it done.`,
           ],
         },
         {
@@ -630,7 +371,7 @@ export const en = {
         {
           heading: "Where we are now",
           body: [
-            "Syllo is in active development. The web app is being prepared for early users, and native iPhone and Android apps are in progress. An official E-klase integration does not exist today.",
+            `${brand.name} is in active development. There is an Android app and a web app, and the iPhone version is coming. Automatic E-klase sync is coming but does not exist today.`,
           ],
         },
       ],
@@ -639,13 +380,13 @@ export const en = {
 
     contact: {
       title: "Contact",
-      description: "How to reach the Syllo team.",
+      description: `How to reach the ${brand.name} team.`,
       lead: "Questions, feedback or a privacy request? We read every message.",
       emailLabel: "Email us",
       emailNote: "We usually reply within a few working days.",
       unavailableTitle: "Our contact inbox isn’t public yet",
       unavailableBody:
-        "Syllo is still in development and we haven’t published a contact address. The help centre answers the most common questions in the meantime.",
+        `${brand.name} is still in development and we haven’t published a contact address. The help centre answers the most common questions in the meantime.`,
       helpCta: "Visit the help centre",
       privacyTitle: "Privacy and data requests",
       privacyBody:
@@ -654,14 +395,14 @@ export const en = {
 
     help: {
       title: "Help centre",
-      description: "Guides for getting started with Syllo, importing schoolwork, planning and your account.",
+      description: `Guides for getting started with ${brand.name}, importing schoolwork, planning and your account.`,
       lead: "Short guides to the things people ask about most.",
       articlesTitle: "Articles",
       backToHelp: "All articles",
       articles: [
         {
           slug: "getting-started",
-          title: "Getting started with Syllo",
+          title: `Getting started with ${brand.name}`,
           summary: "Create an account, add your timetable and plan your first week.",
           sections: [
             {
@@ -673,13 +414,13 @@ export const en = {
             {
               heading: "Add your timetable",
               body: [
-                "Enter your lessons once, or import them from a screenshot or a calendar file. Syllo uses the timetable to know when you are busy.",
+                `Enter your lessons once, or import them from a screenshot or a calendar file. ${brand.name} uses the timetable to know when you are busy.`,
               ],
             },
             {
               heading: "Add homework and tests",
               body: [
-                "Add tasks by hand or import them from a screenshot, pasted text or a PDF. Give each one a due date; Syllo estimates how long it takes, and you can change the estimate.",
+                `Add tasks by hand or import them from a screenshot, pasted text or a PDF. Give each one a due date; ${brand.name} estimates how long it takes, and you can change the estimate.`,
               ],
             },
             {
@@ -698,7 +439,7 @@ export const en = {
             {
               heading: "How it works",
               body: [
-                "Take a screenshot of the page that lists your homework and choose Import, then Screenshot. Syllo reads the text, recognises subjects, tasks and due dates, and shows you a list of suggested tasks.",
+                `Take a screenshot of the page that lists your homework and choose Import, then Screenshot. ${brand.name} reads the text, recognises subjects, tasks and due dates, and shows you a list of suggested tasks.`,
               ],
             },
             {
@@ -719,10 +460,10 @@ export const en = {
         {
           slug: "planning",
           title: "How automatic planning works",
-          summary: "How Syllo decides when you should study, and how to change it.",
+          summary: `How ${brand.name} decides when you should study, and how to change it.`,
           sections: [
             {
-              heading: "What Syllo looks at",
+              heading: `What ${brand.name} looks at`,
               body: [
                 "Deadlines, how long each task should take, your lessons, personal events and your preferred study hours. Priority is calculated by clear rules, not guessed by AI.",
               ],
@@ -736,7 +477,7 @@ export const en = {
             {
               heading: "When things change",
               body: [
-                "If you miss a session, add an event or a deadline moves, Syllo re-plans the open work. If something no longer fits before its deadline, it tells you instead of hiding it.",
+                `If you miss a session, add an event or a deadline moves, ${brand.name} re-plans the open work. If something no longer fits before its deadline, it tells you instead of hiding it.`,
                 "You can move a session, lock it in place or turn automatic planning off for a task.",
               ],
             },
@@ -744,14 +485,14 @@ export const en = {
         },
         {
           slug: "e-klase",
-          title: "Does Syllo connect to E-klase?",
+          title: `Does ${brand.name} connect to E-klase?`,
           summary: "The current status of school system integrations.",
           sections: [
             {
               heading: "Current status",
               body: [
-                "Syllo does not have an official E-klase integration today. It is not affiliated with or endorsed by E-klase.",
-                "Syllo will never ask for your E-klase username or password, and we don’t scrape school systems.",
+                `${brand.name} does not have an official E-klase integration today. It is not affiliated with or endorsed by E-klase.`,
+                `${brand.name} will never ask for your E-klase username or password, and we don’t scrape school systems.`,
               ],
             },
             {
@@ -763,7 +504,7 @@ export const en = {
             {
               heading: "In the future",
               body: [
-                "We will only add a direct connection if it is officially authorised, and it will always be optional and under your control.",
+                "Automatic E-klase sync is coming. It will only be switched on once it is officially authorised, and it will always be optional and under your control.",
               ],
             },
           ],
@@ -771,7 +512,7 @@ export const en = {
         {
           slug: "account-deletion",
           title: "Deleting your account",
-          summary: "How to delete your Syllo account and what happens to your data.",
+          summary: `How to delete your ${brand.name} account and what happens to your data.`,
           sections: [
             {
               heading: "Delete from the app",
@@ -797,25 +538,25 @@ export const en = {
     legal: {
       privacy: {
         title: "Privacy Policy",
-        description: "How Syllo collects, uses and protects personal data.",
+        description: `How ${brand.name} collects, uses and protects personal data.`,
         intro:
-          "This policy explains what personal data Syllo processes, why, and the choices you have. We wrote it to be readable for students as well as parents.",
+          `This policy explains what personal data ${brand.name} processes, why, and the choices you have. We wrote it to be readable for students as well as parents.`,
         sections: [
           {
             heading: "Who we are",
             body: [
-              "Syllo is the data controller for personal data processed through the Syllo apps and website. Full legal entity and registration details will be added here before public launch.",
+              `${brand.name} is the data controller for personal data processed through the ${brand.name} apps and website. Full legal entity and registration details will be added here before public launch.`,
             ],
           },
           {
             heading: "Data we collect",
-            body: ["We only collect what is needed to provide Syllo:"],
+            body: [`We only collect what is needed to provide ${brand.name}:`],
             list: [
               "Account data: email address, display name, language, school year and age confirmation.",
               "School data you add: tasks, tests, timetable, grades, notes and study sessions.",
               "Imports: screenshots, PDFs and text you choose to import. Screenshots are deleted after processing by default.",
               "Calendar connections: access tokens for Google or Outlook, only if you connect them.",
-              "Payment status: whether you have a Pro subscription. Card details are handled by our payment providers and never reach our servers.",
+              "Payment status: whether you have a Premium subscription. Card details are handled by our payment providers and never reach our servers.",
               "Technical data: device type, app version, error reports and security logs.",
             ],
           },
@@ -828,13 +569,13 @@ export const en = {
           {
             heading: "Legal bases",
             body: [
-              "We process data to perform our contract with you, on the basis of consent where we ask for it (for example notifications and optional AI processing), for our legitimate interests in keeping Syllo secure and reliable, and to comply with the law.",
+              `We process data to perform our contract with you, on the basis of consent where we ask for it (for example notifications and optional AI processing), for our legitimate interests in keeping ${brand.name} secure and reliable, and to comply with the law.`,
             ],
           },
           {
             heading: "Students under 18",
             body: [
-              "Syllo is designed for students aged 13 and older. If you are below the age at which you can consent to online services in your country, a parent or guardian must agree before you use features that rely on consent. Payments by users under 18 should be made with a parent’s or guardian’s permission.",
+              `${brand.name} is designed for students aged 13 and older. If you are below the age at which you can consent to online services in your country, a parent or guardian must agree before you use features that rely on consent. Payments by users under 18 should be made with a parent’s or guardian’s permission.`,
             ],
           },
           {
@@ -882,7 +623,7 @@ export const en = {
           {
             heading: "Changes and contact",
             body: [
-              "We will update this policy as Syllo develops and tell you about significant changes in the app. Questions can be sent using the details on our contact page.",
+              `We will update this policy as ${brand.name} develops and tell you about significant changes in the app. Questions can be sent using the details on our contact page.`,
             ],
           },
         ],
@@ -890,13 +631,13 @@ export const en = {
 
       terms: {
         title: "Terms of Service",
-        description: "The rules for using Syllo.",
-        intro: "These terms apply when you use the Syllo apps and website. Please read them together with the Privacy Policy.",
+        description: `The rules for using ${brand.name}.`,
+        intro: `These terms apply when you use the ${brand.name} apps and website. Please read them together with the Privacy Policy.`,
         sections: [
           {
-            heading: "Using Syllo",
+            heading: `Using ${brand.name}`,
             body: [
-              "Syllo is a personal planning and study tool for students. You need to be at least 13 to create an account. If you are under 18, please make sure a parent or guardian is happy for you to use Syllo.",
+              `${brand.name} is a personal planning and study tool for students. You need to be at least 13 to create an account. If you are under 18, please make sure a parent or guardian is happy for you to use ${brand.name}.`,
             ],
           },
           {
@@ -908,45 +649,45 @@ export const en = {
           {
             heading: "Your content",
             body: [
-              "Tasks, notes and files you add stay yours. You give us permission to store and process them only to provide Syllo to you. Only import material you are allowed to use.",
+              `Tasks, notes and files you add stay yours. You give us permission to store and process them only to provide ${brand.name} to you. Only import material you are allowed to use.`,
             ],
           },
           {
             heading: "Acceptable use",
             body: ["Please don’t:"],
             list: [
-              "use Syllo to break the law or your school’s rules;",
+              `use ${brand.name} to break the law or your school’s rules;`,
               "upload other people’s personal data without a good reason;",
               "try to access other accounts or disrupt the service;",
-              "use automated tools to scrape or overload Syllo.",
+              `use automated tools to scrape or overload ${brand.name}.`,
             ],
           },
           {
             heading: "AI features",
             body: [
-              "AI suggestions can be wrong or incomplete. Check important information, such as deadlines and test topics, with your teacher or school. Syllo helps you learn; it is not a tool for submitting work that isn’t yours.",
+              `AI suggestions can be wrong or incomplete. Check important information, such as deadlines and test topics, with your teacher or school. ${brand.name} helps you learn; it is not a tool for submitting work that isn’t yours.`,
             ],
           },
           {
             heading: "School systems and third parties",
             body: [
-              "Syllo is independent and is not affiliated with E-klase or any other school system. Third-party services you connect, such as calendars, are governed by their own terms.",
+              `${brand.name} is independent and is not affiliated with E-klase or any other school system. Third-party services you connect, such as calendars, are governed by their own terms.`,
             ],
           },
           {
             heading: "Subscriptions",
-            body: ["Pro subscriptions are covered by our Subscription terms."],
+            body: ["Premium subscriptions are covered by our Subscription terms."],
           },
           {
             heading: "Ending your use",
             body: [
-              "You can stop using Syllo and delete your account at any time. We may suspend accounts that seriously or repeatedly break these terms, and will explain why where we can.",
+              `You can stop using ${brand.name} and delete your account at any time. We may suspend accounts that seriously or repeatedly break these terms, and will explain why where we can.`,
             ],
           },
           {
             heading: "Liability",
             body: [
-              "We work to keep Syllo available and accurate but provide it as it is. To the extent the law allows, we are not liable for indirect losses such as a missed deadline. Nothing in these terms limits your rights as a consumer.",
+              `We work to keep ${brand.name} available and accurate but provide it as it is. To the extent the law allows, we are not liable for indirect losses such as a missed deadline. Nothing in these terms limits your rights as a consumer.`,
             ],
           },
           {
@@ -960,13 +701,13 @@ export const en = {
 
       cookies: {
         title: "Cookie Policy",
-        description: "Which cookies the Syllo website uses and why.",
-        intro: "This page explains the cookies and similar technologies used on the Syllo marketing website.",
+        description: `Which cookies the ${brand.name} website uses and why.`,
+        intro: `This page explains the cookies and similar technologies used on the ${brand.name} marketing website.`,
         sections: [
           {
             heading: "What we use today",
             body: ["This website uses one strictly necessary cookie:"],
-            list: ["syllo-locale: remembers the language you chose (English or Latvian). Kept for up to 12 months."],
+            list: [`${brand.slug}-locale: remembers the language you chose (English or Latvian). Kept for up to 12 months.`],
           },
           {
             heading: "What we don’t use",
@@ -975,7 +716,7 @@ export const en = {
             ],
           },
           {
-            heading: "The Syllo app",
+            heading: `The ${brand.name} app`,
             body: [
               "When you sign in to the web app, it uses essential cookies to keep you signed in securely. These are required for the app to work.",
             ],
@@ -991,13 +732,13 @@ export const en = {
 
       subscriptionTerms: {
         title: "Subscription terms",
-        description: "How Syllo Pro billing, renewal and cancellation work.",
-        intro: "These terms explain how paid Syllo Pro subscriptions work. The Free plan does not require payment.",
+        description: `How ${brand.name} Premium billing, renewal and cancellation work.`,
+        intro: `These terms explain how paid ${brand.name} Premium subscriptions work. The Free plan does not require payment.`,
         sections: [
           {
             heading: "Plans and prices",
             body: [
-              "Syllo Pro costs €4.99 per month or €39.99 per year. Prices are shown in euros; applicable taxes are shown before you pay.",
+              `${brand.name} Premium costs €4.99 per month or €39.99 per year. Prices are shown in euros; applicable taxes are shown before you pay.`,
             ],
           },
           {
@@ -1009,20 +750,20 @@ export const en = {
           {
             heading: "Cancelling",
             body: [
-              "You can cancel at any time. Pro stays active until the end of the period you paid for; after that your account moves to the Free plan and your data stays.",
+              "You can cancel at any time. Premium stays active until the end of the period you paid for; after that your account moves to the Free plan and your data stays.",
               "If you subscribed on the web, cancel in Settings, then Subscription. If you subscribed through the App Store or Google Play, cancel in your store account settings.",
             ],
           },
           {
             heading: "Right of withdrawal",
             body: [
-              "If you are a consumer in the EU, you may have the right to withdraw from a purchase within 14 days. When you ask for Pro to start immediately, you acknowledge that this right may be affected once the service has been provided. Store purchases follow the refund rules of the App Store or Google Play.",
+              "If you are a consumer in the EU, you may have the right to withdraw from a purchase within 14 days. When you ask for Premium to start immediately, you acknowledge that this right may be affected once the service has been provided. Store purchases follow the refund rules of the App Store or Google Play.",
             ],
           },
           {
             heading: "Usage limits",
             body: [
-              "Pro offers higher AI usage limits than Free; it does not offer unlimited usage. Current limits are shown in the app and may change with notice.",
+              "Premium offers higher AI usage limits than Free; it does not offer unlimited usage. Current limits are shown in the app and may change with notice.",
             ],
           },
           {
@@ -1034,12 +775,12 @@ export const en = {
 
       accountDeletion: {
         title: "Account deletion",
-        description: "How to delete your Syllo account and what happens to your data.",
-        intro: "You can delete your Syllo account at any time. This page explains how and what happens next.",
+        description: `How to delete your ${brand.name} account and what happens to your data.`,
+        intro: `You can delete your ${brand.name} account at any time. This page explains how and what happens next.`,
         sections: [
           {
             heading: "How to delete your account",
-            body: ["In the Syllo app or web app:"],
+            body: [`In the ${brand.name} app or web app:`],
             list: [
               "Open Settings and choose Account.",
               "Select Delete account.",

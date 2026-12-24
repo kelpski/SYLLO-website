@@ -1,10 +1,11 @@
+import { brand } from "@/brand";
 import { en, type Messages } from "@/messages/en";
 import { lv } from "@/messages/lv";
 
 export const locales = ["en", "lv"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "en";
-export const LOCALE_COOKIE = "syllo-locale";
+export const LOCALE_COOKIE = `${brand.slug}-locale`;
 
 const catalogues: Record<Locale, Messages> = { en, lv };
 

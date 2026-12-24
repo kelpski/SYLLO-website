@@ -1,7 +1,8 @@
 import { useId } from "react";
+import { brand } from "@/brand";
 
 /**
- * Syllo mark: an "S" made of two rounded strokes that read as two stacked plan blocks —
+ * Brand mark: an "S" made of two rounded strokes that read as two stacked plan blocks —
  * the lavender one (what's coming) resting on the indigo one (what's done next).
  */
 export function LogoMark({ size = 28, className }: { size?: number; className?: string }) {
@@ -27,12 +28,12 @@ export function LogoMark({ size = 28, className }: { size?: number; className?: 
   );
 }
 
-export function Logo({ className, label = "Syllo" }: { className?: string; label?: string }) {
+export function Logo({ className, label = brand.name }: { className?: string; label?: string }) {
   return (
     <span className={`inline-flex items-center gap-2 ${className ?? ""}`}>
       <LogoMark size={26} />
       <span className="text-[1.1875rem] font-semibold tracking-[-0.03em] text-ink" aria-label={label}>
-        Syllo
+        {brand.name}
       </span>
     </span>
   );

@@ -1,15 +1,16 @@
 import { expect, test } from "@playwright/test";
+import { brand } from "../src/brand";
 
 test.describe("home page", () => {
   test("renders the hero headline in English", async ({ page }) => {
     await page.goto("/en");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("School, organised");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("School and your plans, in one place");
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
   });
 
   test("renders the hero headline in Latvian", async ({ page }) => {
     await page.goto("/lv");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Skola, sakārtota");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Skola un tavi plāni vienuviet");
     await expect(page.locator("html")).toHaveAttribute("lang", "lv");
   });
 
@@ -25,45 +26,52 @@ test.describe("home page", () => {
     await page.goto("/en#pricing");
     const saving = Math.floor(((4.99 * 12 - 39.99) / (4.99 * 12)) * 100);
     await expect(page.getByTestId("saving-badge")).toHaveText(`Save ${saving}%`);
-    await expect(page.getByTestId("pro-price")).toHaveText("€39.99");
+    await expect(page.getByTestId("premium-price")).toHaveText("€39.99");
     await page.getByTestId("billing-monthly").click();
-    await expect(page.getByTestId("pro-price")).toHaveText("€4.99");
+    await expect(page.getByTestId("premium-price")).toHaveText("€4.99");
     await page.getByTestId("billing-annual").click();
-    await expect(page.getByTestId("pro-price")).toHaveText("€39.99");
-    await expect(page.getByTestId("pro-note")).toContainText("€3.33");
+    await expect(page.getByTestId("premium-price")).toHaveText("€39.99");
+    await expect(page.getByTestId("premium-note")).toContainText("€3.33");
   });
 
   test("FAQ items expand and collapse", async ({ page }) => {
     await page.goto("/en#faq");
-    const question = page.getByRole("button", { name: "Does Syllo connect to E-klase?" });
+    const question = page.getByRole("button", { name: `Does ${brand.name} connect to E-klase?` });
     await expect(question).toHaveAttribute("aria-expanded", "false");
     await question.click();
     await expect(question).toHaveAttribute("aria-expanded", "true");
-    await expect(page.getByRole("region", { name: "Does Syllo connect to E-klase?" })).toContainText("Not yet");
+    await expect(page.getByRole("region", { name: `Does ${brand.name} connect to E-klase?` })).toContainText("Not automatically yet");
     await question.click();
     await expect(question).toHaveAttribute("aria-expanded", "false");
   });
 
-  test("planner demo re-plans when training is added", async ({ page }) => {
-    await page.goto("/en#features");
-    const wednesdayBlocks = () =>
-      page.locator('[data-testid="planner-block"][data-day="2"]').evaluateAll((els) =>
-        els.map((el) => ({ start: Number(el.getAttribute("data-start")), end: Number(el.getAttribute("data-end")) })),
-      );
-    const before = await wednesdayBlocks();
-    // In the base week, a session sits in Wednesday's 18:00–19:30 window.
-    expect(before.some((b) => b.end > 17 * 60 + 45 && b.start < 19 * 60 + 45)).toBe(true);
+  test("hero is honest about E-klase sync", async ({ page }) => {
+    await page.goto("/en");
+    await expect(page.locator("#top")).toContainText("Automatic E-klase sync is coming");
+    await page.goto("/lv");
+    await expect(page.locator("#top")).toContainText("Automātiskā E-klases sinhronizācija būs drīzumā");
+  });
 
-    await page.getByTestId("planner-toggle-training").click();
-    await expect(page.getByTestId("planner-event-training-wed")).toBeVisible();
-    await expect(page.getByTestId("planner-summary")).toContainText("Re-planned");
+  test("widget showcase switches size and appearance", async ({ page }) => {
+    await page.goto("/en#widgets");
+    // The outgoing widget animates out, so match the incoming one by its attributes.
+    await expect(page.locator('[data-testid="widget-preview"][data-size="medium"]')).toBeVisible();
+    await page.getByRole("radio", { name: "Large" }).click();
+    await expect(page.locator('[data-testid="widget-preview"][data-size="large"]')).toBeVisible();
+    await page.getByRole("radio", { name: "Homework for tomorrow" }).click();
+    await expect(
+      page.locator('[data-testid="widget-preview"][data-size="large"]', { hasText: "Biology worksheet" }),
+    ).toBeVisible();
+    await expect(page.locator("#widgets")).toContainText("Premium");
+  });
 
-    const after = await wednesdayBlocks();
-    // No Wednesday session may overlap training (18:00–19:30) or its 15-minute buffer.
-    for (const b of after) {
-      expect(b.start >= 19 * 60 + 45 || b.end <= 17 * 60 + 45).toBe(true);
+  test("pricing never promises unlimited usage", async ({ page }) => {
+    for (const lang of ["en", "lv"]) {
+      await page.goto(`/${lang}`);
+      const text = (await page.locator("#pricing").innerText()).toLowerCase();
+      expect(text).not.toContain("unlimited");
+      expect(text).not.toContain("neierobežot");
     }
-    expect(after).not.toEqual(before);
   });
 
   test("every footer link returns 200", async ({ page, request }) => {

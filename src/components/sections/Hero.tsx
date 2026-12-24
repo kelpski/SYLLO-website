@@ -2,10 +2,10 @@
 
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
-import { BookOpen, CalendarClock, ChartPie, Dumbbell, FlaskConical } from "lucide-react";
+import { BookOpen, Dumbbell, FlaskConical, GraduationCap, Languages } from "lucide-react";
 import type { Messages } from "@/messages/en";
 import { PhoneFrame } from "@/components/mockups/PhoneFrame";
-import { MobileDashboard, RING_WINDOW, ROW_WINDOWS } from "@/components/mockups/MobileDashboard";
+import { MobileDashboard, ROW_WINDOWS } from "@/components/mockups/MobileDashboard";
 import { useMediaQuery } from "@/lib/use-media-query";
 
 type CardKey = keyof Messages["hero"]["cards"];
@@ -23,11 +23,10 @@ interface CardSpec {
 
 // Targets line up with the dashboard's priority rows / progress ring.
 const CARDS: CardSpec[] = [
-  { key: "math", icon: BookOpen, color: "var(--color-indigo)", from: { x: -240, y: -215, r: -7 }, to: { x: 0, y: 77 }, window: [0.02, ROW_WINDOWS[0]![1]] },
-  { key: "progress", icon: ChartPie, color: "var(--color-lavender)", from: { x: -222, y: 8, r: 4 }, to: { x: -80, y: -185 }, window: [0.04, RING_WINDOW[0] + 0.2] },
-  { key: "boxing", icon: Dumbbell, color: "var(--color-coral)", from: { x: -222, y: 224, r: 5 }, to: { x: 0, y: 233 }, window: [0.1, ROW_WINDOWS[3]![1]] },
-  { key: "biology", icon: FlaskConical, color: "var(--color-amber)", from: { x: 250, y: -140, r: 6 }, to: { x: 0, y: 129 }, window: [0.06, ROW_WINDOWS[1]![1]] },
-  { key: "study", icon: CalendarClock, color: "var(--color-sky)", from: { x: 240, y: 172, r: -5 }, to: { x: 0, y: 181 }, window: [0.08, ROW_WINDOWS[2]![1]] },
+  { key: "math", icon: BookOpen, color: "var(--color-indigo)", from: { x: -240, y: -170, r: -7 }, to: { x: 0, y: 77 }, window: [0.02, ROW_WINDOWS[0]![1]] },
+  { key: "boxing", icon: Dumbbell, color: "var(--color-coral)", from: { x: 245, y: 230, r: 5 }, to: { x: 0, y: 233 }, window: [0.1, ROW_WINDOWS[3]![1]] },
+  { key: "biology", icon: FlaskConical, color: "var(--color-amber)", from: { x: 250, y: -170, r: 6 }, to: { x: 0, y: 129 }, window: [0.06, ROW_WINDOWS[1]![1]] },
+  { key: "english", icon: Languages, color: "var(--color-sky)", from: { x: 255, y: 40, r: -5 }, to: { x: 0, y: 181 }, window: [0.08, ROW_WINDOWS[2]![1]] },
 ];
 
 function FloatingCard({
@@ -70,6 +69,26 @@ function FloatingCard({
   );
 }
 
+/** A home-screen widget tile beside the phone: the "next test at a glance" promise. */
+function HomeWidget({ t, progress }: { t: Messages["hero"]["widget"]; progress: MotionValue<number> }) {
+  const opacity = useTransform(progress, [0.5, 0.62], [0, 1]);
+  const y = useTransform(progress, [0.5, 0.62], [24, 0]);
+  return (
+    <motion.div
+      aria-hidden
+      style={{ opacity, y }}
+      className="absolute top-[57%] left-[10%] sm:left-[2%] z-30 w-[176px] rounded-[26px] border border-white/10 bg-[#1d2442]/90 p-4 shadow-[0_24px_50px_-20px_rgb(0_0_0/0.9)] backdrop-blur-xl"
+    >
+      <p className="flex items-center gap-1.5 text-[12px] font-[560] text-lavender">
+        <GraduationCap size={14} /> {t.label}
+      </p>
+      <p className="mt-3 text-[22px] leading-none font-semibold tracking-[-0.03em] text-ink">{t.subject}</p>
+      <p className="mt-1.5 text-[13px] text-ink-2">{t.when}</p>
+      <p className="mt-3 text-[15px] font-semibold text-sky">{t.days}</p>
+    </motion.div>
+  );
+}
+
 export function Hero({
   t,
   phone,
@@ -89,7 +108,7 @@ export function Hero({
 
   return (
     <section id="top" aria-labelledby="hero-title" className="relative">
-      <div ref={track} className={reduce ? "relative" : "relative h-[175svh] lg:h-[210vh]"}>
+      <div ref={track} className={reduce ? "relative" : "relative h-[150svh] lg:h-[175vh]"}>
         <div
           className={`${reduce ? "" : "sticky top-0"} flex min-h-[100svh] items-center overflow-hidden pt-20 pb-6 lg:h-screen lg:pt-16 lg:pb-0`}
         >
@@ -115,7 +134,7 @@ export function Hero({
                   {t.ctaSecondary}
                 </a>
               </div>
-              <p className="mt-6 hidden max-w-[44ch] text-[0.875rem] leading-relaxed text-ink-3 sm:block">{t.note}</p>
+              <p className="mt-4 max-w-[44ch] text-[0.8125rem] leading-relaxed text-ink-3 sm:mt-6 sm:text-[0.875rem]">{t.note}</p>
             </div>
 
             <div className="relative h-[430px] sm:h-[600px] lg:h-[720px]">
@@ -130,6 +149,7 @@ export function Hero({
                     <MobileDashboard t={phone} progress={progress} />
                   </PhoneFrame>
                 </div>
+                <HomeWidget t={t.widget} progress={progress} />
                 {CARDS.map((spec) => (
                   <FloatingCard key={spec.key} spec={spec} label={t.cards[spec.key]} progress={progress} compact={compact} />
                 ))}

@@ -1,5 +1,5 @@
 /**
- * Syllo design tokens — marketing website copy.
+ * Design tokens — marketing website copy.
  *
  * These values MIRROR `SYLLO-app/packages/design-tokens` (the product monorepo) and must be
  * kept in sync with it by hand. The marketing site is deployed from a separate repository,

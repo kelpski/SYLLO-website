@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { brand } from "@/brand";
 import { notFound } from "next/navigation";
 import { GeistSans } from "geist/font/sans";
 import "../globals.css";
@@ -19,8 +20,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   const m = getMessages(lang);
   return {
     metadataBase: new URL(siteUrl),
-    applicationName: "Syllo",
-    title: { default: m.meta.title, template: "%s — Syllo" },
+    applicationName: brand.name,
+    title: { default: m.meta.title, template: `%s — ${brand.name}` },
     description: m.meta.description,
     formatDetection: { telephone: false, email: false, address: false },
   };

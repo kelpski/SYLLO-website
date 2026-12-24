@@ -84,20 +84,20 @@ Every user-facing string lives in `src/messages/en.ts` and `src/messages/lv.ts`.
 `Messages` (the shape of `en`), so a missing or extra key fails `tsc`. Latvian copy uses the informal
 "tu" form, which suits the 13–19 audience.
 
-### Interactive demos
+### Page structure
 
-All demo content is fictional (student "Elza", "Demo School No. 0") and labelled as an interactive
-demo. Nothing on the site claims a live integration.
+Hero (dashboard + home-screen widget), How it works (screenshot import, calendars, everything in
+one place), Widgets (Premium; next test / homework for tomorrow / today, sizes and light/dark),
+Pricing (Free vs Premium, saving computed in `lib/pricing.ts`), FAQ, final CTA. All demo content is
+fictional. Automatic E-klase sync does not exist yet and the copy says so.
 
-- **Planner** (`lib/planner.ts`): a small but real scheduler. It subtracts lessons and personal events
-  (with 15-minute buffers) from a 15:30–21:30 study window, splits tasks into sessions of up to
-  45 minutes, and places them earliest deadline first on the least-loaded eligible day (capped at
-  2 hours a day). Toggling training, a missed session or a moved test re-runs it, and the UI animates
-  each session to its new slot and reports what moved.
-- **Assistant**: scripted answers to preset questions (English and Latvian), with checkable task cards.
-- **Widgets**: widget type × size × light/dark. The focus timer really counts down.
-- **Study tools**: summary, flippable flashcards, a scored practice test and a revision schedule.
-- **Devices**: one shared state across laptop, tablet and phone mockups.
+### Brand name (rename in one place)
+
+The product name, slug, tagline and domain live in `src/brand.ts`. Messages, metadata, the OG image,
+JSON-LD, legal pages, the locale cookie name (`<slug>-locale`) and `scripts/build-pages.sh` all read
+from it. A rename = edit `brand.ts` (and the logo artwork in `components/Logo.tsx` / `app/icon.svg`
+if the mark changes). Only code comments and repo/URL names (`SYLLO-website`, `SYLLO-app`) still
+say Syllo.
 
 ### Accessibility and motion
 
@@ -143,6 +143,6 @@ Any host that runs `next start` (Node 20.9+) works too.
 ## Assumptions
 
 - `/` redirects by saved language cookie, then `Accept-Language`, then English.
-- The Free/Pro feature split on the pricing section is a proposal. Entitlements are enforced in
-  `SYLLO-app`; update the copy if they change. Pro is never described as unlimited.
+- The Free/Premium feature split on the pricing section is a proposal. Entitlements are enforced in
+  `SYLLO-app`; update the copy if they change. Premium is never described as unlimited.
 - The year in the footer is computed at build time.

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { brand } from "@/brand";
 import { siteUrl } from "./env";
 import { locales, ogLocale, type Locale } from "./i18n";
 import { getMessages } from "./i18n";
@@ -19,14 +20,14 @@ export function pageMetadata(
   description: string,
 ): Metadata {
   const m = getMessages(locale);
-  const fullTitle = title ? `${title} — Syllo` : m.meta.title;
+  const fullTitle = title ? `${title} — ${brand.name}` : m.meta.title;
   return {
     title: title ? { absolute: fullTitle } : { absolute: m.meta.title },
     description,
     alternates: alternatesFor(locale, path),
     openGraph: {
       type: "website",
-      siteName: "Syllo",
+      siteName: brand.name,
       title: fullTitle,
       description,
       url: `${siteUrl}/${locale}${path === "/" ? "" : path}`,

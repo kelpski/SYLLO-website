@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   BookOpen,
@@ -11,9 +11,6 @@ import {
   Folder,
   Image as ImageIcon,
   MapPin,
-  Pause,
-  Play,
-  RotateCcw,
   Headphones,
 } from "lucide-react";
 import type { Messages } from "@/messages/en";
@@ -27,76 +24,24 @@ type Kind = keyof T["names"];
 type Size = keyof T["sizes"];
 type Appearance = keyof T["appearances"];
 
-const KINDS: Kind[] = ["today", "next", "progress", "tests", "focus"];
+const KINDS: Kind[] = ["tests", "homework", "today"];
 const SIZES: Size[] = ["small", "medium", "large"];
-const FOCUS_SECONDS = 25 * 60;
-
 const DIMENSIONS: Record<Size, { w: number; h: number }> = {
   small: { w: 128, h: 128 },
   medium: { w: 272, h: 128 },
   large: { w: 272, h: 288 },
 };
 
-function useFocusTimer() {
-  const [remaining, setRemaining] = useState(FOCUS_SECONDS);
-  const [running, setRunning] = useState(false);
-  useEffect(() => {
-    if (!running) return;
-    const id = setInterval(() => {
-      setRemaining((r) => {
-        if (r <= 1) {
-          setRunning(false);
-          return 0;
-        }
-        return r - 1;
-      });
-    }, 1000);
-    return () => clearInterval(id);
-  }, [running]);
-  return {
-    remaining,
-    running,
-    toggle: () => setRunning((r) => !r),
-    reset: () => {
-      setRunning(false);
-      setRemaining(FOCUS_SECONDS);
-    },
-  };
-}
-
-function Ring({ value, size, light }: { value: number; size: number; light: boolean }) {
-  const r = size / 2 - 5;
-  const c = 2 * Math.PI * r;
-  return (
-    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden className="-rotate-90">
-      <circle cx={size / 2} cy={size / 2} r={r} stroke={light ? "#E5E8F0" : "#27324B"} strokeWidth="8" fill="none" />
-      <circle
-        cx={size / 2}
-        cy={size / 2}
-        r={r}
-        stroke="#635BFF"
-        strokeWidth="8"
-        fill="none"
-        strokeLinecap="round"
-        strokeDasharray={c}
-        strokeDashoffset={c * (1 - value)}
-      />
-    </svg>
-  );
-}
-
 function WidgetBody({
   kind,
   size,
   light,
   t,
-  timer,
 }: {
   kind: Kind;
   size: Size;
   light: boolean;
   t: T;
-  timer: ReturnType<typeof useFocusTimer>;
 }) {
   const muted = light ? "text-paper-ink-2" : "text-ink-3";
   const strong = light ? "text-paper-ink" : "text-ink";
@@ -123,41 +68,6 @@ function WidgetBody({
     );
   }
 
-  if (kind === "next") {
-    return (
-      <div className={`flex h-full ${size === "small" ? "flex-col justify-between" : "flex-col justify-between"}`}>
-        <p className={`text-[11px] font-[560] ${muted}`}>{t.names.next}</p>
-        <div>
-          <p className={`text-[22px] leading-none font-semibold tracking-[-0.03em] ${strong}`}>{t.next.subject}</p>
-          <p className="mt-1.5 text-[12px] font-[560] text-sky">{t.next.inMinutes}</p>
-        </div>
-        <p className={`text-[11.5px] ${muted}`}>
-          {t.next.time}, {t.next.room}
-        </p>
-        {size === "large" && (
-          <p className={`rounded-[10px] ${rowBg} px-2.5 py-2 text-[11.5px] ${strong}`}>{t.next.after}</p>
-        )}
-      </div>
-    );
-  }
-
-  if (kind === "progress") {
-    const ringSize = size === "large" ? 128 : size === "medium" ? 92 : 74;
-    return (
-      <div className={`flex h-full ${size === "small" ? "flex-col items-center justify-center gap-1.5" : size === "medium" ? "items-center gap-4" : "flex-col items-center justify-center gap-4"}`}>
-        <div className="relative">
-          <Ring value={0.6} size={ringSize} light={light} />
-          <span className={`absolute inset-0 flex items-center justify-center text-[15px] font-semibold ${strong}`}>60%</span>
-        </div>
-        <div className={size === "small" ? "text-center" : size === "large" ? "text-center" : ""}>
-          <p className={`text-[12.5px] font-[560] ${strong}`}>{t.progress.done}</p>
-          {size !== "small" && <p className={`mt-0.5 text-[11.5px] ${muted}`}>{t.progress.left}</p>}
-          {size === "large" && <p className="mt-2 text-[11.5px] font-[560] text-mint">{t.progress.streak}</p>}
-        </div>
-      </div>
-    );
-  }
-
   if (kind === "tests") {
     const items = t.tests.items.slice(0, size === "small" ? 1 : size === "medium" ? 2 : 3);
     return (
@@ -180,76 +90,23 @@ function WidgetBody({
     );
   }
 
-  // Focus timer — counts down for real once started.
-  const mm = String(Math.floor(timer.remaining / 60)).padStart(2, "0");
-  const ss = String(timer.remaining % 60).padStart(2, "0");
-  const started = timer.remaining < FOCUS_SECONDS;
-  const elapsed = 1 - timer.remaining / FOCUS_SECONDS;
-  if (size === "large") {
-    return (
-      <div className="flex h-full flex-col items-center justify-between">
-        <p className={`self-start text-[11px] font-[560] ${muted}`}>{t.focus.label}</p>
-        <div className="relative">
-          <Ring value={elapsed} size={148} light={light} />
-          <span className="absolute inset-0 flex flex-col items-center justify-center">
-            <span className={`text-[32px] leading-none font-semibold tracking-[-0.03em] tabular-nums ${strong}`}>
-              {mm}:{ss}
-            </span>
-            <span className={`mt-1.5 text-[11px] ${muted}`}>{t.focus.task}</span>
-          </span>
-        </div>
-        <div className="flex gap-1.5">
-          <button
-            type="button"
-            onClick={timer.toggle}
-            className="inline-flex h-8 items-center gap-1 rounded-full bg-indigo px-3.5 text-[11.5px] font-[560] text-white"
-          >
-            {timer.running ? <Pause size={12} aria-hidden /> : <Play size={12} aria-hidden />}
-            {timer.running ? t.focus.pause : started ? t.focus.resume : t.focus.start}
-          </button>
-          {started && (
-            <button
-              type="button"
-              onClick={timer.reset}
-              aria-label={t.focus.reset}
-              className={`inline-flex size-8 items-center justify-center rounded-full ${light ? "bg-paper-2 text-paper-ink" : "bg-white/10 text-ink"}`}
-            >
-              <RotateCcw size={12} aria-hidden />
-            </button>
-          )}
-        </div>
-      </div>
-    );
-  }
+  // Homework for tomorrow.
+  const count = size === "small" ? 2 : size === "medium" ? 3 : 4;
+  const items = t.homework.items.slice(0, count);
+  const rest = t.homework.items.length - count;
   return (
-    <div className={`flex h-full ${size === "medium" ? "items-center justify-between" : "flex-col justify-between"}`}>
-      <div>
-        <p className={`text-[11px] font-[560] ${muted}`}>{t.focus.label}</p>
-        <p className={`mt-1 text-[30px] leading-none font-semibold tracking-[-0.03em] tabular-nums ${strong}`} aria-live="off">
-          {mm}:{ss}
-        </p>
-        {size !== "small" && <p className={`mt-1.5 text-[11.5px] ${muted}`}>{t.focus.task}</p>}
-      </div>
-      <div className="flex gap-1.5">
-        <button
-          type="button"
-          onClick={timer.toggle}
-          className="inline-flex h-8 items-center gap-1 rounded-full bg-indigo px-3 text-[11.5px] font-[560] text-white"
-        >
-          {timer.running ? <Pause size={12} aria-hidden /> : <Play size={12} aria-hidden />}
-          {timer.running ? t.focus.pause : started ? t.focus.resume : t.focus.start}
-        </button>
-        {started && size !== "small" && (
-          <button
-            type="button"
-            onClick={timer.reset}
-            aria-label={t.focus.reset}
-            className={`inline-flex size-8 items-center justify-center rounded-full ${light ? "bg-paper-2 text-paper-ink" : "bg-white/10 text-ink"}`}
-          >
-            <RotateCcw size={12} aria-hidden />
-          </button>
-        )}
-      </div>
+    <div className="flex h-full flex-col">
+      <p className={`text-[11px] font-[560] ${muted}`}>{t.names.homework}</p>
+      <p className={`text-[11px] ${muted}`}>{t.homework.date}</p>
+      <ul className="mt-2 flex flex-1 flex-col gap-1.5">
+        {items.map((item) => (
+          <li key={item.title} className={`flex items-center gap-2 ${size === "large" ? `rounded-[10px] ${rowBg} px-2.5 py-2` : ""}`}>
+            <span aria-hidden className="h-4 w-[3px] shrink-0 rounded-full" style={{ background: subjectColor(item.subject) }} />
+            <span className={`min-w-0 flex-1 truncate text-[12px] font-[540] ${strong}`}>{item.title}</span>
+          </li>
+        ))}
+      </ul>
+      {rest > 0 && size !== "large" && <p className={`text-[10.5px] ${muted}`}>{fill(t.homework.more, { count: rest })}</p>}
     </div>
   );
 }
@@ -292,10 +149,9 @@ function Segmented<V extends string>({
 
 export function WidgetsDemo({ t, phoneTime, intro }: { t: T; phoneTime: string; intro?: React.ReactNode }) {
   const reduce = useReducedMotion();
-  const [kind, setKind] = useState<Kind>("today");
+  const [kind, setKind] = useState<Kind>("tests");
   const [size, setSize] = useState<Size>("medium");
   const [appearance, setAppearance] = useState<Appearance>("dark");
-  const timer = useFocusTimer();
   const light = appearance === "light";
   const dim = DIMENSIONS[size];
   const iconCount = size === "large" ? 4 : size === "medium" ? 12 : 12;
@@ -347,7 +203,7 @@ export function WidgetsDemo({ t, phoneTime, intro }: { t: T; phoneTime: string; 
                   } ${light ? "bg-white/90" : "bg-[#151c31]/90 ring-1 ring-white/[0.06]"}`}
                   style={{ height: dim.h, backdropFilter: "blur(14px)" }}
                 >
-                  <WidgetBody kind={kind} size={size} light={light} t={t} timer={timer} />
+                  <WidgetBody kind={kind} size={size} light={light} t={t} />
                 </motion.div>
               </AnimatePresence>
               {size === "small" && (

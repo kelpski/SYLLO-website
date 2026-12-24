@@ -39,8 +39,8 @@
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --text-display: clamp(3.25rem, 1.6rem + 6.4vw, 7.25rem);
-  --text-display--line-height: 0.95;
+  --text-display: clamp(2.75rem, 1.45rem + 4.6vw, 5.75rem);
+  --text-display--line-height: 0.98;
   --text-display--letter-spacing: -0.045em;
   --text-h2: clamp(2.25rem, 1.5rem + 2.6vw, 3.75rem);
   --text-h2--line-height: 1.02;

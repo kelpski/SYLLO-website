@@ -15,7 +15,7 @@ export function Footer({ locale, m }: { locale: Locale; m: Messages }) {
       title: t.product,
       links: [
         { href: p("/"), label: t.links.product },
-        { href: p("/#features"), label: t.links.features },
+        { href: p("/#widgets"), label: t.links.widgets },
         { href: p("/#pricing"), label: t.links.pricing },
       ],
     },

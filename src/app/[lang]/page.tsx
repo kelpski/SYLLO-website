@@ -1,20 +1,17 @@
 import type { Metadata } from "next";
+import { brand } from "@/brand";
 import { notFound } from "next/navigation";
 import { Hero } from "@/components/sections/Hero";
-import { Problem } from "@/components/sections/Problem";
 import { HowItWorks } from "@/components/sections/HowItWorks";
-import { Integrations } from "@/components/sections/Integrations";
-import { Privacy } from "@/components/sections/Privacy";
 import { Pricing } from "@/components/sections/Pricing";
 import { Faq } from "@/components/sections/Faq";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { SectionHeader } from "@/components/SectionHeader";
-import { DemoBadge } from "@/components/DemoBadge";
-import { AssistantDemo, DevicesDemo, PlannerDemo, StudyToolsDemo, WidgetsDemo } from "@/components/demos/lazy";
+import { WidgetsDemo } from "@/components/demos/WidgetsDemo";
 import { getMessages, hasLocale, localePath } from "@/lib/i18n";
 import { links, siteUrl } from "@/lib/env";
 import { pageMetadata } from "@/lib/seo";
-import { PRO_ANNUAL_EUR, PRO_MONTHLY_EUR } from "@/lib/pricing";
+import { PREMIUM_ANNUAL_EUR, PREMIUM_MONTHLY_EUR } from "@/lib/pricing";
 import { JsonLd } from "@/components/JsonLd";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
@@ -32,7 +29,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const softwareJsonLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    name: "Syllo",
+    name: brand.name,
     applicationCategory: "EducationalApplication",
     operatingSystem: "Web, iOS, Android",
     description: m.meta.description,
@@ -42,14 +39,14 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       { "@type": "Offer", name: m.pricing.free.name, price: "0", priceCurrency: "EUR" },
       {
         "@type": "Offer",
-        name: `${m.pricing.pro.name} (${m.pricing.monthly})`,
-        price: PRO_MONTHLY_EUR.toFixed(2),
+        name: `${m.pricing.premium.name} (${m.pricing.monthly})`,
+        price: PREMIUM_MONTHLY_EUR.toFixed(2),
         priceCurrency: "EUR",
       },
       {
         "@type": "Offer",
-        name: `${m.pricing.pro.name} (${m.pricing.annual})`,
-        price: PRO_ANNUAL_EUR.toFixed(2),
+        name: `${m.pricing.premium.name} (${m.pricing.annual})`,
+        price: PREMIUM_ANNUAL_EUR.toFixed(2),
         priceCurrency: "EUR",
       },
     ],
@@ -70,60 +67,25 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <JsonLd data={faqJsonLd} />
 
       <Hero t={m.hero} phone={m.phone} signUpHref={links.signUp} />
-      <Problem t={m.problem} />
-      <HowItWorks t={m.how} subjects={m.subjects} demoLabel={m.common.interactiveDemo} />
+      <HowItWorks t={m.how} subjects={m.subjects} demoLabel={m.common.interactiveDemo} widget={m.hero.widget} />
 
-      <section id="features" data-nav="features" aria-labelledby="planner-title" className="py-24 sm:py-32">
-        <div className="container-page">
-          <SectionHeader id="planner-title" title={m.planner.title} body={m.planner.body} split />
-          <div className="mt-6 mb-10">
-            <DemoBadge label={m.common.interactiveDemo} />
-          </div>
-          <PlannerDemo t={m.planner} subjects={m.subjects} />
-        </div>
-      </section>
-
-      <section id="ai" data-nav="ai" aria-labelledby="ai-title" className="relative py-24 sm:py-32">
-        <div className="container-page">
-          <SectionHeader id="ai-title" title={m.assistant.title} body={m.assistant.body} />
-          <div className="mt-12">
-            <AssistantDemo t={m.assistant} subjects={m.subjects} demoLabel={m.common.interactiveDemo} />
-          </div>
-        </div>
-      </section>
-
-      <section data-nav="features" aria-labelledby="widgets-title" className="py-24 sm:py-32">
+      <section id="widgets" data-nav="widgets" aria-labelledby="widgets-title" className="py-24 sm:py-32">
         <div className="container-page">
           <WidgetsDemo
             t={m.widgets}
             phoneTime={m.phone.time}
-            intro={<SectionHeader id="widgets-title" title={m.widgets.title} body={m.widgets.body} />}
+            intro={
+              <SectionHeader id="widgets-title" title={m.widgets.title} body={m.widgets.body}>
+                <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-lavender/30 bg-lavender/10 px-3 py-1 text-[0.8125rem] font-[540] text-lavender">
+                  {m.common.premium}
+                  <span className="font-normal text-ink-2">{m.widgets.premiumNote}</span>
+                </p>
+              </SectionHeader>
+            }
           />
         </div>
       </section>
 
-      <section data-nav="features" aria-labelledby="study-title" className="py-24 sm:py-32">
-        <div className="container-page">
-          <SectionHeader id="study-title" title={m.study.title} body={m.study.body} split />
-          <div className="mt-12">
-            <StudyToolsDemo t={m.study} />
-          </div>
-        </div>
-      </section>
-
-      <section data-nav="features" aria-labelledby="devices-title" className="py-24 sm:py-32">
-        <div className="container-page">
-          <div className="mx-auto max-w-[720px] text-center [&_h2]:mx-auto [&_p]:mx-auto">
-            <SectionHeader id="devices-title" title={m.devices.title} body={m.devices.body} />
-          </div>
-          <div className="mt-12">
-            <DevicesDemo t={m.devices} />
-          </div>
-        </div>
-      </section>
-
-      <Integrations t={m.integrations} />
-      <Privacy t={m.privacy} privacyHref={localePath(lang, "/privacy")} />
       <Pricing t={m.pricing} locale={lang} signUpHref={links.signUp} termsHref={localePath(lang, "/subscription-terms")} />
       <Faq t={m.faq} />
       <FinalCta t={m.cta} />

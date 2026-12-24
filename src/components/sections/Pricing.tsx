@@ -5,8 +5,8 @@ import Link from "next/link";
 import { Check, Minus } from "lucide-react";
 import type { Messages } from "@/messages/en";
 import {
-  PRO_ANNUAL_EUR,
-  PRO_MONTHLY_EUR,
+  PREMIUM_ANNUAL_EUR,
+  PREMIUM_MONTHLY_EUR,
   annualPerMonth,
   annualSavingPercent,
   formatEur,
@@ -29,7 +29,7 @@ export function Pricing({
   const [period, setPeriod] = useState<BillingPeriod>("annual");
   const saving = annualSavingPercent();
   const annual = period === "annual";
-  const proPrice = annual ? PRO_ANNUAL_EUR : PRO_MONTHLY_EUR;
+  const premiumPrice = annual ? PREMIUM_ANNUAL_EUR : PREMIUM_MONTHLY_EUR;
 
   return (
     <section id="pricing" data-nav="pricing" aria-labelledby="pricing-title" className="py-24 sm:py-32">
@@ -79,28 +79,28 @@ export function Pricing({
             </ul>
           </div>
 
-          {/* Pro */}
+          {/* Premium */}
           <div className="relative flex flex-col overflow-hidden rounded-[24px] border border-indigo/60 bg-card p-7 shadow-[0_30px_80px_-40px_rgb(99_91_255/0.7)] sm:p-8">
             <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_50%_at_100%_0%,rgb(99_91_255/0.18),transparent)]" />
             <div className="relative flex items-center justify-between gap-3">
-              <h3 className="text-[1.25rem] font-semibold tracking-[-0.02em]">{t.pro.name}</h3>
-              <span className="chip border border-lavender/30 bg-lavender/10 text-lavender">{t.pro.badge}</span>
+              <h3 className="text-[1.25rem] font-semibold tracking-[-0.02em]">{t.premium.name}</h3>
+              <span className="chip border border-lavender/30 bg-lavender/10 text-lavender">{t.premium.badge}</span>
             </div>
-            <p className="relative mt-1 text-[0.9375rem] text-ink-2">{t.pro.description}</p>
+            <p className="relative mt-1 text-[0.9375rem] text-ink-2">{t.premium.description}</p>
             <p className="relative mt-7 flex items-baseline gap-1.5">
-              <span data-testid="pro-price" className="text-[3rem] leading-none font-semibold tracking-[-0.04em]">
-                {formatEur(proPrice, locale)}
+              <span data-testid="premium-price" className="text-[3rem] leading-none font-semibold tracking-[-0.04em]">
+                {formatEur(premiumPrice, locale)}
               </span>
               <span className="text-[0.9375rem] text-ink-3">{annual ? t.perYear : t.perMonth}</span>
             </p>
-            <p className="relative mt-2 h-5 text-[0.8125rem] text-ink-3" data-testid="pro-note">
+            <p className="relative mt-2 h-5 text-[0.8125rem] text-ink-3" data-testid="premium-note">
               {annual ? fill(t.annualNote, { perMonth: formatEur(annualPerMonth(), locale) }) : t.monthlyNote}
             </p>
-            <a href={`${signUpHref}?plan=pro&period=${period}`} className="btn btn-primary relative mt-7">
-              {t.pro.cta}
+            <a href={`${signUpHref}?plan=premium&period=${period}`} className="btn btn-primary relative mt-7">
+              {t.premium.cta}
             </a>
             <ul className="relative mt-8 flex flex-col gap-3">
-              {t.pro.features.map((f) => (
+              {t.premium.features.map((f) => (
                 <li key={f} className="flex gap-3 text-[0.9375rem] text-ink">
                   <Check size={18} className="mt-0.5 shrink-0 text-lavender" aria-hidden /> {f}
                 </li>
@@ -117,14 +117,14 @@ export function Pricing({
                 <tr>
                   <th scope="col" className="px-5 py-3.5 font-[540]">{t.compareFeature}</th>
                   <th scope="col" className="px-5 py-3.5 font-[540]">{t.free.name}</th>
-                  <th scope="col" className="px-5 py-3.5 font-[540] text-lavender">{t.pro.name}</th>
+                  <th scope="col" className="px-5 py-3.5 font-[540] text-lavender">{t.premium.name}</th>
                 </tr>
               </thead>
               <tbody>
                 {t.rows.map((row) => (
                   <tr key={row.label} className="border-t border-line">
                     <th scope="row" className="px-5 py-3.5 font-normal text-ink">{row.label}</th>
-                    {[row.free, row.pro].map((v, i) => (
+                    {[row.free, row.premium].map((v, i) => (
                       <td key={i} className="px-5 py-3.5 text-ink-2">
                         {v === t.included ? (
                           <span className="inline-flex items-center gap-1.5">

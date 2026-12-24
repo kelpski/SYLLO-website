@@ -18,6 +18,11 @@ SITE="${SITE_URL:?set SITE_URL, e.g. https://kelpski.github.io/SYLLO-website}"
 OUT="$ROOT/out-pages"
 ASIDE="$(mktemp -d)"
 
+# Brand strings come from src/brand.ts (the one place to rename the product).
+BRAND_NAME="$(cd "$ROOT" && node --experimental-strip-types --no-warnings -e 'import("./src/brand.ts").then((m) => console.log(m.brand.name))')"
+BRAND_SLUG="$(cd "$ROOT" && node --experimental-strip-types --no-warnings -e 'import("./src/brand.ts").then((m) => console.log(m.brand.slug))')"
+BRAND_TAGLINE="$(cd "$ROOT" && node --experimental-strip-types --no-warnings -e 'import("./src/brand.ts").then((m) => console.log(m.brand.tagline.en))')"
+
 restore() {
   [ -f "$ASIDE/proxy.ts" ] && mv "$ASIDE/proxy.ts" "$ROOT/src/proxy.ts"
   [ -d "$ASIDE/rest" ] && mv "$ASIDE/rest" "$ROOT/src/app/[lang]/[...rest]"
@@ -40,13 +45,13 @@ cat > "$OUT/index.html" <<HTML
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Syllo — School, organised.</title>
+<title>$BRAND_NAME — $BRAND_TAGLINE</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="$SITE/en/">
 <script>
   (function () {
     var saved = null;
-    try { saved = localStorage.getItem("syllo-locale"); } catch (e) {}
+    try { saved = localStorage.getItem("$BRAND_SLUG-locale"); } catch (e) {}
     var langs = navigator.languages || [navigator.language || "en"];
     var pick = saved === "lv" || saved === "en" ? saved :
       (langs.some(function (l) { return /^lv\b/i.test(l); }) ? "lv" : "en");
@@ -55,7 +60,7 @@ cat > "$OUT/index.html" <<HTML
 </script>
 <noscript><meta http-equiv="refresh" content="0; url=$BASE/en/"></noscript>
 </head>
-<body><a href="$BASE/en/">Syllo (English)</a> · <a href="$BASE/lv/">Syllo (Latviski)</a></body>
+<body><a href="$BASE/en/">$BRAND_NAME (English)</a> · <a href="$BASE/lv/">$BRAND_NAME (Latviski)</a></body>
 </html>
 HTML
 

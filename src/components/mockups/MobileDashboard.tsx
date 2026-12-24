@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useTransform, type MotionValue } from "motion/react";
-import { CalendarDays, ChartColumn, House, ListChecks, Sparkles } from "lucide-react";
+import { CalendarDays, ChartColumn, GraduationCap, House, ListChecks, Sparkles } from "lucide-react";
 import type { Messages } from "@/messages/en";
 import { StatusBar } from "./PhoneFrame";
 
@@ -60,7 +60,7 @@ export function MobileDashboard({ t, progress }: { t: Messages["phone"]; progres
   const p = progress ?? fallback;
   const ring = useTransform(p, RING_WINDOW, [0.04, 0.6]);
   const ringOpacity = useTransform(p, [RING_WINDOW[0], RING_WINDOW[0] + 0.06], [0.35, 1]);
-  const aiOpacity = useTransform(p, [0.5, 0.6], [0.35, 1]);
+  const nextOpacity = useTransform(p, [0.5, 0.6], [0.35, 1]);
 
   return (
     <div className="flex h-full flex-col">
@@ -106,20 +106,23 @@ export function MobileDashboard({ t, progress }: { t: Messages["phone"]; progres
         </div>
 
         <motion.div
-          style={{ opacity: aiOpacity }}
+          style={{ opacity: nextOpacity }}
           className="mt-2.5 rounded-[18px] border border-sky/25 bg-[linear-gradient(160deg,rgb(88_196_255/0.14),rgb(99_91_255/0.08))] p-3.5"
         >
           <p className="flex items-center gap-1.5 text-[11.5px] font-[560] text-sky">
-            <Sparkles size={13} aria-hidden /> {t.aiLabel}
+            <GraduationCap size={13} aria-hidden /> {t.nextLabel}
           </p>
-          <p className="mt-1.5 text-[12.5px] leading-[1.45] text-ink">{t.aiBody}</p>
-          <span className="mt-2.5 inline-flex h-7 items-center rounded-full bg-white/10 px-3 text-[11.5px] font-[560] text-ink">
-            {t.aiAction}
-          </span>
+          <p className="mt-1.5 text-[15px] leading-tight font-semibold tracking-[-0.02em] text-ink">{t.nextTitle}</p>
+          <div className="mt-1 flex items-center justify-between">
+            <p className="text-[12px] text-ink-2">{t.nextMeta}</p>
+            <span className="inline-flex h-7 items-center rounded-full bg-white/10 px-3 text-[11.5px] font-[560] text-ink">
+              {t.nextAction}
+            </span>
+          </div>
         </motion.div>
 
         <div className="mt-4 mb-2 flex items-baseline justify-between px-1">
-          <p className="text-[13px] font-semibold tracking-[-0.01em] text-ink">{t.prioritiesTitle}</p>
+          <p className="text-[13px] font-semibold tracking-[-0.01em] text-ink">{t.listTitle}</p>
           <p className="text-[11.5px] text-ink-3">{t.seeAll}</p>
         </div>
         <div className="flex flex-col gap-1.5">

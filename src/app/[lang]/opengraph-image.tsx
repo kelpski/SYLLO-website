@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { brand } from "@/brand";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { getMessages, hasLocale, locales } from "@/lib/i18n";
@@ -6,7 +7,7 @@ import { getMessages, hasLocale, locales } from "@/lib/i18n";
 // Generated once at build time (also required for the static GitHub Pages export).
 export const dynamic = "force-static";
 
-export const alt = "Syllo — School, organised.";
+export const alt = `${brand.name} — ${brand.tagline.en}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -46,13 +47,13 @@ export default async function OpengraphImage({ params }: { params: Promise<{ lan
               <path d="M24 7.5H12.5a4.5 4.5 0 0 0 0 9h1" stroke="#B8A5FF" strokeWidth="4.5" strokeLinecap="round" />
               <path d="M18.5 15.5h1a4.5 4.5 0 0 1 0 9H8" stroke="#635BFF" strokeWidth="4.5" strokeLinecap="round" />
             </svg>
-            <span style={{ fontSize: 40, fontWeight: 600, letterSpacing: "-0.03em" }}>Syllo</span>
+            <span style={{ fontSize: 40, fontWeight: 600, letterSpacing: "-0.03em" }}>{brand.name}</span>
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ display: "flex", fontSize: 92, fontWeight: 600, letterSpacing: "-0.045em", lineHeight: 1 }}>
+            <div style={{ display: "flex", fontSize: 72, fontWeight: 600, letterSpacing: "-0.04em", lineHeight: 1.02 }}>
               {`${m.hero.title}.`}
             </div>
-            <div style={{ marginTop: 28, fontSize: 30, lineHeight: 1.4, color: "#A0ABC3", fontWeight: 400 }}>{m.hero.tagline}</div>
+            <div style={{ marginTop: 24, fontSize: 26, lineHeight: 1.4, color: "#A0ABC3", fontWeight: 400 }}>{m.hero.tagline}</div>
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", gap: 14, marginLeft: "auto", width: 360 }}>

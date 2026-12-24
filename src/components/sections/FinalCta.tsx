@@ -45,7 +45,8 @@ export function FinalCta({ t }: { t: Messages["cta"] }) {
         </div>
         <div className="mt-4 flex flex-wrap justify-center gap-3" aria-label={t.storesLabel} role="group">
           <StoreButton label={t.appStore} href={links.appStore} comingSoon={t.comingSoon} />
-          <StoreButton label={t.playStore} href={links.playStore} comingSoon={t.comingSoon} />
+          {/* The Android app exists; until its public store link is configured, say so honestly. */}
+          <StoreButton label={t.playStore} href={links.playStore} comingSoon={t.linkSoon} />
         </div>
       </div>
     </section>

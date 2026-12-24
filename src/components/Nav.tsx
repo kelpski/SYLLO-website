@@ -9,11 +9,10 @@ import type { Locale } from "@/lib/i18n";
 import { switchLocalePath } from "@/lib/i18n";
 import type { Messages } from "@/messages/en";
 
-type NavKey = "features" | "how" | "ai" | "pricing" | "faq";
+type NavKey = "how" | "widgets" | "pricing" | "faq";
 const ITEMS: Array<{ key: NavKey; href: string }> = [
-  { key: "features", href: "#features" },
   { key: "how", href: "#how" },
-  { key: "ai", href: "#ai" },
+  { key: "widgets", href: "#widgets" },
   { key: "pricing", href: "#pricing" },
   { key: "faq", href: "#faq" },
 ];

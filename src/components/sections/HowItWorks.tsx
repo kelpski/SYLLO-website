@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Check, ScanText, ShieldCheck } from "lucide-react";
+import { CalendarDays, Check, GraduationCap, ScanText, ShieldCheck } from "lucide-react";
 import type { Messages } from "@/messages/en";
-import { SubjectDot, subjectColor } from "@/components/SubjectDot";
+import { SubjectDot } from "@/components/SubjectDot";
 import { DemoBadge } from "@/components/DemoBadge";
 
 type T = Messages["how"];
@@ -100,12 +100,7 @@ function ImportStep({ t, subjects }: { t: T; subjects: Messages["subjects"] }) {
                       </span>
                       <span className="block truncate text-[0.875rem] font-[540] text-ink">{task.title}</span>
                     </span>
-                    <span className="text-right text-[0.75rem] text-ink-2">
-                      <span className="block">{task.due}</span>
-                      <span className="block text-ink-3">
-                        {t.estimated} {task.minutes} min
-                      </span>
-                    </span>
+                    <span className="text-right text-[0.75rem] text-ink-2">{task.due}</span>
                   </motion.li>
                 ))}
               </ul>
@@ -122,79 +117,134 @@ function ImportStep({ t, subjects }: { t: T; subjects: Messages["subjects"] }) {
   );
 }
 
-function OrganiseStep({ t }: { t: T }) {
-  // Each extracted task goes on the school day before it is due.
-  const planDay = (dueDay: number) => Math.max(0, dueDay - 1);
+const STATUS_TONE: Record<string, string> = {
+  available: "border-mint/30 bg-mint/10 text-mint",
+  configuration: "border-amber/30 bg-amber/10 text-amber",
+  planned: "border-line bg-white/[0.04] text-ink-2",
+};
+const KIND_TONE: Record<string, string> = {
+  homework: "var(--color-amber)",
+  test: "var(--color-indigo)",
+  event: "var(--color-coral)",
+};
+
+function CalendarStep({ t }: { t: T["calendar"] }) {
   return (
-    <div>
-      <p className="mb-3 text-[0.875rem] font-[560] text-ink">{t.planTitle}</p>
-      <div className="grid grid-cols-5 gap-2">
-        {t.planDays.map((day, d) => (
-          <div key={day} className="surface min-h-[220px] rounded-[14px] p-2">
-            <p className="mb-2 text-center text-[0.75rem] text-ink-3">{day}</p>
-            <div className="flex flex-col gap-1.5">
-              {t.extracted
-                .filter((task) => planDay(task.dueDay) === d)
-                .map((task, i) => (
-                  <motion.div
-                    key={task.title}
-                    initial={{ opacity: 0, y: -8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.1 * (d + i) }}
-                    className="rounded-[9px] px-2 py-1.5 text-[0.6875rem] leading-tight text-ink"
-                    style={{
-                      background: `color-mix(in oklab, ${subjectColor(task.subject)} 22%, var(--color-card))`,
-                      borderLeft: `2px solid ${subjectColor(task.subject)}`,
-                    }}
-                  >
-                    <span className="line-clamp-2">{task.title}</span>
-                    <span className="text-ink-3">{task.minutes} min</span>
-                  </motion.div>
-                ))}
+    <div className="grid gap-5 md:grid-cols-[0.9fr_1.3fr]">
+      <div>
+        <p className="mb-3 text-[0.875rem] font-[560] text-ink">{t.title}</p>
+        <ul className="flex flex-col gap-2">
+          {t.sources.map((src) => (
+            <li key={src.name} className="surface flex items-center justify-between gap-3 rounded-[14px] px-3.5 py-3">
+              <span className="flex items-center gap-2.5 text-[0.875rem] text-ink">
+                <CalendarDays size={16} className="text-ink-3" aria-hidden /> {src.name}
+              </span>
+              <span className={`chip shrink-0 border text-[0.75rem] ${STATUS_TONE[src.status] ?? STATUS_TONE.planned}`}>
+                {src.statusLabel}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="min-w-0">
+        <p className="mb-3 text-[0.875rem] font-[560] text-ink">{t.weekTitle}</p>
+        <div className="grid grid-cols-5 gap-1.5">
+          {t.days.map((day, d) => (
+            <div key={day} className="surface min-h-[190px] rounded-[12px] p-1.5">
+              <p className="mb-1.5 text-center text-[0.75rem] text-ink-3">{day}</p>
+              <div className="flex flex-col gap-1">
+                {t.items
+                  .filter((item) => item.day === d)
+                  .map((item, i) => (
+                    <motion.div
+                      key={item.title + i}
+                      initial={{ opacity: 0, y: -6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.08 * (d + i) }}
+                      className="rounded-[7px] px-1.5 py-1 text-[0.6875rem] leading-tight text-ink"
+                      style={{
+                        background: `color-mix(in oklab, ${KIND_TONE[item.kind]} 20%, var(--color-card))`,
+                        borderLeft: `2px solid ${KIND_TONE[item.kind]}`,
+                      }}
+                    >
+                      {item.title}
+                    </motion.div>
+                  ))}
+              </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
+        <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[0.75rem] text-ink-3">
+          {(Object.keys(t.legend) as Array<keyof T["calendar"]["legend"]>).map((k) => (
+            <li key={k} className="flex items-center gap-1.5">
+              <span aria-hidden className="size-2 rounded-full" style={{ background: KIND_TONE[k] }} /> {t.legend[k]}
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );
 }
 
-function FollowStep({ t }: { t: T }) {
-  const [done, setDone] = useState<Record<number, boolean>>({ 0: true });
+function TogetherStep({ t, widget }: { t: T["together"]; widget: Messages["hero"]["widget"] }) {
+  const [done, setDone] = useState<Record<number, boolean>>({});
   return (
-    <div className="mx-auto max-w-[420px]">
-      <p className="mb-3 text-[0.875rem] font-[560] text-ink">{t.todayTitle}</p>
-      <ul className="flex flex-col gap-2">
-        {t.todayItems.map((item, i) => {
-          const isDone = Boolean(done[i]);
-          return (
-            <li key={item.title}>
-              <button
-                type="button"
-                aria-pressed={isDone}
-                onClick={() => setDone((s) => ({ ...s, [i]: !s[i] }))}
-                className="surface flex w-full items-center gap-3 rounded-[14px] px-4 py-3.5 text-left"
-              >
-                <span
-                  aria-hidden
-                  className={`flex size-5 shrink-0 items-center justify-center rounded-full border-[1.5px] transition-colors ${
-                    isDone ? "border-mint bg-mint text-bg" : "border-[#3a4663]"
-                  }`}
+    <div className="grid items-start gap-6 sm:grid-cols-[1fr_auto]">
+      <div>
+        <p className="mb-3 text-[0.875rem] font-[560] text-ink">{t.listTitle}</p>
+        <ul className="flex flex-col gap-2">
+          {t.items.map((item, i) => {
+            const isDone = Boolean(done[i]);
+            return (
+              <li key={item.title}>
+                <button
+                  type="button"
+                  aria-pressed={isDone}
+                  onClick={() => setDone((s) => ({ ...s, [i]: !s[i] }))}
+                  className="surface flex w-full items-center gap-3 rounded-[14px] px-4 py-3.5 text-left"
                 >
-                  {isDone && <Check size={13} strokeWidth={3} />}
-                </span>
-                <span className={`flex-1 text-[0.9375rem] ${isDone ? "text-ink-3 line-through" : "text-ink"}`}>{item.title}</span>
-                <span className="text-[0.8125rem] text-ink-3">{item.meta}</span>
-              </button>
-            </li>
-          );
-        })}
-      </ul>
+                  <span
+                    aria-hidden
+                    className={`flex size-5 shrink-0 items-center justify-center rounded-full border-[1.5px] transition-colors ${
+                      isDone ? "border-mint bg-mint text-bg" : "border-[#3a4663]"
+                    }`}
+                  >
+                    {isDone && <Check size={13} strokeWidth={3} />}
+                  </span>
+                  <span className={`flex-1 text-[0.9375rem] ${isDone ? "text-ink-3 line-through" : "text-ink"}`}>{item.title}</span>
+                  <span className="text-[0.8125rem] text-ink-3">{item.meta}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+      <figure className="mx-auto w-[176px]">
+        <div className="rounded-[26px] border border-white/10 bg-[linear-gradient(160deg,#2a2470,#151c31)] p-4 shadow-[0_24px_50px_-24px_rgb(0_0_0/0.9)]">
+          <p className="flex items-center gap-1.5 text-[12px] font-[560] text-lavender">
+            <GraduationCap size={14} aria-hidden /> {widget.label}
+          </p>
+          <p className="mt-3 text-[22px] leading-none font-semibold tracking-[-0.03em] text-ink">{widget.subject}</p>
+          <p className="mt-1.5 text-[13px] text-ink-2">{widget.when}</p>
+          <p className="mt-3 text-[15px] font-semibold text-sky">{widget.days}</p>
+        </div>
+        <figcaption className="mt-2.5 text-center text-[0.75rem] text-ink-3">{t.widgetCaption}</figcaption>
+      </figure>
     </div>
   );
 }
 
-export function HowItWorks({ t, subjects, demoLabel }: { t: T; subjects: Messages["subjects"]; demoLabel: string }) {
+export function HowItWorks({
+  t,
+  subjects,
+  demoLabel,
+  widget,
+}: {
+  t: T;
+  subjects: Messages["subjects"];
+  demoLabel: string;
+  widget: Messages["hero"]["widget"];
+}) {
   const [step, setStep] = useState(0);
   const tabs = useRef<Array<HTMLButtonElement | null>>([]);
 
@@ -282,8 +332,8 @@ export function HowItWorks({ t, subjects, demoLabel }: { t: T; subjects: Message
                 transition={{ duration: 0.25 }}
               >
                 {step === 0 && <ImportStep t={t} subjects={subjects} />}
-                {step === 1 && <OrganiseStep t={t} />}
-                {step === 2 && <FollowStep t={t} />}
+                {step === 1 && <CalendarStep t={t.calendar} />}
+                {step === 2 && <TogetherStep t={t.together} widget={widget} />}
               </motion.div>
             </AnimatePresence>
           </div>
