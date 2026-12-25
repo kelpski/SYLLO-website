@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Builds a static copy of the site for GitHub Pages into ./out-pages.
 #
-#   PAGES_BASE_PATH=/zerrlo-website SITE_URL=https://kelpski.github.io/zerrlo-website \
+#   PAGES_BASE_PATH=/werloo-website SITE_URL=https://kelpski.github.io/werloo-website \
 #     bash scripts/build-pages.sh
 #
 # GitHub Pages only serves files, so two server-only pieces are set aside during the
@@ -13,8 +13,8 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-BASE="${PAGES_BASE_PATH:?set PAGES_BASE_PATH, e.g. /zerrlo-website}"
-SITE="${SITE_URL:?set SITE_URL, e.g. https://kelpski.github.io/zerrlo-website}"
+BASE="${PAGES_BASE_PATH:?set PAGES_BASE_PATH, e.g. /werloo-website}"
+SITE="${SITE_URL:?set SITE_URL, e.g. https://kelpski.github.io/werloo-website}"
 OUT="$ROOT/out-pages"
 ASIDE="$(mktemp -d)"
 
@@ -56,7 +56,7 @@ cat > "$OUT/index.html" <<HTML
 <script>
   (function () {
     var saved = null;
-    try { saved = localStorage.getItem("$BRAND_SLUG-locale") || localStorage.getItem("syllo-locale"); } catch (e) {}
+    try { saved = localStorage.getItem("$BRAND_SLUG-locale") || localStorage.getItem("zerrlo-locale") || localStorage.getItem("syllo-locale"); } catch (e) {}
     var langs = navigator.languages || [navigator.language || "en"];
     var pick = saved === "lv" || saved === "en" ? saved :
       (langs.some(function (l) { return /^lv\b/i.test(l); }) ? "lv" : "en");

@@ -203,7 +203,7 @@ const cookies: LegalDoc = {
       heading: "Website",
       body: ["The marketing website uses one cookie, which is strictly necessary for the language you chose:"],
       list: [
-        `${brand.slug}-locale: remembers English or Latvian. Kept for 12 months. (The older name syllo-locale may still be read once, then replaced.)`,
+        `${brand.slug}-locale: remembers English or Latvian. Kept for 12 months. (Cookies with older names, ${brand.legacySlugs.map((s) => `${s}-locale`).join(" and ")}, may be read once and then replaced.)`,
       ],
     },
     {

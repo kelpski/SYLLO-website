@@ -197,7 +197,7 @@ const cookies: LegalDoc = {
     {
       heading: "Vietne",
       body: ["Mārketinga vietne izmanto vienu sīkdatni, kas ir obligāti nepieciešama tevis izvēlētajai valodai:"],
-      list: [`${brand.slug}-locale: atceras latviešu vai angļu valodu. Tiek glabāta 12 mēnešus. (Vecais nosaukums syllo-locale vēl var tikt nolasīts vienu reizi un aizstāts.)`],
+      list: [`${brand.slug}-locale: atceras latviešu vai angļu valodu. Tiek glabāta 12 mēnešus. (Sīkdatnes ar vecākiem nosaukumiem — ${brand.legacySlugs.map((s) => `${s}-locale`).join(" un ")} — var tikt nolasītas vienu reizi un aizstātas.)`],
     },
     {
       heading: "Tīmekļa lietotne",

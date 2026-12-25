@@ -391,7 +391,7 @@ export const lv: Messages = {
         "App icon SVG": "Lietotnes ikona SVG",
         "Splash SVG": "Sākuma ekrāns SVG",
       },
-      nameNote: `Nosaukums: ${brand.name}, izrunā „ZER-lo”. Sauklis: ${brand.tagline.lv}`,
+      nameNote: `Nosaukums: ${brand.name}, izrunā „VER-lū”. Sauklis: ${brand.tagline.lv}`,
     },
 
     about: {

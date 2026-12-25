@@ -2,8 +2,8 @@ import { useId } from "react";
 import { brand } from "@/brand";
 
 /**
- * Brand mark: a rounded "Z" made of two strokes. The indigo lower stroke finishes in a check —
- * zero missed homework. Source artwork: SYLLO-app/packages/design-tokens/brand/zerrlo-mark.svg.
+ * Brand mark: a rounded "W" made of two overlapping check strokes (lavender + indigo) —
+ * everything in your week coming together. Source artwork: SYLLO-app/packages/design-tokens/brand/werloo-mark.svg.
  */
 export function LogoMark({ size = 28, className }: { size?: number; className?: string }) {
   const id = useId();
@@ -17,13 +17,13 @@ export function LogoMark({ size = 28, className }: { size?: number; className?: 
       className={className}
     >
       <defs>
-        <linearGradient id={`${id}-b`} x1="8" y1="16" x2="24" y2="25" gradientUnits="userSpaceOnUse">
+        <linearGradient id={`${id}-b`} x1="16" y1="9" x2="26" y2="23" gradientUnits="userSpaceOnUse">
           <stop stopColor="#7A73FF" />
           <stop offset="1" stopColor="#5148E5" />
         </linearGradient>
       </defs>
-      <path d="M8.5 8H23.5L15.5 16" stroke="#B8A5FF" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M16.5 16L8.5 24H19.5L24 19.5" stroke={`url(#${id}-b)`} strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M5.5 10.5 10.5 22.5 16 9.5" stroke="#B8A5FF" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M16 9.5 21.5 22.5 26.5 10.5" stroke={`url(#${id}-b)`} strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }

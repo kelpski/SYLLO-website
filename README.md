@@ -1,6 +1,6 @@
-# Zerrlo — marketing website
+# Werloo — marketing website
 
-The public website for **Zerrlo** (say "ZER-lo"), a school app for students. *Zero missed homework.*
+The public website for **Werloo** (say "WER-loo"), a school app for students. *Your school week, in one place.*
 
 This repository is deployed independently from the product monorepo (`SYLLO-app`, which holds the
 web app, mobile app, API and database). The site links into the web app for sign-up and sign-in.
@@ -97,7 +97,7 @@ The product name, slug, tagline and domain live in `src/brand.ts`. Messages, met
 JSON-LD, legal pages, the locale cookie name (`<slug>-locale`) and `scripts/build-pages.sh` all read
 from it. A rename = edit `brand.ts` (and the logo artwork in `components/Logo.tsx` / `app/icon.svg`
 if the mark changes). The old `syllo-locale` cookie is still read as a fallback (`brand.legacySlugs`).
-Brand source artwork lives in `SYLLO-app/packages/design-tokens/brand/zerrlo-*.svg`.
+Brand source artwork lives in `SYLLO-app/packages/design-tokens/brand/werloo-*.svg`.
 
 ### Reviews (hidden until real)
 
@@ -146,11 +146,11 @@ them reviewed.
 
 ## Deployment (GitHub Pages)
 
-The site is live at https://kelpski.github.io/zerrlo-website/ (after the repository rename), served from the `gh-pages` branch.
+The site is live at https://kelpski.github.io/werloo-website/ (after the repository rename), served from the `gh-pages` branch.
 To publish a new version, build the static copy and push it to that branch:
 
 ```bash
-NEXT_PUBLIC_APP_URL=https://zerrlo.vercel.app PAGES_BASE_PATH=/zerrlo-website SITE_URL=https://kelpski.github.io/zerrlo-website bash scripts/build-pages.sh
+NEXT_PUBLIC_APP_URL=https://werloo.vercel.app PAGES_BASE_PATH=/werloo-website SITE_URL=https://kelpski.github.io/werloo-website bash scripts/build-pages.sh
 ```
 
 The output lands in `out-pages/`. In this static mode the language redirect runs in the
@@ -164,8 +164,8 @@ to Discord. The webhook link lives in the `DISCORD_WEBHOOK_URL` repository secre
 ## Deployment (Vercel)
 
 1. Import this repository in Vercel. The framework preset is Next.js and the install command is `pnpm install`.
-2. Set `NEXT_PUBLIC_SITE_URL` (for example `https://zerrlo.com`) and `NEXT_PUBLIC_APP_URL`
-   (for example `https://app.zerrlo.com`), plus any optional variables above.
+2. Set `NEXT_PUBLIC_SITE_URL` (for example `https://werloo.com`) and `NEXT_PUBLIC_APP_URL`
+   (for example `https://app.werloo.com`), plus any optional variables above.
 3. Deploy. All pages are static; `proxy.ts` runs at the edge to pick the language for `/` and
    other paths without a locale.
 

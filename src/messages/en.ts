@@ -376,7 +376,7 @@ export const en = {
       download: "Download",
       /** Words in asset labels to translate (English labels are used as-is). */
       variantTerms: {} as Record<string, string>,
-      nameNote: `Name: ${brand.name}, pronounced “ZER-lo”. Slogan: ${brand.tagline.en}`,
+      nameNote: `Name: ${brand.name}, pronounced “WER-loo”. Slogan: ${brand.tagline.en}`,
     },
 
     about: {
