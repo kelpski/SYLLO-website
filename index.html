@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Zerrlo — Zero missed homework.</title>
+<title>Werloo — Your school week, in one place.</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://kelpski.github.io/SYLLO-website/en/">
 <script>
   (function () {
     var saved = null;
-    try { saved = localStorage.getItem("zerrlo-locale") || localStorage.getItem("syllo-locale"); } catch (e) {}
+    try { saved = localStorage.getItem("werloo-locale") || localStorage.getItem("zerrlo-locale") || localStorage.getItem("syllo-locale"); } catch (e) {}
     var langs = navigator.languages || [navigator.language || "en"];
     var pick = saved === "lv" || saved === "en" ? saved :
       (langs.some(function (l) { return /^lv\b/i.test(l); }) ? "lv" : "en");
@@ -17,5 +17,5 @@
 </script>
 <noscript><meta http-equiv="refresh" content="0; url=/SYLLO-website/en/"></noscript>
 </head>
-<body><a href="/SYLLO-website/en/">Zerrlo (English)</a> · <a href="/SYLLO-website/lv/">Zerrlo (Latviski)</a></body>
+<body><a href="/SYLLO-website/en/">Werloo (English)</a> · <a href="/SYLLO-website/lv/">Werloo (Latviski)</a></body>
 </html>
