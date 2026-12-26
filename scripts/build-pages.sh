@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Builds a static copy of the site for GitHub Pages into ./out-pages.
+# Builds a static copy of the site into ./out-pages, for Cloudflare Pages (site at the domain
+# root: PAGES_BASE_PATH="") or GitHub Pages (PAGES_BASE_PATH=/repo-name).
 #
-#   PAGES_BASE_PATH=/werloo-website SITE_URL=https://kelpski.github.io/werloo-website \
+#   PAGES_BASE_PATH= SITE_URL=https://werloo.pages.dev NEXT_PUBLIC_APP_URL=https://werloo.vercel.app \
 #     bash scripts/build-pages.sh
 #
 # GitHub Pages only serves files, so two server-only pieces are set aside during the
@@ -13,8 +14,8 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-BASE="${PAGES_BASE_PATH:?set PAGES_BASE_PATH, e.g. /werloo-website}"
-SITE="${SITE_URL:?set SITE_URL, e.g. https://kelpski.github.io/werloo-website}"
+BASE="${PAGES_BASE_PATH?set PAGES_BASE_PATH: empty for a site at the domain root (Cloudflare Pages), or e.g. /werloo-website for GitHub Pages}"
+SITE="${SITE_URL:?set SITE_URL, e.g. https://werloo.com or https://werloo.pages.dev}"
 OUT="$ROOT/out-pages"
 ASIDE="$(mktemp -d)"
 
@@ -76,5 +77,19 @@ if [ ! -f "$OUT/404.html" ]; then
   else cp "$OUT/index.html" "$OUT/404.html"; fi
 fi
 
-touch "$OUT/.nojekyll"   # keep the _next/ folder (Jekyll would hide it)
+touch "$OUT/.nojekyll"
+# Cloudflare Pages reads _headers (GitHub Pages ignores it): security headers for every page.
+cat > "$OUT/_headers" <<'HDR'
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+/brand/*
+  Cache-Control: public, max-age=86400
+HDR
+   # keep the _next/ folder (Jekyll would hide it)
 echo "Static site written to $OUT"
