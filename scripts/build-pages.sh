@@ -2,7 +2,7 @@
 # Builds a static copy of the site into ./out-pages, for Cloudflare Pages (site at the domain
 # root: PAGES_BASE_PATH="") or GitHub Pages (PAGES_BASE_PATH=/repo-name).
 #
-#   PAGES_BASE_PATH= SITE_URL=https://werloo.pages.dev NEXT_PUBLIC_APP_URL=https://werloo.vercel.app \
+#   PAGES_BASE_PATH= SITE_URL=https://werloo.com NEXT_PUBLIC_APP_URL=https://werloo.app \
 #     bash scripts/build-pages.sh
 #
 # GitHub Pages only serves files, so two server-only pieces are set aside during the

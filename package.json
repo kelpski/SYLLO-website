@@ -14,7 +14,7 @@
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
     "test:e2e": "playwright test --trace off",
-    "build:cloudflare": "PAGES_BASE_PATH= SITE_URL=https://werloo.com NEXT_PUBLIC_APP_URL=https://werloo.vercel.app bash scripts/build-pages.sh"
+    "build:cloudflare": "PAGES_BASE_PATH= SITE_URL=https://werloo.com NEXT_PUBLIC_APP_URL=https://werloo.app bash scripts/build-pages.sh"
   },
   "dependencies": {
     "geist": "^1.10.0",
