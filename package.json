@@ -2,7 +2,7 @@
   "name": "werloo-website",
   "version": "0.1.0",
   "private": true,
-  "description": "Werloo public marketing website — Your school week, in one place.",
+  "description": "Werloo public marketing website \u2014 Your school week, in one place.",
   "packageManager": "pnpm@10.28.0",
   "engines": {
     "node": ">=20.9"
@@ -13,7 +13,7 @@
     "start": "next start --port 3100",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
-    "test:e2e": "playwright test --trace off",
+    "test:e2e": "pnpm run build:cloudflare && playwright test --trace off",
     "build:cloudflare": "PAGES_BASE_PATH= SITE_URL=https://werloo.com NEXT_PUBLIC_APP_URL=https://werloo.app bash scripts/build-pages.sh"
   },
   "dependencies": {

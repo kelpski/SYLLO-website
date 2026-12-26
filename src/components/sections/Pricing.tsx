@@ -129,8 +129,8 @@ export function Pricing({
                 {t.rows.map((row) => (
                   <tr key={row.label} className="border-t border-line">
                     <th scope="row" className="px-5 py-3.5 font-normal text-ink">{row.label}</th>
-                    {[row.free, row.premium].map((v, i) => (
-                      <td key={i} className="px-5 py-3.5 text-ink-2">
+                    {(["free", "premium"] as const).map((plan) => [plan, row[plan]] as const).map(([plan, v]) => (
+                      <td key={plan} className="px-5 py-3.5 text-ink-2">
                         {v === t.included ? (
                           <span className="inline-flex items-center gap-1.5">
                             <Check size={16} className="text-mint" aria-hidden /> <span>{v}</span>

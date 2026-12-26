@@ -35,7 +35,7 @@ export function Reviews({
             <li key={`${r.name}-${r.date}`} className="surface flex flex-col rounded-[20px] p-6">
               <p className="flex gap-0.5 text-amber" aria-label={fill(t.ratingLabel, { rating: r.rating })} role="img">
                 {Array.from({ length: 5 }, (_, i) => (
-                  <Star key={i} size={16} aria-hidden fill={i < r.rating ? "currentColor" : "none"} />
+                  <Star key={`star-${i + 1}`} size={16} aria-hidden fill={i < r.rating ? "currentColor" : "none"} />
                 ))}
               </p>
               <blockquote lang={r.locale} className="mt-4 flex-1 text-[1rem] leading-relaxed text-ink">

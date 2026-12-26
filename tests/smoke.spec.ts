@@ -1,5 +1,4 @@
 import { expect, test } from "@playwright/test";
-import { brand } from "../src/brand";
 
 test.describe("home page", () => {
   test("renders the hero headline in English", async ({ page }) => {
@@ -14,11 +13,11 @@ test.describe("home page", () => {
     await expect(page.locator("html")).toHaveAttribute("lang", "lv");
   });
 
-  test("redirects / by Accept-Language", async ({ browser }) => {
+  test("sends / to the visitor's language", async ({ browser }) => {
     const context = await browser.newContext({ locale: "lv-LV", extraHTTPHeaders: { "accept-language": "lv-LV,lv;q=0.9" } });
     const page = await context.newPage();
     await page.goto("/");
-    await expect(page).toHaveURL(/\/lv$/);
+    await expect(page).toHaveURL(/\/lv\/?$/);
     await context.close();
   });
 
@@ -36,20 +35,22 @@ test.describe("home page", () => {
 
   test("FAQ items expand and collapse", async ({ page }) => {
     await page.goto("/en#faq");
-    const question = page.getByRole("button", { name: `Does ${brand.name} connect to E-klase?` });
+    const question = page.getByRole("button", { name: "Is it free? What does Premium add?" });
     await expect(question).toHaveAttribute("aria-expanded", "false");
     await question.click();
     await expect(question).toHaveAttribute("aria-expanded", "true");
-    await expect(page.getByRole("region", { name: `Does ${brand.name} connect to E-klase?` })).toContainText("Not automatically yet");
+    await expect(page.getByRole("region", { name: "Is it free? What does Premium add?" })).toContainText("10 assistant messages a day");
     await question.click();
     await expect(question).toHaveAttribute("aria-expanded", "false");
   });
 
-  test("hero is honest about E-klase sync", async ({ page }) => {
+  test("hero describes what works today and never claims an E-klase sync", async ({ page }) => {
     await page.goto("/en");
-    await expect(page.locator("#top")).toContainText("Automatic E-klase sync is coming");
+    await expect(page.locator("#top")).toContainText("Add homework by scanning a screenshot, pasting text or typing it in.");
+    await expect(page.locator("main")).not.toContainText("E-klase");
     await page.goto("/lv");
-    await expect(page.locator("#top")).toContainText("Automātiskā E-klases sinhronizācija būs drīzumā");
+    await expect(page.locator("#top")).toContainText("noskenējot ekrānuzņēmumu");
+    await expect(page.locator("main")).not.toContainText("E-klas");
   });
 
   test("widget showcase switches size and appearance", async ({ page }) => {
@@ -58,9 +59,9 @@ test.describe("home page", () => {
     await expect(page.locator('[data-testid="widget-preview"][data-size="medium"]')).toBeVisible();
     await page.getByRole("radio", { name: "Large" }).click();
     await expect(page.locator('[data-testid="widget-preview"][data-size="large"]')).toBeVisible();
-    await page.getByRole("radio", { name: "Homework for tomorrow" }).click();
+    await page.getByRole("radio", { name: "Due tomorrow" }).click();
     await expect(
-      page.locator('[data-testid="widget-preview"][data-size="large"]', { hasText: "Biology worksheet" }),
+      page.locator('[data-testid="widget-preview"][data-size="large"]', { hasText: "Maths test" }),
     ).toBeVisible();
     await expect(page.locator("#widgets")).toContainText("Premium");
   });

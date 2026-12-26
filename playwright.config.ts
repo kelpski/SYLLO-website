@@ -18,9 +18,12 @@ export default defineConfig({
   webServer: process.env.BASE_URL
     ? undefined
     : {
-        command: `pnpm start --port ${PORT}`,
+        // The deployed static files (build first with `pnpm run build:cloudflare`, as test:e2e does).
+        command: `node scripts/serve-static.mjs`,
+        env: { PORT: String(PORT) },
         url: `${baseURL}/en`,
-        reuseExistingServer: true,
+        // Never reuse a server that might be serving an older build.
+        reuseExistingServer: false,
         timeout: 120_000,
       },
 });

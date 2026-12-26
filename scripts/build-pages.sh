@@ -78,13 +78,16 @@ if [ ! -f "$OUT/404.html" ]; then
 fi
 
 touch "$OUT/.nojekyll"
-# Cloudflare Pages reads _headers (GitHub Pages ignores it): security headers for every page.
+# Cloudflare reads _headers (GitHub Pages ignores it): security headers for every page. A static
+# export has inline bootstrap scripts and no per-request nonce, so script-src needs 'unsafe-inline';
+# the site has no user input or third-party scripts beyond Cloudflare Web Analytics.
 cat > "$OUT/_headers" <<'HDR'
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=31536000; includeSubDomains
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable
