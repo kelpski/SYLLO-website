@@ -1,0 +1,14 @@
+// Cloudflare (Workers static assets) config for the Werloo marketing site.
+// The site is fully static: `scripts/build-pages.sh` writes it to ./out-pages and
+// `npx wrangler deploy` uploads that folder. No server code runs on Cloudflare.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "werloo-website",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out-pages",
+    // Unknown paths get the site's own 404 page; `/en/about/` style folders resolve to index.html.
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
