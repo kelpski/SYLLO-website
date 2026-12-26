@@ -90,7 +90,7 @@ export const lv: Messages = {
     tagline: "Visi kontroldarbi, mājasdarbi un tavs kalendārs — kopā vienuviet.",
     ctaPrimary: "Sākt bez maksas",
     ctaSecondary: "Kā tas strādā",
-    note: "Sinhronizējas ar E-klasi. Nav E-klases? Pievieno mājasdarbus ar ekrānuzņēmumu vai nokopētu tekstu.",
+    note: "Pievieno mājasdarbus, noskenējot ekrānuzņēmumu, ielīmējot tekstu vai ierakstot tos pats.",
     phoneLabel: "Mobilā lietotne: Elzas pārskats ar nākamo kontroldarbu un rītdienas mājasdarbiem",
     cards: {
       math: { title: "Matemātikas kontroldarbs", meta: "Ceturtdien" },
@@ -107,8 +107,8 @@ export const lv: Messages = {
     stepsLabel: "Soļi",
     steps: [
       {
-        title: "Sinhronizē ar E-klasi",
-        body: "Savieno E-klasi, un mājasdarbi un kontroldarbi ienāk paši. Nav E-klases? Pievieno ekrānuzņēmumu vai nokopētu tekstu.",
+        title: "Noskenē vai ieraksti mājasdarbus",
+        body: "Uzņem mājasdarbu ekrānuzņēmumu, ielīmē tekstu vai ieraksti pats. Katru uzdevumu pārbaudi pirms saglabāšanas.",
       },
       {
         title: "Pievieno savu kalendāru",
@@ -131,24 +131,6 @@ export const lv: Messages = {
         { subject: "Latviešu valoda", homework: "Eseja, 400 vārdi", due: "Pk" },
       ],
     },
-    sources: { eklase: "E-klase", screenshot: "Ekrānuzņēmums" },
-    sourcesLabel: "No kurienes nāk mājasdarbi",
-    eklase: {
-      title: "E-klase",
-      account: "Elza Bērziņa · Demo skola Nr. 0",
-      lastSync: "Pēdējā sinhronizācija: nekad",
-      lastSyncDone: "Pēdējā sinhronizācija: tikko",
-      action: "Sinhronizēt tagad",
-      syncing: "Sinhronizē ar E-klasi…",
-      done: "6 jauni ieraksti no E-klases: 4 mājasdarbi un 2 kontroldarbi.",
-      tests: [
-        { subject: "math", title: "Matemātikas kontroldarbs, 4. nodaļa", due: "Ceturtdien" },
-        { subject: "chemistry", title: "Ķīmijas kontroldarbs", due: "Nākamajā pirmdienā" },
-      ],
-      testLabel: "Kontroldarbs",
-      connected: "Savienota",
-      password: `${brand.name} nekad neredz tavu E-klases paroli.`,
-    },
     importAction: "Nolasīt ekrānuzņēmumu",
     importing: "Nolasa ekrānuzņēmumu…",
     importAgain: "Sākt no jauna",
@@ -165,7 +147,6 @@ export const lv: Messages = {
         { name: "Kalendāra fails (.ics)", status: "available", statusLabel: "Pieejams" },
         { name: "Google Calendar", status: "configuration", statusLabel: "Jāiestata" },
         { name: "Outlook Calendar", status: "configuration", statusLabel: "Jāiestata" },
-        { name: "E-klase", status: "available", statusLabel: "Savienota" },
       ],
       weekTitle: "Šī nedēļa",
       days: ["Pr", "Ot", "Tr", "Ce", "Pk"],
@@ -195,7 +176,7 @@ export const lv: Messages = {
   widgets: {
     title: "Nākamais kontroldarbs tavā sākuma ekrānā",
     body: "Redzi nākamo kontroldarbu un to, kas jāizdara rītdienai, neatverot lietotni. Izvēlies piemērotu izmēru, gaišu vai tumšu.",
-    premiumNote: "Sākuma ekrāna logrīki ir daļa no Premium.",
+    premiumNote: "Bezmaksas plānā ir nākamā kontroldarba logrīks. Premium atver visus logrīkus un izmērus.",
     widgetLabel: "Logrīks",
     sizeLabel: "Izmērs",
     appearanceLabel: "Izskats",
@@ -235,7 +216,7 @@ export const lv: Messages = {
 
   pricing: {
     title: "Sāc bez maksas. Premium, kad gribi vairāk.",
-    body: "Mājasdarbi, kontroldarbi un kalendārs kopā — bez maksas. Premium pievieno sākuma ekrāna logrīkus, daudz vairāk AI palīdzības un plānošanu uz ilgāku laiku.",
+    body: "Bez maksas visi kontroldarbi, mājasdarbi un tavs kalendārs ir kopā, ar logrīku nākamajam kontroldarbam. Premium pievieno visus logrīkus, daudz vairāk AI palīdzības un mācību rīkus.",
     periodLabel: "Norēķinu periods",
     monthly: "Mēnesī",
     annual: "Gadā",
@@ -247,29 +228,32 @@ export const lv: Messages = {
     freeNote: "Karte nav vajadzīga",
     free: {
       name: "Bezmaksas",
-      description: "Mācību darbi un kalendārs vienuviet.",
+      description: "Viss nepieciešamais bez maksas.",
       cta: "Sākt bez maksas",
       features: [
         "Mājasdarbi, kontroldarbi un kalendārs vienuviet",
-        "Manuāla ievade un imports",
-        "3 AI importi mēnesī",
-        "Atgādinājumi pirms kontroldarbiem",
-        "AI asistents, 5 ziņas dienā",
+        "Noskenē ekrānuzņēmumus, ielīmē tekstu vai ieraksti pats",
+        "Atgādinājumi pirms kontroldarbiem un termiņiem",
+        "Nākamā kontroldarba logrīks sākuma ekrānā",
+        "AI asistents, 10 ziņas dienā",
+        "10 AI importi mēnesī",
+        "Palīdzība mācībās: viens mēģinājums nedēļā",
         "Plānošana nedēļu uz priekšu",
       ],
     },
     premium: {
       name: "Premium",
-      description: "Logrīki sākuma ekrānā un daudz vairāk palīdzības.",
+      description: "Visi logrīki un daudz vairāk palīdzības.",
       cta: "Iegūt Premium",
-      badge: "Ar logrīkiem",
+      badge: "Visi logrīki",
       features: [
         "Viss, kas ir bezmaksas plānā",
-        "Visi sākuma ekrāna logrīki",
+        "Visi logrīki, izmēri un bloķēšanas ekrāns",
         "AI asistents, 150 ziņas dienā",
-        "100 AI importi mēnesī",
-        "Palīdzība mācībās: kartītes, izmēģinājuma testi, atkārtošanas plāni",
+        "Līdz 1000 AI importiem mēnesī",
+        "Palīdzība mācībās katru dienu: kartītes, izmēģinājuma testi, atkārtošanas plāni",
         "Plānošana līdz 4 nedēļām uz priekšu",
+        "Pilns atzīmju un progresa pārskats",
       ],
     },
     compareTitle: "Salīdzini plānus",
@@ -278,13 +262,14 @@ export const lv: Messages = {
     notIncluded: "Nav iekļauts",
     rows: [
       { label: "Mājasdarbi, kontroldarbi un kalendārs vienuviet", free: "Iekļauts", premium: "Iekļauts" },
-      { label: "Manuāla ievade un imports (ekrānuzņēmums, teksts, PDF, .ics)", free: "Iekļauts", premium: "Iekļauts" },
-      { label: "Atgādinājumi pirms kontroldarbiem", free: "Iekļauts", premium: "Iekļauts" },
-      { label: "AI importi", free: "3 mēnesī", premium: "100 mēnesī" },
-      { label: "AI asistents", free: "5 ziņas dienā", premium: "150 ziņas dienā" },
+      { label: "Ekrānuzņēmumu skenēšana, teksta ielīmēšana, manuāla ievade, .ics imports", free: "Iekļauts", premium: "Iekļauts" },
+      { label: "Atgādinājumi pirms kontroldarbiem un termiņiem", free: "Iekļauts", premium: "Iekļauts" },
+      { label: "Sākuma ekrāna logrīki", free: "Nākamā kontroldarba logrīks", premium: "Visi logrīki un izmēri" },
+      { label: "AI asistents", free: "10 ziņas dienā", premium: "150 ziņas dienā" },
+      { label: "AI importi", free: "10 mēnesī", premium: "Līdz 1000 mēnesī" },
+      { label: "Kartītes, izmēģinājuma testi, atkārtošanas plāni", free: "Viens mēģinājums nedēļā", premium: "Katru dienu" },
       { label: "Plānošana uz priekšu", free: "1 nedēļa", premium: "Līdz 4 nedēļām" },
-      { label: "Sākuma ekrāna logrīki", free: "Nav iekļauts", premium: "Iekļauts" },
-      { label: "Kartītes, izmēģinājuma testi, atkārtošanas plāni", free: "Nav iekļauts", premium: "Iekļauts" },
+      { label: "Atzīmju un progresa pārskats", free: "Pamata pārskats", premium: "Pilns pārskats" },
     ],
     footnote: "Cenas eiro. Piemērojamie nodokļi tiek parādīti pirms apmaksas. Limiti ir norādīti lietotnē un var mainīties, par to iepriekš paziņojot.",
     termsLink: "Abonēšanas noteikumi",
@@ -298,12 +283,8 @@ export const lv: Messages = {
         a: `${brand.name} ir skolas lietotne skolēniem. Tā glabā tavus mājasdarbus, kontroldarbus un personīgo kalendāru vienuviet, lai tu vienmēr redzētu, kas gaidāms. Ar Premium nākamais kontroldarbs redzams arī telefona sākuma ekrānā.`,
       },
       {
-        q: `Vai ${brand.name} savienojas ar E-klasi?`,
-        a: `Jā. Savieno E-klasi, un mājasdarbi un kontroldarbi ienāk paši. ${brand.name} nekad neprasa tavu E-klases paroli. Mājasdarbus vari pievienot arī ar ekrānuzņēmumu vai nokopētu tekstu.`,
-      },
-      {
         q: "Vai tas ir bez maksas? Ko dod Premium?",
-        a: "Jā, bezmaksas plānā mājasdarbi, kontroldarbi un kalendārs ir kopā, ar atgādinājumiem, 3 AI importiem mēnesī un 5 asistenta ziņām dienā. Premium maksā 4,99 € mēnesī vai 39,99 € gadā un pievieno sākuma ekrāna logrīkus, 150 asistenta ziņas dienā, 100 AI importus mēnesī, palīdzību mācībās un plānošanu līdz 4 nedēļām uz priekšu.",
+        a: "Jā. Bezmaksas plānā visi kontroldarbi, mājasdarbi un tavs kalendārs ir kopā, ar atgādinājumiem, nākamā kontroldarba logrīku, 10 asistenta ziņām dienā, 10 AI importiem mēnesī un vienu mācību palīdzības mēģinājumu nedēļā. Premium maksā 4,99 € mēnesī vai 39,99 € gadā un pievieno visus logrīkus, 150 asistenta ziņas dienā, līdz 1000 AI importiem mēnesī, palīdzību mācībās katru dienu, plānošanu līdz 4 nedēļām uz priekšu un pilnu pārskatu.",
       },
       {
         q: "Vai tas darbojas iPhone un Android tālruņos?",
@@ -437,7 +418,7 @@ export const lv: Messages = {
         {
           heading: "Kur esam šobrīd",
           body: [
-            `${brand.name} tiek aktīvi izstrādāts. Ir Android lietotne un tīmekļa lietotne, un iPhone versija būs drīzumā. Automātiskā E-klases sinhronizācija būs drīzumā, taču šobrīd tās vēl nav.`,
+            `${brand.name} tiek aktīvi izstrādāts. Ir Android lietotne un tīmekļa lietotne, un iPhone versija būs drīzumā.`,
           ],
         },
       ],
@@ -545,32 +526,6 @@ export const lv: Messages = {
               body: [
                 `Ja izlaid sesiju, pievieno notikumu vai mainās termiņš, ${brand.name} pārplāno neizdarīto. Ja kaut kas vairs neiekļaujas pirms termiņa, tas tev to pasaka, nevis noklusē.`,
                 "Sesiju vari pārcelt, nofiksēt vai konkrētam uzdevumam izslēgt automātisko plānošanu.",
-              ],
-            },
-          ],
-        },
-        {
-          slug: "e-klase",
-          title: `Vai ${brand.name} savienojas ar E-klasi?`,
-          summary: "Pašreizējais skolu sistēmu integrāciju statuss.",
-          sections: [
-            {
-              heading: "Pašreizējais statuss",
-              body: [
-                `${brand.name} šobrīd nav oficiālas integrācijas ar E-klasi. ${brand.name} nav saistīts ar E-klasi, un E-klase to neatbalsta.`,
-                `${brand.name} nekad neprasīs tavu E-klases lietotājvārdu vai paroli, un mēs neievācam datus no skolu sistēmām.`,
-              ],
-            },
-            {
-              heading: "Ko vari darīt jau tagad",
-              body: [
-                "Pievieno mājasdarbus ar ekrānuzņēmumu, ielīmējot tekstu vai no PDF. Stundu sarakstu var importēt arī no kalendāra (.ics) faila.",
-              ],
-            },
-            {
-              heading: "Nākotnē",
-              body: [
-                "Automātiskā E-klases sinhronizācija būs drīzumā. Tā tiks ieslēgta tikai tad, kad tas būs oficiāli atļauts, un vienmēr būs neobligāta un tavā kontrolē.",
               ],
             },
           ],

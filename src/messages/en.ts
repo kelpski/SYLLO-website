@@ -90,7 +90,7 @@ export const en = {
     tagline: "Every test, all your homework and your own calendar, together in one place.",
     ctaPrimary: "Get started free",
     ctaSecondary: "See how it works",
-    note: "Syncs with E-klase. No E-klase? Add homework with a screenshot or copied text.",
+    note: "Add homework by scanning a screenshot, pasting text or typing it in.",
     phoneLabel: "Mobile app: Elza's dashboard with her next test and tomorrow's homework",
     cards: {
       math: { title: "Mathematics test", meta: "Thursday" },
@@ -107,8 +107,8 @@ export const en = {
     stepsLabel: "Steps",
     steps: [
       {
-        title: "Sync with E-klase",
-        body: "Connect E-klase and your homework and tests come in on their own. No E-klase? Add a screenshot or copied text instead.",
+        title: "Scan or type in your homework",
+        body: "Take a screenshot of your homework, paste the text or type it in. You check each task before it's saved.",
       },
       {
         title: "Add your calendar",
@@ -131,24 +131,6 @@ export const en = {
         { subject: "Latviešu valoda", homework: "Eseja, 400 vārdi", due: "Pk" },
       ],
     },
-    sources: { eklase: "E-klase", screenshot: "Screenshot" },
-    sourcesLabel: "Where your homework comes from",
-    eklase: {
-      title: "E-klase",
-      account: "Elza Bērziņa · Demo School No. 0",
-      lastSync: "Last synced: never",
-      lastSyncDone: "Last synced: just now",
-      action: "Sync now",
-      syncing: "Syncing with E-klase…",
-      done: "6 new items from E-klase: 4 homework tasks and 2 tests.",
-      tests: [
-        { subject: "math", title: "Mathematics test, chapter 4", due: "Thursday" },
-        { subject: "chemistry", title: "Chemistry test", due: "Next Monday" },
-      ],
-      testLabel: "Test",
-      connected: "Connected",
-      password: `${brand.name} never sees your E-klase password.`,
-    },
     importAction: "Read screenshot",
     importing: "Reading screenshot…",
     importAgain: "Start over",
@@ -165,7 +147,6 @@ export const en = {
         { name: "Calendar file (.ics)", status: "available", statusLabel: "Available" },
         { name: "Google Calendar", status: "configuration", statusLabel: "Requires setup" },
         { name: "Outlook Calendar", status: "configuration", statusLabel: "Requires setup" },
-        { name: "E-klase", status: "available", statusLabel: "Connected" },
       ],
       weekTitle: "This week",
       days: ["Mon", "Tue", "Wed", "Thu", "Fri"],
@@ -195,7 +176,7 @@ export const en = {
   widgets: {
     title: "Your next test, on your home screen",
     body: "See your next test and what's due tomorrow without opening the app. Pick the size that fits, in light or dark.",
-    premiumNote: "Home-screen widgets are part of Premium.",
+    premiumNote: "Free includes the next-test widget. Premium unlocks every widget and size.",
     widgetLabel: "Widget",
     sizeLabel: "Size",
     appearanceLabel: "Appearance",
@@ -235,7 +216,7 @@ export const en = {
 
   pricing: {
     title: "Free to start. Premium when you want more.",
-    body: "Keep homework, tests and your calendar together for free. Premium adds home-screen widgets, much more AI help and planning further ahead.",
+    body: "Free keeps every test, homework and your calendar together, with a widget for your next test. Premium adds every widget, much more AI help and study tools.",
     periodLabel: "Billing period",
     monthly: "Monthly",
     annual: "Annual",
@@ -247,29 +228,32 @@ export const en = {
     freeNote: "No card needed",
     free: {
       name: "Free",
-      description: "Your schoolwork and calendar in one place.",
+      description: "Everything you need, free.",
       cta: "Get started free",
       features: [
         "Homework, tests and calendar in one place",
-        "Manual entry and imports",
-        "3 AI imports a month",
-        "Reminders before tests",
-        "AI assistant, 5 messages a day",
+        "Scan screenshots, paste text or type tasks in",
+        "Reminders before tests and deadlines",
+        "Next-test widget on your home screen",
+        "AI assistant, 10 messages a day",
+        "10 AI imports a month",
+        "Study help: one try a week",
         "Planning one week ahead",
       ],
     },
     premium: {
       name: "Premium",
-      description: "Widgets on your home screen and much more help.",
+      description: "Every widget and much more help.",
       cta: "Get Premium",
-      badge: "Widgets included",
+      badge: "All widgets",
       features: [
         "Everything in Free",
-        "All home-screen widgets",
+        "Every widget, size and the lock screen",
         "AI assistant, 150 messages a day",
-        "100 AI imports a month",
-        "Study help: flashcards, practice tests, revision plans",
+        "Up to 1,000 AI imports a month",
+        "Study help every day: flashcards, practice tests, revision plans",
         "Planning up to 4 weeks ahead",
+        "Full grade and progress insights",
       ],
     },
     compareTitle: "Compare plans",
@@ -278,13 +262,14 @@ export const en = {
     notIncluded: "Not included",
     rows: [
       { label: "Homework, tests and calendar in one place", free: "Included", premium: "Included" },
-      { label: "Manual entry and imports (screenshot, text, PDF, .ics)", free: "Included", premium: "Included" },
-      { label: "Reminders before tests", free: "Included", premium: "Included" },
-      { label: "AI imports", free: "3 a month", premium: "100 a month" },
-      { label: "AI assistant", free: "5 messages a day", premium: "150 messages a day" },
+      { label: "Scan screenshots, paste text, type tasks in, import .ics", free: "Included", premium: "Included" },
+      { label: "Reminders before tests and deadlines", free: "Included", premium: "Included" },
+      { label: "Home-screen widgets", free: "Next-test widget", premium: "Every widget and size" },
+      { label: "AI assistant", free: "10 messages a day", premium: "150 messages a day" },
+      { label: "AI imports", free: "10 a month", premium: "Up to 1,000 a month" },
+      { label: "Flashcards, practice tests, revision plans", free: "One try a week", premium: "Every day" },
       { label: "Planning ahead", free: "1 week", premium: "Up to 4 weeks" },
-      { label: "Home-screen widgets", free: "Not included", premium: "Included" },
-      { label: "Flashcards, practice tests, revision plans", free: "Not included", premium: "Included" },
+      { label: "Grade and progress insights", free: "Basic overview", premium: "Full insights" },
     ],
     footnote: "Prices in euros. Applicable taxes are shown at checkout. Limits are shown in the app and may change with notice.",
     termsLink: "Subscription terms",
@@ -298,12 +283,8 @@ export const en = {
         a: `${brand.name} is a school app for students. It keeps your homework, tests and personal calendar in one place, so you always see what's coming. With Premium, your next test also sits on your phone's home screen.`,
       },
       {
-        q: `Does ${brand.name} connect to E-klase?`,
-        a: `Yes. Connect E-klase and your homework and tests come in on their own. ${brand.name} never asks for your E-klase password. You can also add homework with a screenshot or copied text.`,
-      },
-      {
         q: "Is it free? What does Premium add?",
-        a: "Yes, the Free plan keeps homework, tests and your calendar together, with reminders, 3 AI imports a month and 5 assistant messages a day. Premium costs €4.99 a month or €39.99 a year and adds home-screen widgets, 150 assistant messages a day, 100 AI imports a month, study help and planning up to 4 weeks ahead.",
+        a: "Yes. Free keeps every test, homework and your calendar together, with reminders, a next-test widget, 10 assistant messages a day, 10 AI imports a month and one study-help try a week. Premium costs €4.99 a month or €39.99 a year and adds every widget, 150 assistant messages a day, up to 1,000 AI imports a month, study help every day, planning up to 4 weeks ahead and full insights.",
       },
       {
         q: "Does it work on iPhone and Android?",
@@ -422,7 +403,7 @@ export const en = {
         {
           heading: "Where we are now",
           body: [
-            `${brand.name} is in active development. There is an Android app and a web app, and the iPhone version is coming. Automatic E-klase sync is coming but does not exist today.`,
+            `${brand.name} is in active development. There is an Android app and a web app, and the iPhone version is coming.`,
           ],
         },
       ],
@@ -530,32 +511,6 @@ export const en = {
               body: [
                 `If you miss a session, add an event or a deadline moves, ${brand.name} re-plans the open work. If something no longer fits before its deadline, it tells you instead of hiding it.`,
                 "You can move a session, lock it in place or turn automatic planning off for a task.",
-              ],
-            },
-          ],
-        },
-        {
-          slug: "e-klase",
-          title: `Does ${brand.name} connect to E-klase?`,
-          summary: "The current status of school system integrations.",
-          sections: [
-            {
-              heading: "Current status",
-              body: [
-                `${brand.name} does not have an official E-klase integration today. It is not affiliated with or endorsed by E-klase.`,
-                `${brand.name} will never ask for your E-klase username or password, and we don’t scrape school systems.`,
-              ],
-            },
-            {
-              heading: "What you can do today",
-              body: [
-                "Bring your homework in with a screenshot, by pasting text, or from a PDF. Timetables can also be imported from a calendar (.ics) file.",
-              ],
-            },
-            {
-              heading: "In the future",
-              body: [
-                "Automatic E-klase sync is coming. It will only be switched on once it is officially authorised, and it will always be optional and under your control.",
               ],
             },
           ],

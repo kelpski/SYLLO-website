@@ -107,7 +107,7 @@ const privacy: LegalDoc = {
     {
       heading: "School systems",
       body: [
-        `${N} is not affiliated with E-klase or any other school system and never asks for your E-klase username or password. Automatic E-klase sync does not exist yet; if it is added, it will only work with official authorisation and your consent.`,
+        `${N} is not affiliated with E-klase or any other school system and never asks for your E-klase username or password.`,
       ],
     },
     {
@@ -159,7 +159,7 @@ const terms: LegalDoc = {
     {
       heading: "E-klase and other services",
       body: [
-        `${N} is independent and is not affiliated with, endorsed by or connected to E-klase. We never ask for your E-klase password. Automatic E-klase sync does not exist yet. Calendars and other services you connect are governed by their own terms.`,
+        `${N} is independent and is not affiliated with, endorsed by or connected to E-klase. We never ask for your E-klase password. Calendars and other services you connect are governed by their own terms.`,
       ],
     },
     {

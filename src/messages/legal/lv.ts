@@ -107,7 +107,7 @@ const privacy: LegalDoc = {
     {
       heading: "Skolu sistēmas",
       body: [
-        `${N} nav saistīts ar E-klasi vai citām skolu sistēmām un nekad neprasa tavu E-klases lietotājvārdu vai paroli. Automātiskās E-klases sinhronizācijas vēl nav; ja tā tiks pievienota, tā darbosies tikai ar oficiālu atļauju un tavu piekrišanu.`,
+        `${N} nav saistīts ar E-klasi vai citām skolu sistēmām un nekad neprasa tavu E-klases lietotājvārdu vai paroli.`,
       ],
     },
     {
@@ -157,7 +157,7 @@ const terms: LegalDoc = {
     {
       heading: "E-klase un citi pakalpojumi",
       body: [
-        `${N} ir neatkarīgs un nav saistīts ar E-klasi, E-klase to neatbalsta un ar to nav savienots. Mēs nekad neprasām tavu E-klases paroli. Automātiskās E-klases sinhronizācijas vēl nav. Uz kalendāriem un citiem pievienotajiem pakalpojumiem attiecas to pašu noteikumi.`,
+        `${N} ir neatkarīgs un nav saistīts ar E-klasi, E-klase to neatbalsta un ar to nav savienots. Mēs nekad neprasām tavu E-klases paroli. Uz kalendāriem un citiem pievienotajiem pakalpojumiem attiecas to pašu noteikumi.`,
       ],
     },
     { heading: "Premium", body: ["Uz maksas plāniem attiecas abonēšanas noteikumi, kas ir šo noteikumu daļa."] },
