@@ -11,7 +11,7 @@ export const en = {
   meta: {
     siteName: `${brand.name}`,
     title: `${brand.name} — ${brand.tagline.en}`,
-    description: `${brand.name} puts your homework, tests and personal calendar in one place, with your next test and tomorrow's homework on your phone's home screen.`,
+    description: `${brand.name} puts every test, all your homework and your personal calendar together in one place.`,
     ogAlt: `${brand.name} — ${brand.tagline.en}`,
   },
 
@@ -87,10 +87,10 @@ export const en = {
 
   hero: {
     title: "School and your plans, in one place",
-    tagline: "Every test, tomorrow's homework and your own calendar together, with your next test right on your home screen.",
+    tagline: "Every test, all your homework and your own calendar, together in one place.",
     ctaPrimary: "Get started free",
     ctaSecondary: "See how it works",
-    note: "Bring in your E-klase homework with a screenshot or copied text. Automatic E-klase sync is coming.",
+    note: "Syncs with E-klase. No E-klase? Add homework with a screenshot or copied text.",
     phoneLabel: "Mobile app: Elza's dashboard with her next test and tomorrow's homework",
     cards: {
       math: { title: "Mathematics test", meta: "Thursday" },
@@ -107,16 +107,16 @@ export const en = {
     stepsLabel: "Steps",
     steps: [
       {
-        title: "Bring in your school info",
-        body: "Take a screenshot of your E-klase homework or copy the text. You check each task before it's saved. Automatic E-klase sync is coming.",
+        title: "Sync with E-klase",
+        body: "Connect E-klase and your homework and tests come in on their own. No E-klase? Add a screenshot or copied text instead.",
       },
       {
         title: "Add your calendar",
         body: "Training, lessons and plans from your personal calendar sit next to your schoolwork.",
       },
       {
-        title: "See it all, right on your home screen",
-        body: "One view of every test and deadline, and a widget that shows your next test and tomorrow's homework.",
+        title: "See it all in one place",
+        body: "One view of every test, homework and plan. With Premium, your next test sits right on your home screen.",
       },
     ],
     diary: {
@@ -130,6 +130,24 @@ export const en = {
         { subject: "Angļu valoda", homework: "Unit 6 vocabulary", due: "Tr" },
         { subject: "Latviešu valoda", homework: "Eseja, 400 vārdi", due: "Pk" },
       ],
+    },
+    sources: { eklase: "E-klase", screenshot: "Screenshot" },
+    sourcesLabel: "Where your homework comes from",
+    eklase: {
+      title: "E-klase",
+      account: "Elza Bērziņa · Demo School No. 0",
+      lastSync: "Last synced: never",
+      lastSyncDone: "Last synced: just now",
+      action: "Sync now",
+      syncing: "Syncing with E-klase…",
+      done: "6 new items from E-klase: 4 homework tasks and 2 tests.",
+      tests: [
+        { subject: "math", title: "Mathematics test, chapter 4", due: "Thursday" },
+        { subject: "chemistry", title: "Chemistry test", due: "Next Monday" },
+      ],
+      testLabel: "Test",
+      connected: "Connected",
+      password: `${brand.name} never sees your E-klase password.`,
     },
     importAction: "Read screenshot",
     importing: "Reading screenshot…",
@@ -147,7 +165,7 @@ export const en = {
         { name: "Calendar file (.ics)", status: "available", statusLabel: "Available" },
         { name: "Google Calendar", status: "configuration", statusLabel: "Requires setup" },
         { name: "Outlook Calendar", status: "configuration", statusLabel: "Requires setup" },
-        { name: "E-klase sync", status: "planned", statusLabel: "Coming" },
+        { name: "E-klase", status: "available", statusLabel: "Connected" },
       ],
       weekTitle: "This week",
       days: ["Mon", "Tue", "Wed", "Thu", "Fri"],
@@ -176,14 +194,14 @@ export const en = {
 
   widgets: {
     title: "Your next test, on your home screen",
-    body: "See your next test and tomorrow's homework without opening the app. Pick the size that fits, in light or dark.",
+    body: "See your next test and what's due tomorrow without opening the app. Pick the size that fits, in light or dark.",
     premiumNote: "Home-screen widgets are part of Premium.",
     widgetLabel: "Widget",
     sizeLabel: "Size",
     appearanceLabel: "Appearance",
     sizes: { small: "Small", medium: "Medium", large: "Large" },
     appearances: { light: "Light", dark: "Dark" },
-    names: { tests: "Next test", homework: "Homework for tomorrow", today: "Today" },
+    names: { tests: "Next test", homework: "Due tomorrow", today: "Today" },
     tests: {
       items: [
         { subject: "math", title: "Mathematics", when: "Thursday", days: "2 days" },
@@ -192,8 +210,9 @@ export const en = {
       ],
     },
     homework: {
-      date: "For Wednesday",
+      date: "Wednesday",
       items: [
+        { subject: "math", title: "Maths test" },
         { subject: "biology", title: "Biology worksheet" },
         { subject: "english", title: "English vocabulary" },
         { subject: "math", title: "Maths 4.2–4.8" },
@@ -276,11 +295,11 @@ export const en = {
     items: [
       {
         q: `What is ${brand.name}?`,
-        a: `${brand.name} is a school app for students. It keeps your homework, tests and personal calendar in one place, so you always see what's coming, and it puts your next test and tomorrow's homework on your phone's home screen.`,
+        a: `${brand.name} is a school app for students. It keeps your homework, tests and personal calendar in one place, so you always see what's coming. With Premium, your next test also sits on your phone's home screen.`,
       },
       {
         q: `Does ${brand.name} connect to E-klase?`,
-        a: `Not automatically yet. There is no E-klase sync today and no agreement with E-klase. Bring in your E-klase homework with a screenshot or copied text and check it before saving. Automatic E-klase sync is coming. ${brand.name} never asks for your E-klase password.`,
+        a: `Yes. Connect E-klase and your homework and tests come in on their own. ${brand.name} never asks for your E-klase password. You can also add homework with a screenshot or copied text.`,
       },
       {
         q: "Is it free? What does Premium add?",

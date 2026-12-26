@@ -2,13 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { CalendarDays, Check, GraduationCap, ScanText, ShieldCheck } from "lucide-react";
+import { CalendarDays, Check, GraduationCap, KeyRound, RefreshCw, ScanText, ShieldCheck } from "lucide-react";
 import type { Messages } from "@/messages/en";
 import { SubjectDot } from "@/components/SubjectDot";
 import { DemoBadge } from "@/components/DemoBadge";
 
 type T = Messages["how"];
 type ImportState = "idle" | "reading" | "done";
+type Source = "eklase" | "screenshot";
 
 function Diary({ t }: { t: T["diary"] }) {
   return (
@@ -113,6 +114,125 @@ function ImportStep({ t, subjects }: { t: T; subjects: Messages["subjects"] }) {
           </div>
         )}
       </div>
+    </div>
+  );
+}
+
+function EklaseStep({ t, subjects }: { t: T; subjects: Messages["subjects"] }) {
+  const [state, setState] = useState<ImportState>("idle");
+  const reduce = useReducedMotion();
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const e = t.eklase;
+
+  const sync = () => {
+    setState("reading");
+    timer.current = setTimeout(() => setState("done"), reduce ? 50 : 1600);
+  };
+
+  const items = [
+    ...e.tests.map((x) => ({ ...x, kind: "test" as const })),
+    ...t.extracted.map((x) => ({ ...x, kind: "homework" as const })),
+  ];
+
+  return (
+    <div className="grid grid-cols-1 gap-5 md:grid-cols-[1fr_1.05fr] md:items-start">
+      <div>
+        <div className="surface rounded-[18px] p-4">
+          <div className="flex items-center gap-3">
+            <span
+              aria-hidden
+              className="flex size-10 shrink-0 items-center justify-center rounded-[12px] bg-[#e8f0ff] text-[15px] font-bold text-[#1f4fb5]"
+            >
+              e
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-[0.9375rem] font-[560] text-ink">{e.title}</span>
+              <span className="block truncate text-[0.75rem] text-ink-3">{e.account}</span>
+            </span>
+            <span className="chip shrink-0 border border-mint/30 bg-mint/10 text-[0.75rem] text-mint">
+              {e.connected}
+            </span>
+          </div>
+          <p className="mt-3 text-[0.75rem] text-ink-3">{state === "done" ? e.lastSyncDone : e.lastSync}</p>
+          <div className="mt-3 flex flex-wrap items-center gap-3">
+            <button type="button" onClick={sync} disabled={state === "reading"} className="btn btn-primary btn-sm">
+              <RefreshCw size={16} aria-hidden className={state === "reading" && !reduce ? "animate-spin" : ""} />
+              {state === "reading" ? e.syncing : e.action}
+            </button>
+            {state === "done" && (
+              <button type="button" onClick={() => setState("idle")} className="btn btn-secondary btn-sm">
+                {t.importAgain}
+              </button>
+            )}
+          </div>
+        </div>
+        <p className="mt-3 flex items-start gap-2 text-[0.8125rem] leading-relaxed text-ink-3">
+          <KeyRound size={15} className="mt-0.5 shrink-0" aria-hidden /> {e.password}
+        </p>
+      </div>
+
+      <div aria-live="polite" className="md:min-h-[260px]">
+        <AnimatePresence mode="popLayout">
+          {state === "done" && (
+            <motion.div key="synced" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+              <p className="mb-3 flex items-center gap-2 text-[0.875rem] text-mint">
+                <Check size={16} aria-hidden /> {e.done}
+              </p>
+              <ul className="flex flex-col gap-2">
+                {items.map((task, i) => (
+                  <motion.li
+                    key={task.title}
+                    initial={{ opacity: 0, x: -16 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: reduce ? 0 : 0.07 * i, duration: 0.35 }}
+                    className="surface flex items-center gap-3 rounded-[14px] px-3.5 py-2.5"
+                  >
+                    <SubjectDot subject={task.subject} />
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[0.75rem] text-ink-3">
+                        {subjects[task.subject as keyof typeof subjects] ?? task.subject}
+                        {task.kind === "test" && <span className="ml-1.5 font-[560] text-lavender">· {e.testLabel}</span>}
+                      </span>
+                      <span className="block truncate text-[0.875rem] font-[540] text-ink">{task.title}</span>
+                    </span>
+                    <span className="text-right text-[0.75rem] text-ink-2">{task.due}</span>
+                  </motion.li>
+                ))}
+              </ul>
+            </motion.div>
+          )}
+        </AnimatePresence>
+        {state !== "done" && (
+          <div className="hidden h-full min-h-[260px] items-center justify-center rounded-[18px] border border-dashed border-line p-6 text-center text-[0.875rem] text-ink-3 md:flex">
+            {state === "reading" ? e.syncing : e.action}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function SchoolStep({ t, subjects }: { t: T; subjects: Messages["subjects"] }) {
+  const [source, setSource] = useState<Source>("eklase");
+  return (
+    <div>
+      <div role="group" aria-label={t.sourcesLabel} className="mb-5 inline-flex rounded-full border border-line p-1">
+        {(Object.keys(t.sources) as Source[]).map((k) => (
+          <button
+            key={k}
+            type="button"
+            aria-pressed={source === k}
+            onClick={() => setSource(k)}
+            className={`rounded-full px-3.5 py-1.5 text-[0.8125rem] font-[540] transition-colors ${
+              source === k ? "bg-indigo text-white" : "text-ink-2 hover:text-ink"
+            }`}
+          >
+            {t.sources[k]}
+          </button>
+        ))}
+      </div>
+      {source === "eklase" ? <EklaseStep t={t} subjects={subjects} /> : <ImportStep t={t} subjects={subjects} />}
     </div>
   );
 }
@@ -331,7 +451,7 @@ export function HowItWorks({
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.25 }}
               >
-                {step === 0 && <ImportStep t={t} subjects={subjects} />}
+                {step === 0 && <SchoolStep t={t} subjects={subjects} />}
                 {step === 1 && <CalendarStep t={t.calendar} />}
                 {step === 2 && <TogetherStep t={t.together} widget={widget} />}
               </motion.div>

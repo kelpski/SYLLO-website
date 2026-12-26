@@ -12,7 +12,7 @@ export const lv: Messages = {
   meta: {
     siteName: brand.name,
     title: `${brand.name} — ${brand.tagline.lv}`,
-    description: `${brand.name} apvieno tavus mājasdarbus, kontroldarbus un personīgo kalendāru vienuviet, un nākamais kontroldarbs un rītdienas mājasdarbi redzami tieši telefona sākuma ekrānā.`,
+    description: `${brand.name} apvieno visus kontroldarbus, mājasdarbus un tavu personīgo kalendāru vienuviet.`,
     ogAlt: `${brand.name} — ${brand.tagline.lv}`,
   },
 
@@ -87,10 +87,10 @@ export const lv: Messages = {
 
   hero: {
     title: "Skola un tavi plāni vienuviet",
-    tagline: "Visi kontroldarbi, rītdienas mājasdarbi un tavs kalendārs kopā, un nākamais kontroldarbs tieši sākuma ekrānā.",
+    tagline: "Visi kontroldarbi, mājasdarbi un tavs kalendārs — kopā vienuviet.",
     ctaPrimary: "Sākt bez maksas",
     ctaSecondary: "Kā tas strādā",
-    note: "Pievieno E-klases mājasdarbus ar ekrānuzņēmumu vai nokopētu tekstu. Automātiskā E-klases sinhronizācija būs drīzumā.",
+    note: "Sinhronizējas ar E-klasi. Nav E-klases? Pievieno mājasdarbus ar ekrānuzņēmumu vai nokopētu tekstu.",
     phoneLabel: "Mobilā lietotne: Elzas pārskats ar nākamo kontroldarbu un rītdienas mājasdarbiem",
     cards: {
       math: { title: "Matemātikas kontroldarbs", meta: "Ceturtdien" },
@@ -107,16 +107,16 @@ export const lv: Messages = {
     stepsLabel: "Soļi",
     steps: [
       {
-        title: "Pievieno skolas informāciju",
-        body: "Uzņem E-klases mājasdarbu ekrānuzņēmumu vai nokopē tekstu. Katru uzdevumu pārbaudi pirms saglabāšanas. Automātiskā E-klases sinhronizācija būs drīzumā.",
+        title: "Sinhronizē ar E-klasi",
+        body: "Savieno E-klasi, un mājasdarbi un kontroldarbi ienāk paši. Nav E-klases? Pievieno ekrānuzņēmumu vai nokopētu tekstu.",
       },
       {
         title: "Pievieno savu kalendāru",
         body: "Treniņi, nodarbības un plāni no tava personīgā kalendāra ir blakus mācību darbiem.",
       },
       {
-        title: "Redzi visu, arī sākuma ekrānā",
-        body: "Viens skats uz visiem kontroldarbiem un termiņiem, un logrīks, kas rāda nākamo kontroldarbu un rītdienas mājasdarbus.",
+        title: "Redzi visu vienuviet",
+        body: "Viens skats uz visiem kontroldarbiem, mājasdarbiem un plāniem. Ar Premium nākamais kontroldarbs ir tieši sākuma ekrānā.",
       },
     ],
     diary: {
@@ -130,6 +130,24 @@ export const lv: Messages = {
         { subject: "Angļu valoda", homework: "Unit 6 vocabulary", due: "Tr" },
         { subject: "Latviešu valoda", homework: "Eseja, 400 vārdi", due: "Pk" },
       ],
+    },
+    sources: { eklase: "E-klase", screenshot: "Ekrānuzņēmums" },
+    sourcesLabel: "No kurienes nāk mājasdarbi",
+    eklase: {
+      title: "E-klase",
+      account: "Elza Bērziņa · Demo skola Nr. 0",
+      lastSync: "Pēdējā sinhronizācija: nekad",
+      lastSyncDone: "Pēdējā sinhronizācija: tikko",
+      action: "Sinhronizēt tagad",
+      syncing: "Sinhronizē ar E-klasi…",
+      done: "6 jauni ieraksti no E-klases: 4 mājasdarbi un 2 kontroldarbi.",
+      tests: [
+        { subject: "math", title: "Matemātikas kontroldarbs, 4. nodaļa", due: "Ceturtdien" },
+        { subject: "chemistry", title: "Ķīmijas kontroldarbs", due: "Nākamajā pirmdienā" },
+      ],
+      testLabel: "Kontroldarbs",
+      connected: "Savienota",
+      password: `${brand.name} nekad neredz tavu E-klases paroli.`,
     },
     importAction: "Nolasīt ekrānuzņēmumu",
     importing: "Nolasa ekrānuzņēmumu…",
@@ -147,7 +165,7 @@ export const lv: Messages = {
         { name: "Kalendāra fails (.ics)", status: "available", statusLabel: "Pieejams" },
         { name: "Google Calendar", status: "configuration", statusLabel: "Jāiestata" },
         { name: "Outlook Calendar", status: "configuration", statusLabel: "Jāiestata" },
-        { name: "E-klases sinhronizācija", status: "planned", statusLabel: "Drīzumā" },
+        { name: "E-klase", status: "available", statusLabel: "Savienota" },
       ],
       weekTitle: "Šī nedēļa",
       days: ["Pr", "Ot", "Tr", "Ce", "Pk"],
@@ -176,14 +194,14 @@ export const lv: Messages = {
 
   widgets: {
     title: "Nākamais kontroldarbs tavā sākuma ekrānā",
-    body: "Redzi nākamo kontroldarbu un rītdienas mājasdarbus, neatverot lietotni. Izvēlies piemērotu izmēru, gaišu vai tumšu.",
+    body: "Redzi nākamo kontroldarbu un to, kas jāizdara rītdienai, neatverot lietotni. Izvēlies piemērotu izmēru, gaišu vai tumšu.",
     premiumNote: "Sākuma ekrāna logrīki ir daļa no Premium.",
     widgetLabel: "Logrīks",
     sizeLabel: "Izmērs",
     appearanceLabel: "Izskats",
     sizes: { small: "Mazs", medium: "Vidējs", large: "Liels" },
     appearances: { light: "Gaišs", dark: "Tumšs" },
-    names: { tests: "Nākamais kontroldarbs", homework: "Mājasdarbi rītdienai", today: "Šodien" },
+    names: { tests: "Nākamais kontroldarbs", homework: "Rītdienai", today: "Šodien" },
     tests: {
       items: [
         { subject: "math", title: "Matemātika", when: "Ceturtdien", days: "2 dienas" },
@@ -192,8 +210,9 @@ export const lv: Messages = {
       ],
     },
     homework: {
-      date: "Trešdienai",
+      date: "Trešdiena",
       items: [
+        { subject: "math", title: "Matemātikas kontroldarbs" },
         { subject: "biology", title: "Bioloģijas darba lapa" },
         { subject: "english", title: "Angļu valodas vārdi" },
         { subject: "math", title: "Matemātika 4.2.–4.8." },
@@ -276,11 +295,11 @@ export const lv: Messages = {
     items: [
       {
         q: `Kas ir ${brand.name}?`,
-        a: `${brand.name} ir skolas lietotne skolēniem. Tā glabā tavus mājasdarbus, kontroldarbus un personīgo kalendāru vienuviet, lai tu vienmēr redzētu, kas gaidāms, un nākamo kontroldarbu un rītdienas mājasdarbus parāda tieši telefona sākuma ekrānā.`,
+        a: `${brand.name} ir skolas lietotne skolēniem. Tā glabā tavus mājasdarbus, kontroldarbus un personīgo kalendāru vienuviet, lai tu vienmēr redzētu, kas gaidāms. Ar Premium nākamais kontroldarbs redzams arī telefona sākuma ekrānā.`,
       },
       {
         q: `Vai ${brand.name} savienojas ar E-klasi?`,
-        a: `Automātiski vēl nē. Šobrīd E-klases sinhronizācijas nav, un nav arī vienošanās ar E-klasi. Pievieno E-klases mājasdarbus ar ekrānuzņēmumu vai nokopētu tekstu un pārbaudi tos pirms saglabāšanas. Automātiskā E-klases sinhronizācija būs drīzumā. ${brand.name} nekad neprasa tavu E-klases paroli.`,
+        a: `Jā. Savieno E-klasi, un mājasdarbi un kontroldarbi ienāk paši. ${brand.name} nekad neprasa tavu E-klases paroli. Mājasdarbus vari pievienot arī ar ekrānuzņēmumu vai nokopētu tekstu.`,
       },
       {
         q: "Vai tas ir bez maksas? Ko dod Premium?",
